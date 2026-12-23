@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Early breast cancer · ESMO Study Line</title>
+<style>
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url("assets/fonts/archivo-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url("assets/fonts/archivo-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  --ink:#121212; --ink-2:#3d3d3d; --rule:#d9d9d9; --paper:#fff; --note:#ececec;
+  --signal:#d8202a;
+  --l-gen:#5a5a5a; --l-loc:#8a5a2b; --l-her2:#b0306a; --l-tn:#2e8b57; --l-hr:#1f5fa8; --l-sp:#6b3fa0; --l-quiz:#121212;
+  --line:var(--l-gen);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+::selection{background:var(--ink);color:#fff}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.caps{text-transform:uppercase;letter-spacing:.08em;font-size:12px;font-weight:700}
+
+/* masthead */
+.mast{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:2px solid var(--ink);display:grid;grid-template-columns:240px 1fr auto;gap:24px;align-items:end;padding:14px 32px 10px}
+.mast b{font-size:14px;text-transform:uppercase;letter-spacing:.08em;font-weight:800}
+.mast .what{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2)}
+.mast .ver{display:flex;gap:12px;align-items:center;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2)}
+.key{background:var(--signal);color:#fff;font-weight:700;padding:2px 7px;letter-spacing:.04em}
+
+/* frame */
+.frame{display:grid;grid-template-columns:240px minmax(0,1fr) 280px}
+nav.index{position:sticky;top:58px;align-self:start;height:calc(100vh - 58px);overflow:auto;border-right:1px solid var(--ink);padding:22px 0 24px 32px}
+nav.index h2{margin:0 0 10px;color:var(--ink-2)}
+nav.index a{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:center;padding:9px 16px 9px 0;border-top:1px solid var(--rule);font-weight:600;text-decoration:none}
+nav.index a i{width:14px;height:14px;background:var(--c)}
+nav.index a em{font-style:normal;font-size:12px;color:var(--ink-2);font-weight:500}
+nav.index a:hover span{text-decoration:underline}
+main{padding:8px 48px 80px;min-width:0}
+aside.margin{border-left:1px solid var(--ink);background:repeating-linear-gradient(var(--paper) 0 31px,var(--note) 31px 32px)}
+
+/* sections */
+section{--line:var(--l-gen);padding-top:40px}
+section+section{border-top:2px solid var(--ink);margin-top:48px}
+.crumb{display:flex;gap:10px;align-items:center;color:var(--ink-2);font-size:14px;font-weight:600;margin:-4px 0 12px}
+.crumb i{width:14px;height:14px;background:var(--line)}
+h1{font-size:32px;line-height:1.08;letter-spacing:-.015em;font-weight:750;margin:6px 0 10px;text-wrap:balance}
+h2.sec{font-size:32px;line-height:1.1;letter-spacing:-.012em;font-weight:750;margin:8px 0 10px;text-wrap:balance}
+h3,h2.sub{font-size:20px;line-height:1.25;font-weight:700;margin:36px 0 10px;text-wrap:balance}
+p{margin:0 0 14px;max-width:68ch}
+.lede{font-size:18px;line-height:1.55;color:#262626;max-width:64ch}
+.evidence{font-size:14px;color:var(--ink-2);max-width:68ch;margin-top:12px}
+.evidence b{color:var(--ink)}
+
+/* route = timetable */
+.route{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(128px,190px);border-top:2px solid var(--ink);margin:6px 0 4px}
+.route .h{padding:7px 0;border-bottom:1px solid var(--ink);color:var(--ink-2)}
+.route .h.r{text-align:right}
+.stop{display:contents}
+.stop>div{padding:11px 0;border-bottom:1px solid var(--rule)}
+.stem{position:relative}
+.stem::before{content:"";position:absolute;left:15px;top:0;bottom:0;width:6px;background:var(--line)}
+.stem::after{content:"";position:absolute;left:9px;top:15px;width:18px;height:18px;border-radius:50%;background:var(--paper);border:4px solid var(--line)}
+.stop.pd .stem::after{border-radius:0;transform:rotate(45deg) scale(.8);border-color:var(--ink);background:var(--ink)}
+.stop.branch .stem::after{left:11px;width:14px;height:14px;border-width:3px;top:17px}
+.stop .k{display:block;margin-bottom:2px}
+.stop .t{padding-right:24px}
+.stop .t>*{max-width:62ch}
+.stop .t ul{margin:4px 0 0;padding-left:18px}
+.stop .t li{margin:2px 0}
+.g{text-align:right;font-weight:700;padding-left:16px!important;white-space:normal;text-wrap:balance}
+.g small,.g .was{display:block;font-weight:500;font-size:12px;color:var(--ink-2);white-space:normal}
+.chg{color:var(--signal)}
+.g .was{color:var(--signal)}
+.flag{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--ink-2);white-space:normal;display:inline-block}
+.flag{border:1px solid var(--ink-2);padding:0 4px;margin-left:4px}
+.new{display:inline-block;background:var(--signal);color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;padding:0 5px;margin-right:6px;vertical-align:2px}
+.fn{font-size:13px;color:var(--ink-2);margin:8px 0 0;max-width:68ch}
+
+/* tables (testing, staging) */
+table.recs{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);margin:6px 0}
+table.recs th{text-align:left;padding:7px 0;border-bottom:1px solid var(--ink);color:var(--ink-2)}
+table.recs th:last-child,table.recs td:last-child{text-align:right;white-space:nowrap;padding-left:16px;font-weight:700;vertical-align:top}
+table.recs td{padding:10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+table.recs td:first-child{max-width:62ch}
+
+/* legend */
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 32px;border-top:2px solid var(--ink);margin-top:20px}
+.legend div{padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.legend dt{font-weight:700}
+.legend dd{margin:2px 0 0}
+
+/* quiz */
+.quiz{counter-reset:q;padding:0;margin:8px 0 0;list-style:none}
+.quiz li{counter-increment:q;border-top:1px solid var(--rule);padding:14px 0 14px 44px;position:relative}
+.quiz li::before{content:counter(q,decimal-leading-zero);position:absolute;left:0;top:14px;font-weight:800;color:var(--ink-2)}
+.quiz .q{font-weight:600;max-width:64ch}
+.quiz details{margin-top:6px}
+.quiz summary{cursor:pointer;display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:4px 0;border-bottom:1.5px solid var(--ink);list-style:none}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz details[open] summary{color:var(--ink-2);border-color:var(--ink-2)}
+.quiz .a{margin-top:8px;max-width:64ch}
+.quiz .a cite{font-style:normal;color:var(--ink-2);font-size:13px}
+.lines,.answer-key{display:none}
+
+footer.colophon{border-top:2px solid var(--ink);margin-top:56px;padding-top:16px;font-size:14px;color:var(--ink-2)}
+footer.colophon p{max-width:72ch}
+
+/* departure-board caps */
+.caps,.mast b,.mast .what,.mast .ver{font-stretch:76%}
+.caps{letter-spacing:.07em}
+.key{font-stretch:80%;white-space:nowrap}
+.g{font-stretch:90%}
+nav.index a span{font-stretch:92%}
+/* collapsible sections */
+details.sec-d>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px}
+details.sec-d>summary::-webkit-details-marker{display:none}
+details.sec-d>summary::after{content:"";flex:none;width:11px;height:11px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:translateY(-3px) rotate(45deg);margin-right:8px;transition:transform .25s cubic-bezier(.16,1,.3,1)}
+details.sec-d:not([open])>summary::after{transform:rotate(-45deg)}
+details.sec-d:not([open])>summary{padding-bottom:8px}
+details.sec-d>summary:hover h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+details.sec-d>summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.print-only{display:none}
+.notice{border:1.5px solid var(--ink);padding:10px 14px;margin:4px 0 18px;max-width:68ch;font-size:15px}
+@media (prefers-reduced-motion:reduce){details.sec-d>summary::after{transition:none}}
+
+/* tablet: index becomes a strip, margin hides on screen */
+@media (max-width:1180px){
+  .frame{grid-template-columns:200px minmax(0,1fr)}
+  aside.margin{display:none}
+  nav.index{padding-left:20px}
+  main{padding:8px 32px 64px}
+  .mast{grid-template-columns:200px 1fr auto;padding:12px 20px 10px}
+}
+@media (min-width:600px) and (max-width:860px){
+  nav.index{position:static!important;flex-wrap:wrap!important;overflow:visible!important;padding-top:4px!important;padding-bottom:4px!important}
+  nav.index a{padding:6px 16px 6px 0!important}
+  html{scroll-padding-top:72px!important}
+}
+@media (max-width:860px){
+  .mast{grid-template-columns:1fr;gap:4px}
+  .mast .what{display:none}
+  html{scroll-padding-top:120px}
+  .frame{display:block}
+  nav.index{position:sticky;top:76px;z-index:4;height:auto;display:flex;overflow-x:auto;gap:0;border-right:0;border-bottom:1px solid var(--ink);padding:0 16px;background:var(--paper)}
+  nav.index h2{display:none}
+  nav.index a{border-top:0;grid-template-columns:12px auto;padding:10px 16px 10px 0;white-space:nowrap}
+  nav.index a em{display:none}
+  main{padding:0 16px 56px}
+  h1{font-size:30px} h2.sec{font-size:26px}
+  .route{grid-template-columns:32px minmax(0,1fr) minmax(84px,34%)}
+  .stem::before{left:11px}.stem::after{left:5px}.stop.branch .stem::after{left:7px}
+  .g{padding-left:10px!important}
+}
+
+/* print: A4, wide ruled notes margin on every page */
+@page{size:A4;margin:14mm 12mm 14mm 14mm;@bottom-left{content:counter(page);font:600 8pt Archivo,sans-serif;color:#3d3d3d}}
+@page dx{@top-left{content:"Screening · Diagnosis · Staging";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Early breast cancer · ESMO 2027";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page loc{@top-left{content:"Surgery · Axilla · RT";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Early breast cancer · ESMO 2027";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page her2{@top-left{content:"HER2+ line";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Early breast cancer · ESMO 2027";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page tn{@top-left{content:"Triple-negative line";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Early breast cancer · ESMO 2027";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page hr{@top-left{content:"HR+, HER2− line";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Early breast cancer · ESMO 2027";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page sp{@top-left{content:"Special situations";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Early breast cancer · ESMO 2027";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page fu{@top-left{content:"Follow-up";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Early breast cancer · ESMO 2027";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page quiz{@top-left{content:"Self-quiz · Answer key";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Early breast cancer · ESMO 2027";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{font-size:10.5pt}
+  .mast{position:static;display:flex;justify-content:space-between;align-items:baseline;gap:4mm;padding:0 0 2mm;width:118mm}
+  .mast b{font-size:9pt}.mast .ver{font-size:8pt;gap:2mm}
+  .mast .what{display:none}
+  .frame{display:block}
+  nav.index{display:none}
+  aside.margin{display:block;position:fixed;top:0;bottom:0;right:0;width:62mm;border-left:.6pt solid var(--ink);background-color:transparent;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='80' preserveAspectRatio='none'%3E%3Crect y='79' width='10' height='1' fill='%23c4c4c4'/%3E%3C/svg%3E");background-size:100% 8mm;background-repeat:repeat-y}
+  main{padding:0;width:118mm}
+  section{padding-top:6mm;margin-top:8mm!important;border-top:.8pt solid var(--ink)!important}
+  section[style]{break-before:page;padding-top:0;margin-top:0!important;border-top:0!important}
+  section.first{break-before:auto;padding-top:8mm}
+  h1{font-size:22pt} h2.sec{font-size:19pt} h3{font-size:12.5pt;margin-top:7mm;break-after:avoid}
+  .lede{font-size:11.5pt}
+  .stop>div,table.recs tr,.quiz li{break-inside:avoid}
+  .route{grid-template-columns:9mm minmax(0,1fr) 27mm}
+  .g{white-space:normal}
+  .crumb,h2.sec,h3,.lede,.route .h{break-after:avoid}
+  .stem::before{left:3mm;width:1.4mm}.stem::after{left:1.6mm;width:4.2mm;height:4.2mm;border-width:1mm;top:3.4mm}
+  .stop.branch .stem::after{left:2mm;width:3.4mm;height:3.4mm}
+  .quiz details>summary{display:none}
+  .quiz details>.a{display:none}
+  .lines{display:block;height:16mm;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='80' preserveAspectRatio='none'%3E%3Crect y='79' width='10' height='1' fill='%23c4c4c4'/%3E%3C/svg%3E");background-size:100% 8mm;background-repeat:repeat-y}
+  .answer-key{display:block;break-before:page}
+  .answer-key ol{padding-left:7mm;margin:0}
+  .answer-key li{margin:0 0 3mm;break-inside:avoid}
+  footer.colophon{break-before:page}
+  .print-only{display:inline}.screen-only{display:none}
+  .legend{grid-template-columns:1fr 1fr;gap:0 6mm;margin-top:4mm}.legend div{padding-top:1.4mm;padding-bottom:1.4mm;font-size:9pt;line-height:1.45}
+  #read h2.sub{margin-top:5mm}
+  details.sec-d>summary{display:block}
+  details.sec-d>summary::after{display:none}
+  section.first{border-top:0!important;margin-top:0!important}
+  .route.short{break-inside:avoid}
+  .evidence{break-before:avoid}
+  .mast,#read{page:intro} #diagnosis,#staging{page:dx} #local{page:loc} #her2{page:her2} #tnbc{page:tn} #hr{page:hr} #special{page:sp} #followup{page:fu} #quiz,footer.colophon{page:quiz}
+  a{text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <b>ESMO Study Line · Breast</b>
+  <span class="what">Early breast cancer</span>
+  <span class="ver">Clinical Practice Guideline · 2027</span>
+</header>
+
+<div class="frame">
+<nav class="index" aria-label="Lines">
+  <h2 class="caps">Lines · stops</h2>
+  <a href="#read" style="--c:var(--l-gen)"><i></i><span>How to read</span><em></em></a>
+  <a href="#diagnosis" style="--c:var(--l-gen)"><i></i><span>Screening, diagnosis &amp; pathology</span><em>11</em></a>
+  <a href="#staging" style="--c:var(--l-gen)"><i></i><span>Staging &amp; principles</span><em>12</em></a>
+  <a href="#local" style="--c:var(--l-loc)"><i></i><span>Surgery, axilla &amp; RT</span><em>11</em></a>
+  <a href="#her2" style="--c:var(--l-her2)"><i></i><span>HER2+</span><em>11</em></a>
+  <a href="#tnbc" style="--c:var(--l-tn)"><i></i><span>Triple-negative</span><em>7</em></a>
+  <a href="#hr" style="--c:var(--l-hr)"><i></i><span>HR+, HER2−</span><em>11</em></a>
+  <a href="#special" style="--c:var(--l-sp)"><i></i><span>Special situations</span><em>12</em></a>
+  <a href="#followup" style="--c:var(--l-gen)"><i></i><span>Follow-up &amp; survivorship</span><em>8</em></a>
+  <a href="#quiz" style="--c:var(--l-quiz)"><i></i><span>Self-quiz</span><em>20</em></a>
+</nav>
+
+<main>
+
+<section id="read" class="first">
+  <h1>Early breast cancer</h1>
+  <p class="lede">A condensed study version of the ESMO Clinical Practice Guideline for early breast cancer (<i>Ann Oncol</i> 2027;38(1):9–26). Each subtype is a line, followed from neoadjuvant or primary surgery through postneoadjuvant and adjuvant treatment, with ESMO's grade at every stop.</p>
+  <h2 class="sub">Key: read each subtype as a timetable line</h2>
+  <div class="route short" style="--line:var(--l-tn)" role="table" aria-label="Key, using real TNBC stops">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">Ring · a stop on the line</span>Stage II–III TNBC: neoadjuvant carboplatin–taxane–pembrolizumab, then anthracycline–cyclophosphamide–pembrolizumab</div><div class="g">I, A<small>MCBS B (AT)</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Small ring · a branch or special case</span>Not eligible for anthracyclines: nonanthracycline regimens can be considered</div><div class="g">V, B</div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">Diamond · after surgery</span>Residual disease after any neoadjuvant chemotherapy: adjuvant capecitabine</div><div class="g">I, A</div></div>
+  </div>
+  <dl class="legend">
+    <div><dt>[III, A]</dt><dd>Level of evidence (I–V), grade of recommendation (A–E)</dd></div>
+    <div><dt>MCBS A (AT)</dt><dd>ESMO-MCBS v2.0 score; ESMO writes "AT" for acute toxicity</dd></div>
+    <div><dt>ESCAT I-A</dt><dd>Actionability tier of the genomic alteration</dd></div>
+    <div><dt>pCR · OFS · RNI</dt><dd>Pathological complete response · ovarian function suppression · regional nodal irradiation</dd></div>
+  </dl>
+  <p class="evidence">Recommendations are restated from the guideline's recommendation boxes; points marked "ESMO text, ungraded" come from the article's narrative. The article's six algorithm figures are not yet included. This is a study aid, not a clinical reference: check against the current guideline at esmo.org.</p>
+</section>
+
+<section id="diagnosis">
+<details class="sec-d" open><summary><h2 class="sec">Screening, diagnosis and pathology</h2></summary>
+  <div class="crumb"><i></i>Screening · diagnosis · pathology · molecular biology</div>
+  <table class="recs">
+    <thead><tr><th class="caps">Recommendation</th><th class="caps">LoE, GoR</th></tr></thead>
+    <tbody>
+      <tr><td>Mammography every 2–3 years for average-risk women aged 50–69. Can also be recommended at 40–49 and 70–74, with limited evidence of benefit.</td><td>I, A<br>I, B</td></tr>
+      <tr><td>Strong family history, germline BRCA1/2 or other high-risk variants: screen per the ESMO hereditary breast–ovarian cancer CPG.</td><td>III, A</td></tr>
+      <tr><td>Work-up: clinical examination and imaging, with bilateral diagnostic mammography plus ultrasound of both breasts and regional nodes, or 2D digital mammography.</td><td>I, A</td></tr>
+      <tr><td>Digital breast tomosynthesis, preferably with synthetic mammography, can be recommended.</td><td>I, B</td></tr>
+      <tr><td>Breast MRI for inconclusive findings or specific indications (germline BRCA1/2, lobular cancer, suspected multifocality, implants, dense breasts). Contrast-enhanced mammography may be considered in selected cases.</td><td>II, B<br>II, C</td></tr>
+      <tr><td>Core needle biopsy. In suspected multifocal or multicentric disease, additional lesions can be biopsied if the result would change the plan.</td><td>V, A<br>V, B</td></tr>
+      <tr><td>Pretreatment pathology: histological type and grade, ER, PgR, HER2 (FISH if equivocal) [ESCAT I-A] and Ki-67.</td><td>I, A</td></tr>
+      <tr><td>Classify by HR and HER2 status, refining prognosis with clinicopathological factors and genomic signatures.</td><td>I, A</td></tr>
+      <tr><td>HR+, HER2−, uncertain indication for adjuvant chemotherapy, ≤3 positive nodes: gene expression assays can be recommended.</td><td>I, B</td></tr>
+      <tr><td>TNBC: tumour-infiltrating lymphocytes for prognosis can be recommended. PD-L1 should <b>not</b> guide treatment in early TNBC.</td><td>I, B<br>I, E</td></tr>
+      <tr><td>Germline BRCA1/2 testing and counselling per national criteria and for adjuvant olaparib candidates [ESCAT I-A].</td><td>I, A</td></tr>
+    </tbody>
+  </table>
+</details>
+</section>
+
+<section id="staging">
+<details class="sec-d" open><summary><h2 class="sec">Staging and general principles</h2></summary>
+  <div class="crumb"><i></i>Staging · risk assessment · treatment principles</div>
+  <table class="recs">
+    <thead><tr><th class="caps">Recommendation</th><th class="caps">LoE, GoR</th></tr></thead>
+    <tbody>
+      <tr><td>Stage with UICC TNM 9th edition and the IARC–WHO classification.</td><td>V, A</td></tr>
+      <tr><td>Medical and family history, including menopausal status (oestradiol and FSH if uncertain).</td><td>V, A</td></tr>
+      <tr><td>Baseline bloods (full blood count, liver and renal function, alkaline phosphatase, calcium) before surgery and systemic therapy.</td><td>V, A</td></tr>
+      <tr><td>Mammography and ultrasound, including axillary ultrasound, for initial staging.</td><td>V, A</td></tr>
+      <tr><td>Chest and abdominal CT or MRI for clinically node-positive disease, tumours ≥5 cm, aggressive biology, or signs of metastasis.</td><td>III, A</td></tr>
+      <tr><td>Bone scintigraphy can be recommended, especially in high risk or when imaging is inconclusive. FDG–PET–CT can replace CT and bone scan.</td><td>II, B<br>II, B</td></tr>
+      <tr><td>Treat in specialised breast units by a multidisciplinary team, where available.</td><td>III, A</td></tr>
+      <tr><td>Consider age alongside other factors, but it should not be the primary determinant of treatment.</td><td>IV, A<br>IV, E</td></tr>
+      <tr><td>Discuss fertility and fertility preservation with younger premenopausal patients, whatever the stage, before any systemic treatment.</td><td>V, A</td></tr>
+      <tr><td>Treat breast cancer in pregnancy by standard principles adapted to gestational age.</td><td>IV, A</td></tr>
+      <tr><td>Involve patients actively in all decisions.</td><td>V, A</td></tr>
+      <tr><td>Start neoadjuvant therapy promptly after staging (ideally within 2–4 weeks); adjuvant therapy within 4–6 weeks.</td><td>V, A<br>IV, A</td></tr>
+    </tbody>
+  </table>
+</details>
+</section>
+
+<section id="local" style="--line:var(--l-loc)">
+<details class="sec-d" open><summary><h2 class="sec">Surgery, axilla and radiotherapy</h2></summary>
+  <div class="crumb"><i></i>Locoregional line · breast, axilla, RT</div>
+  <p class="lede">Breast-conserving surgery with clear margins, sentinel node biopsy for cN0, and completion axillary dissection for more than two positive sentinel nodes, SLNB-ineligible patients, or residual macrometastatic or SLN/TAD-positive nodes after neoadjuvant therapy.</p>
+  <table class="recs">
+    <thead><tr><th class="caps">Recommendation</th><th class="caps">LoE, GoR</th></tr></thead>
+    <tbody>
+      <tr><td>Surgery with or without RT for most EBCs.</td><td>I, A</td></tr>
+      <tr><td>BCS with or without RT if clear margins are achievable: "no ink on tumour" for invasive disease, ≥2 mm for DCIS. Tumour bed clipping can be recommended to guide RT.</td><td>I, A<br>IV, B</td></tr>
+      <tr><td>SLNB is the axillary staging procedure for clinically node-negative disease.</td><td>I, A</td></tr>
+      <tr><td>SLNB is <b>not</b> routinely recommended for selected low-risk patients planned for BCS with whole-breast RT (e.g. postmenopausal, HR+, HER2−, &lt;2 cm, ductal G1–2, no LVI, negative axillary ultrasound).</td><td>I, D</td></tr>
+      <tr><td>Completion ALND for &gt;2 positive SLNs or SLNB-ineligible patients.</td><td>II, A</td></tr>
+      <tr><td>Axillary RT can be recommended instead of completion ALND for T1–T2 cN0 with 1–2 positive SLNs.</td><td>II, B</td></tr>
+      <tr><td>After neoadjuvant therapy: SLNB for cN0 at diagnosis. SLNB or targeted axillary dissection (TAD) for cN+ converting to ycN0.</td><td>III, B<br>III, B</td></tr>
+      <tr><td>Completion ALND for residual macrometastatic nodes (ycN+ or ypN+) or SLN/TAD-positive disease after neoadjuvant therapy.</td><td>II, B</td></tr>
+      <tr><td>Completion ALND is not routinely considered for micrometastases (HR+/HER2− or HER2+) or isolated tumour cells, pending trials.</td><td>III, D</td></tr>
+      <tr><td>Routine RNI is <b>not</b> recommended for cT1–3 cN1 achieving ypN0 after neoadjuvant chemotherapy.</td><td>II, E</td></tr>
+      <tr><td><b>ESMO text, ungraded:</b> whole-breast RT after BCS halves 10-year recurrence. Boost mainly for younger patients, high grade or an extensive intraductal component. Partial breast irradiation for low-risk patients by ESTRO–ACROP criteria. Omitting RT in older low-risk patients on ET raises local recurrence without affecting survival. In node-positive disease, PMRT with RNI reduces recurrence and BC and overall mortality at 15 years, with greater benefit with ≥4 positive nodes. Hypofractionation is standard.</td><td>—</td></tr>
+    </tbody>
+  </table>
+</details>
+</section>
+
+<section id="her2" style="--line:var(--l-her2)">
+<details class="sec-d" open><summary><h2 class="sec">HER2-positive</h2></summary>
+  <div class="crumb"><i></i>HER2 line · 12 months of HER2-directed therapy</div>
+  <p class="lede">HER2-directed therapy for 12 months with 12–24 weeks of concurrent chemotherapy. Nonanthracycline backbones are preferred. Residual disease after neoadjuvant therapy changes the postneoadjuvant drug.</p>
+  <div class="route" role="table" aria-label="HER2-positive EBC">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">Core rule</span>HER2-directed therapy for 12 months, with concurrent chemotherapy for 12–24 weeks, across neoadjuvant and/or adjuvant settings</div><div class="g">I, A</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Backbone</span>Preferred: nonanthracycline (e.g. taxane–carboplatin) [I, A]. Anthracycline–taxane [I, B]. Taxane monotherapy may be considered [I, C].</div><div class="g">I, A · I, B · I, C</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">With ET and RT</span>If ET is indicated, start it after chemotherapy is finished, alongside the HER2-directed therapy [I, A]. HER2 therapy can run concurrently with RT [III, B]. Cardiac monitoring before, during and after [II, B].</div><div class="g">I, A · III, B · II, B</div></div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">cT1 cN0 · primary surgery</span>pT1b–c pN0: adjuvant paclitaxel–trastuzumab [III, B]; selected pT1a pN0: may be considered [III, C]. Neither is EMA- or FDA-approved for this use.</div><div class="g">III, B · III, C</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">cT1 cN0 surgery · ≥pT2 pN0 or pN+</span>For ≥pT2 pN0: adjuvant chemotherapy, then 1 year of trastuzumab [MCBS A]. Node-positive: adjuvant chemotherapy–trastuzumab–pertuzumab [MCBS C].</div><div class="g">I, A · I, A</div></div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">≥cT2 N0 · neoadjuvant</span>Chemotherapy–trastuzumab–pertuzumab</div><div class="g">I, A<small>MCBS C</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Selected high risk (≥cT3 cN0 or cN+)</span>Neoadjuvant chemotherapy–trastuzumab–pertuzumab [I, A; MCBS C]. T-DXd then taxane–trastuzumab–pertuzumab can be considered, especially if anthracyclines are unsuitable [I, B; FDA approved, not EMA approved].</div><div class="g">I, A · I, B</div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">pCR after neoadjuvant therapy</span>cN0 at diagnosis: trastuzumab [I, A]. Clinically or pathologically node-positive at diagnosis: trastuzumab–pertuzumab [I, A; MCBS C].</div><div class="g">I, A · I, A</div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">Residual node-negative disease</span>Postneoadjuvant T-DM1</div><div class="g">I, A<small>MCBS B (AT)</small></div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">High-risk residual disease</span>Inoperable at diagnosis (cT4 cN0–3 or cT1–3 cN2–3) whatever ypN, or operable (cT1–3 cN0–1) and ypN+: postneoadjuvant T-DXd, if not given before. FDA approved; EMA CHMP positive opinion.</div><div class="g">I, A<small>MCBS A (AT)</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">High-risk HR+ disease</span>Extended neratinib–ET can be considered</div><div class="g">I, B<small>MCBS C (AT)</small></div></div>
+  </div>
+</details>
+</section>
+
+<section id="tnbc" style="--line:var(--l-tn)">
+<details class="sec-d" open><summary><h2 class="sec">Triple-negative</h2></summary>
+  <div class="crumb"><i></i>TNBC line · size and nodes decide the sequence</div>
+  <p class="lede">For stage II–III, neoadjuvant chemo-immunotherapy with pembrolizumab, then adjuvant pembrolizumab. Residual disease after any neoadjuvant chemotherapy: adjuvant capecitabine or, with germline BRCA1/2, olaparib for 1 year. cT1a–b cN0 has primary surgery; cT1c–4 cN0 or cN+ has neoadjuvant chemotherapy.</p>
+  <div class="route" role="table" aria-label="TNBC EBC">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">cT1a–b cN0 · primary surgery</span>pT1a pN0: adjuvant systemic therapy not typically recommended [IV, D]. pT1b pN0: consider individually [IV, C]. ≥pT1c pNany: adjuvant chemotherapy [I, A].</div><div class="g">IV, D · IV, C · I, A</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">≥pT2 or pN+ · germline BRCA1/2</span>Adjuvant olaparib for 1 year after chemotherapy</div><div class="g">I, A<small>MCBS A</small></div></div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">cT1c–4 cN0</span>Neoadjuvant chemotherapy is preferred</div><div class="g">I, A</div></div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">Stage II–III (cT2–4 or cN+)</span>Neoadjuvant carboplatin–taxane–pembrolizumab, then anthracycline–cyclophosphamide–pembrolizumab, unless contraindicated</div><div class="g">I, A<small>MCBS B (AT)</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Anthracyclines not possible</span>Nonanthracycline regimens can be considered</div><div class="g">V, B</div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">After neoadjuvant pembrolizumab</span>After surgery: Adjuvant pembrolizumab</div><div class="g">I, A<small>MCBS B (AT)</small></div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">Residual disease</span>After any neoadjuvant chemotherapy: adjuvant capecitabine [I, A]. With germline BRCA1/2: adjuvant olaparib for 1 year [I, A; MCBS A].</div><div class="g">I, A · I, A</div></div>
+  </div>
+</details>
+</section>
+
+<section id="hr" style="--line:var(--l-hr)">
+<details class="sec-d" open><summary><h2 class="sec">HR-positive, HER2-negative</h2></summary>
+  <div class="crumb"><i></i>Luminal line · ET for all, intensified by risk</div>
+  <p class="lede">Endocrine therapy for HR+ disease, unless contraindicated or of very low benefit. Chemotherapy for high risk, guided by genomic assays. Escalation by risk: OFS, extended ET, abemaciclib or ribociclib, giredestrant, olaparib for gBRCA. Bisphosphonates for postmenopausal or OFS-treated patients.</p>
+  <div class="route" role="table" aria-label="HR-positive EBC">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">All HR+</span>ET, unless contraindicated or very low benefit</div><div class="g">I, A</div></div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">High risk · chemotherapy</span>Neoadjuvant or adjuvant chemotherapy, then adjuvant ET [I, A]. Genomic assays guide adjuvant chemotherapy: postmenopausal ≤pN2 [I, A]; premenopausal pN0, with individual discussion in pN1 [I, B].</div><div class="g">I, A · I, B</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Premenopausal</span>Low risk: tamoxifen alone [I, A]. High risk: OFS plus AI or tamoxifen [I, A].</div><div class="g">I, A · I, A</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Postmenopausal</span>Adjuvant AI [I, A]. Tamoxifen alone for low risk or AI intolerance or contraindication [I, B].</div><div class="g">I, A · I, B</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Extended ET (&gt;5 years)</span>Postmenopausal high risk [I, A]. Premenopausal high risk [III, B].</div><div class="g">I, A · III, B</div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">CDK4/6 inhibitors</span>Abemaciclib–ET for 2 years, stage III or high-risk stage II [MCBS B (AT)]. Ribociclib–AI for 3 years, high-risk stage II–III [MCBS A (AT)].</div><div class="g">I, A · I, A</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Giredestrant</span>5 years (plus OFS if premenopausal) could be recommended for ER+, HER2−, stage I–III at intermediate to high risk. FDA approved, not EMA approved.</div><div class="g">I, B</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">High risk · germline BRCA1/2</span>Olaparib–ET for 1 year after (neo)adjuvant chemotherapy [I, A; MCBS A]. Sequential olaparib then CDK4/6 inhibitor may be recommended in selected cases [V, C]. Concurrent olaparib plus CDK4/6 inhibitor is <b>not</b> recommended [V, E].</div><div class="g">I, A · V, C · V, E</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Bone</span>Adjuvant bisphosphonates for 3–5 years in postmenopausal or OFS-treated patients, especially high risk or bone loss</div><div class="g">I, A</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">HR+ DCIS after BCS</span>Adjuvant ET (AI or tamoxifen) [I, A]. Low-dose tamoxifen as an alternative, particularly postmenopausal when toxicity limits full-dose therapy [I, A].</div><div class="g">I, A · I, A</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Low-risk DCIS</span>Active monitoring (with or without ET) may be recommended in selected patients, within shared decision-making</div><div class="g">I, C</div></div>
+  </div>
+</details>
+</section>
+
+<section id="special" style="--line:var(--l-sp)">
+<details class="sec-d" open><summary><h2 class="sec">Special situations</h2></summary>
+  <div class="crumb"><i></i>Older patients · male EBC · rare histologies</div>
+  <table class="recs">
+    <thead><tr><th class="caps">Recommendation</th><th class="caps">LoE, GoR</th></tr></thead>
+    <tbody>
+      <tr><td><b>Older patients:</b> decide by geriatric screening or assessment, life expectancy, wishes and tumour biology, avoiding over- and undertreatment.</td><td>III, A</td></tr>
+      <tr><td>Fit older patients: standard therapy, appropriately adapted. RT is not typically considered for selected low-risk HR+ disease on ET.</td><td>I, A<br>III, D</td></tr>
+      <tr><td>Adjuvant chemotherapy can be considered for carefully selected fit older patients with high-risk disease, after geriatric assessment. It cannot be routinely recommended for HR+, HER2− disease, even with genomic high risk.</td><td>III, B<br>I, D</td></tr>
+      <tr><td>Medically inoperable or limited life expectancy: primary ET for HR+, HER2− may be considered. Watch and wait may be considered.</td><td>V, C<br>V, C</td></tr>
+      <tr><td><b>Male EBC:</b> adjuvant tamoxifen for ER+ disease. Tamoxifen or AI with gonadal suppression can also be recommended. Extended ET may be recommended in high risk.</td><td>IV, A<br>III, B · V, C</td></tr>
+      <tr><td>Male EBC: chemotherapy, immunotherapy and targeted therapy as for women. Genetic counselling for germline testing.</td><td>V, A<br>V, A</td></tr>
+      <tr><td><b>Transgender and gender-diverse patients:</b> multidisciplinary, individualised care respecting identity.</td><td>V, A</td></tr>
+      <tr><td>Lobular BC: neoadjuvant chemotherapy can be considered for atypical, higher-grade, HER2+ or TNBC lobular types.</td><td>IV, B</td></tr>
+      <tr><td>Classical adenoid cystic carcinoma: adjuvant chemotherapy not routine; higher-grade, solid-basaloid or node-positive cases individually. Stage I node-negative low-grade metaplastic and low-risk apocrine carcinoma: adjuvant chemotherapy not typically considered.</td><td>IV, D · IV, C<br>IV, D</td></tr>
+      <tr><td>Breast sarcomas: follow the ESMO soft tissue and visceral sarcoma CPG. Preoperative chemotherapy or RT can be recommended in high risk.</td><td>I, A<br>IV, B</td></tr>
+      <tr><td>Benign and borderline phyllodes: wide local excision. No routine nodal dissection or systemic therapy.</td><td>IV, B<br>IV, E</td></tr>
+      <tr><td>BIA-ALCL: early stage, implant removal and complete capsulectomy. Advanced stage, multimodal lymphoma therapy.</td><td>IV, A<br>II, A</td></tr>
+    </tbody>
+  </table>
+</details>
+</section>
+
+<section id="followup">
+<details class="sec-d" open><summary><h2 class="sec">Follow-up and survivorship</h2></summary>
+  <div class="crumb"><i></i>Follow-up · long-term implications</div>
+  <table class="recs">
+    <thead><tr><th class="caps">Recommendation</th><th class="caps">LoE, GoR</th></tr></thead>
+    <tbody>
+      <tr><td>Risk-adapted follow-up focused on recurrence, late effects and long-term health.</td><td>V, A</td></tr>
+      <tr><td>Clinical review every 6 months for 5 years, then yearly.</td><td>I, A</td></tr>
+      <tr><td>Yearly mammography, possibly de-escalated in selected low-risk survivors. Add ultrasound and/or MRI when clinically indicated.</td><td>I, A<br>IV, C</td></tr>
+      <tr><td>Symptom-directed investigations can be recommended.</td><td>V, B</td></tr>
+      <tr><td>Routine ctDNA for residual disease or recurrence monitoring is <b>not</b> recommended outside trials.</td><td>V, D</td></tr>
+      <tr><td>Long-term management of sequelae (bone, cardiovascular, gynaecological, sexual health), plus fertility and pregnancy counselling.</td><td>III, A</td></tr>
+      <tr><td>Lower-risk HR+, HER2− patients wishing to conceive on ET: pause after 18–30 months, for up to 2 years, to attempt pregnancy.</td><td>III, A</td></tr>
+      <tr><td>Comprehensive survivorship care: needs assessment, interventions for sequelae, health behaviour support, coordinated care and digital tools where available.</td><td>III, A</td></tr>
+    </tbody>
+  </table>
+</details>
+</section>
+
+<section id="quiz" style="--line:var(--l-quiz)">
+<details class="sec-d" open><summary><h2 class="sec">Self-quiz</h2></summary>
+  <div class="crumb"><i></i>Self-quiz · exam and clinic</div>
+  <p class="lede"><span class="screen-only">Answer first, then tap "Show answer". Each answer gives its grade and links back to its section.</span><span class="print-only">Write your answer on the lines. The answer key, with grades, is on the last pages.</span></p>
+  <ol class="quiz">
+    <li><div class="q">What mammography screening is recommended for average-risk women?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Every 2–3 years at age 50–69 [I, A]. It can also be recommended at 40–49 and 70–74, with limited evidence [I, B]. <cite><a href="#diagnosis">Screening</a></cite></div></details></li>
+    <li><div class="q">Should PD-L1 guide treatment in early TNBC?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">No. <cite>[I, E] · <a href="#diagnosis">Pathology</a></cite></div></details></li>
+    <li><div class="q">When can gene expression assays be recommended?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">HR+, HER2− EBC with an uncertain indication for adjuvant chemotherapy and ≤3 positive nodes [I, B]. They guide chemotherapy in postmenopausal ≤pN2 [I, A] and premenopausal pN0 [I, B]. <cite><a href="#hr">HR+ line</a></cite></div></details></li>
+    <li><div class="q">Who needs chest and abdominal imaging at staging?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Clinically node-positive disease, tumours ≥5 cm, aggressive biology, or clinical or laboratory signs of metastasis. <cite>[III, A] · <a href="#staging">Staging</a></cite></div></details></li>
+    <li><div class="q">What margins are needed for breast-conserving surgery?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">"No ink on tumour" for invasive disease; ≥2 mm for DCIS. <cite>[I, A] · <a href="#local">Surgery</a></cite></div></details></li>
+    <li><div class="q">T1 cN0, BCS, 2 positive sentinel nodes. Completion ALND?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Axillary RT can be recommended instead [II, B]; the text supports omitting ALND with 1–2 positive SLNs without extracapsular extension, with BCS and RT (ungraded). Completion ALND is recommended for &gt;2 positive SLNs [II, A]. <cite><a href="#local">Axilla</a></cite></div></details></li>
+    <li><div class="q">cT2 cN1 converts to ycN0 after neoadjuvant therapy. Axillary surgery?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">SLNB or targeted axillary dissection [III, B]. Completion ALND if residual macrometastatic or SLN/TAD-positive disease [II, B]. <cite><a href="#local">Axilla</a></cite></div></details></li>
+    <li><div class="q">How long is HER2-directed therapy, and which chemotherapy backbone is preferred?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">12 months, with 12–24 weeks of concurrent chemotherapy [I, A]. Preferred backbone: nonanthracycline, e.g. taxane–carboplatin [I, A]. <cite><a href="#her2">HER2 line</a></cite></div></details></li>
+    <li><div class="q">pT1b pN0 HER2+ after primary surgery: what adjuvant therapy?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Paclitaxel–trastuzumab can be recommended [III, B], not EMA- or FDA-approved for this use. <cite><a href="#her2">HER2 line</a></cite></div></details></li>
+    <li><div class="q">HER2+ with residual node-negative disease after neoadjuvant therapy: postneoadjuvant drug?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">T-DM1 [I, A; MCBS B (AT)]. <cite><a href="#her2">HER2 line</a></cite></div></details></li>
+    <li><div class="q">Which HER2+ patients get postneoadjuvant T-DXd?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">High-risk disease after neoadjuvant therapy: inoperable at diagnosis (cT4 cN0–3 or cT1–3 cN2–3) whatever the ypN status, or operable (cT1–3 cN0–1) and ypN+, if T-DXd wasn't given before [I, A; MCBS A (AT)]. <cite><a href="#her2">HER2 line</a></cite></div></details></li>
+    <li><div class="q">pCR after neoadjuvant therapy, clinically node-positive at diagnosis, HER2+: postneoadjuvant therapy?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Trastuzumab–pertuzumab [I, A; MCBS C]. If cN0 at diagnosis: trastuzumab [I, A]. <cite><a href="#her2">HER2 line</a></cite></div></details></li>
+    <li><div class="q">Stage II TNBC: what neoadjuvant regimen?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Carboplatin–taxane–pembrolizumab, then anthracycline–cyclophosphamide–pembrolizumab, followed by adjuvant pembrolizumab [I, A; MCBS B (AT)]. <cite><a href="#tnbc">TNBC line</a></cite></div></details></li>
+    <li><div class="q">TNBC with residual disease after neoadjuvant chemotherapy, germline BRCA wild-type. Adjuvant option?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Capecitabine [I, A]. With germline BRCA1/2: olaparib for 1 year [I, A; MCBS A]. <cite><a href="#tnbc">TNBC line</a></cite></div></details></li>
+    <li><div class="q">pT1a pN0 TNBC after surgery: adjuvant systemic therapy?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Not typically recommended [IV, D]. pT1b: individual consideration [IV, C]. ≥pT1c: adjuvant chemotherapy [I, A]. <cite><a href="#tnbc">TNBC line</a></cite></div></details></li>
+    <li><div class="q">Premenopausal, high-risk HR+ EBC: what endocrine strategy?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">OFS plus an AI or tamoxifen [I, A]. Extended ET can also be recommended [III, B]. <cite><a href="#hr">HR+ line</a></cite></div></details></li>
+    <li><div class="q">Abemaciclib or ribociclib: what are the durations and populations?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Abemaciclib–ET for 2 years: stage III or high-risk stage II [I, A; MCBS B (AT)]. Ribociclib–AI for 3 years: high-risk stage II–III [I, A; MCBS A (AT)]. <cite><a href="#hr">HR+ line</a></cite></div></details></li>
+    <li><div class="q">High-risk HR+ with germline BRCA after chemotherapy: can olaparib and a CDK4/6 inhibitor be combined?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Not concurrently [V, E]. Olaparib–ET for 1 year is recommended [I, A; MCBS A]. A sequence of olaparib then a CDK4/6 inhibitor may be recommended in selected cases [V, C]. <cite><a href="#hr">HR+ line</a></cite></div></details></li>
+    <li><div class="q">Who gets adjuvant bisphosphonates, and for how long?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Postmenopausal or OFS-treated patients, for 3–5 years, especially with high risk or bone loss. <cite>[I, A] · <a href="#hr">HR+ line</a></cite></div></details></li>
+    <li><div class="q">A survivor on ET for HR+, HER2− disease wants to conceive. What does ESMO say?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">For lower-risk disease, pause ET after 18–30 months, for up to 2 years, to attempt pregnancy. <cite>[III, A] · <a href="#followup">Follow-up</a></cite></div></details></li>
+  </ol>
+  <div class="answer-key" aria-hidden="true">
+    <h3>Answer key</h3>
+    <ol></ol>
+  </div>
+</details>
+</section>
+
+<footer class="colophon">
+  <p><b>Source.</b> Early breast cancer: ESMO Clinical Practice Guideline for diagnosis, treatment and follow-up. <i>Ann Oncol</i> 2027;38(1):9–26, doi:10.1016/j.annonc.2026.11.003.</p>
+  <p>Study aid for personal use, not a clinical reference. The prescribing information approved by regulators is the authoritative source for indications. Check against the current guideline at esmo.org/guidelines.</p>
+</footer>
+
+</main>
+<aside class="margin" aria-hidden="true"></aside>
+</div>
+
+<script>
+// Open a collapsed section when navigating to it, and open everything before printing.
+(function(){
+  function openTo(id){var el=id&&document.getElementById(id);var d=el&&el.querySelector('details.sec-d');if(d)d.open=true;}
+  addEventListener('hashchange',function(){openTo(location.hash.slice(1));});
+  openTo(location.hash.slice(1));
+  addEventListener('beforeprint',function(){document.querySelectorAll('details.sec-d').forEach(function(d){d.open=true;});});
+})();
+// Print: copy each quiz answer into the answer key at the end.
+(function(){
+  var key=document.querySelector('.answer-key ol');
+  document.querySelectorAll('.quiz .a').forEach(function(a){
+    var li=document.createElement('li'); li.innerHTML=a.innerHTML; key.appendChild(li);
+  });
+})();
+</script>
+</body>
+</html>
