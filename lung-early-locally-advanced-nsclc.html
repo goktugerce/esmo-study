@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Early and locally advanced NSCLC · ESMO Study Line</title>
+<style>
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url("assets/fonts/archivo-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url("assets/fonts/archivo-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  --ink:#121212; --ink-2:#3d3d3d; --rule:#d9d9d9; --paper:#fff; --note:#ececec;
+  --signal:#d8202a;
+  --l-gen:#5a5a5a; --l-s1:#1f5fa8; --l-wt:#2e8b57; --l-drv:#c77d12; --l-loc:#8a5a2b; --l-un:#6b3fa0; --l-quiz:#121212;
+  --line:var(--l-gen);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+::selection{background:var(--ink);color:#fff}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.caps{text-transform:uppercase;letter-spacing:.08em;font-size:12px;font-weight:700}
+
+/* masthead */
+.mast{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:2px solid var(--ink);display:grid;grid-template-columns:240px 1fr auto;gap:24px;align-items:end;padding:14px 32px 10px}
+.mast b{font-size:14px;text-transform:uppercase;letter-spacing:.08em;font-weight:800}
+.mast .what{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2)}
+.mast .ver{display:flex;gap:12px;align-items:center;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2)}
+.key{background:var(--signal);color:#fff;font-weight:700;padding:2px 7px;letter-spacing:.04em}
+
+/* frame */
+.frame{display:grid;grid-template-columns:240px minmax(0,1fr) 280px}
+nav.index{position:sticky;top:58px;align-self:start;height:calc(100vh - 58px);overflow:auto;border-right:1px solid var(--ink);padding:22px 0 24px 32px}
+nav.index h2{margin:0 0 10px;color:var(--ink-2)}
+nav.index a{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:center;padding:9px 16px 9px 0;border-top:1px solid var(--rule);font-weight:600;text-decoration:none}
+nav.index a i{width:14px;height:14px;background:var(--c)}
+nav.index a em{font-style:normal;font-size:12px;color:var(--ink-2);font-weight:500}
+nav.index a:hover span{text-decoration:underline}
+main{padding:8px 48px 80px;min-width:0}
+aside.margin{border-left:1px solid var(--ink);background:repeating-linear-gradient(var(--paper) 0 31px,var(--note) 31px 32px)}
+
+/* sections */
+section{--line:var(--l-gen);padding-top:40px}
+section+section{border-top:2px solid var(--ink);margin-top:48px}
+.crumb{display:flex;gap:10px;align-items:center;color:var(--ink-2);font-size:14px;font-weight:600;margin:-4px 0 12px}
+.crumb i{width:14px;height:14px;background:var(--line)}
+h1{font-size:32px;line-height:1.08;letter-spacing:-.015em;font-weight:750;margin:6px 0 10px;text-wrap:balance}
+h2.sec{font-size:32px;line-height:1.1;letter-spacing:-.012em;font-weight:750;margin:8px 0 10px;text-wrap:balance}
+h3,h2.sub{font-size:20px;line-height:1.25;font-weight:700;margin:36px 0 10px;text-wrap:balance}
+p{margin:0 0 14px;max-width:68ch}
+.lede{font-size:18px;line-height:1.55;color:#262626;max-width:64ch}
+.evidence{font-size:14px;color:var(--ink-2);max-width:68ch;margin-top:12px}
+.evidence b{color:var(--ink)}
+
+/* route = timetable */
+.route{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(128px,190px);border-top:2px solid var(--ink);margin:6px 0 4px}
+.route .h{padding:7px 0;border-bottom:1px solid var(--ink);color:var(--ink-2)}
+.route .h.r{text-align:right}
+.stop{display:contents}
+.stop>div{padding:11px 0;border-bottom:1px solid var(--rule)}
+.stem{position:relative}
+.stem::before{content:"";position:absolute;left:15px;top:0;bottom:0;width:6px;background:var(--line)}
+.stem::after{content:"";position:absolute;left:9px;top:15px;width:18px;height:18px;border-radius:50%;background:var(--paper);border:4px solid var(--line)}
+.stop.pd .stem::after{border-radius:0;transform:rotate(45deg) scale(.8);border-color:var(--ink);background:var(--ink)}
+.stop.branch .stem::after{left:11px;width:14px;height:14px;border-width:3px;top:17px}
+.stop .k{display:block;margin-bottom:2px}
+.stop .t{padding-right:24px}
+.stop .t>*{max-width:62ch}
+.stop .t ul{margin:4px 0 0;padding-left:18px}
+.stop .t li{margin:2px 0}
+.g{text-align:right;font-weight:700;padding-left:16px!important;white-space:normal;text-wrap:balance}
+.g small,.g .was{display:block;font-weight:500;font-size:12px;color:var(--ink-2);white-space:normal}
+.chg{color:var(--signal)}
+.g .was{color:var(--signal)}
+.flag{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--ink-2);white-space:normal;display:inline-block}
+.flag{border:1px solid var(--ink-2);padding:0 4px;margin-left:4px}
+.new{display:inline-block;background:var(--signal);color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;padding:0 5px;margin-right:6px;vertical-align:2px}
+.fn{font-size:13px;color:var(--ink-2);margin:8px 0 0;max-width:68ch}
+
+/* tables (testing, staging) */
+table.recs{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);margin:6px 0}
+table.recs th{text-align:left;padding:7px 0;border-bottom:1px solid var(--ink);color:var(--ink-2)}
+table.recs th:last-child,table.recs td:last-child{text-align:right;white-space:nowrap;padding-left:16px;font-weight:700;vertical-align:top}
+table.recs td{padding:10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+table.recs td:first-child{max-width:62ch}
+
+/* legend */
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 32px;border-top:2px solid var(--ink);margin-top:20px}
+.legend div{padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.legend dt{font-weight:700}
+.legend dd{margin:2px 0 0}
+
+/* quiz */
+.quiz{counter-reset:q;padding:0;margin:8px 0 0;list-style:none}
+.quiz li{counter-increment:q;border-top:1px solid var(--rule);padding:14px 0 14px 44px;position:relative}
+.quiz li::before{content:counter(q,decimal-leading-zero);position:absolute;left:0;top:14px;font-weight:800;color:var(--ink-2)}
+.quiz .q{font-weight:600;max-width:64ch}
+.quiz details{margin-top:6px}
+.quiz summary{cursor:pointer;display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:4px 0;border-bottom:1.5px solid var(--ink);list-style:none}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz details[open] summary{color:var(--ink-2);border-color:var(--ink-2)}
+.quiz .a{margin-top:8px;max-width:64ch}
+.quiz .a cite{font-style:normal;color:var(--ink-2);font-size:13px}
+.lines,.answer-key{display:none}
+
+footer.colophon{border-top:2px solid var(--ink);margin-top:56px;padding-top:16px;font-size:14px;color:var(--ink-2)}
+footer.colophon p{max-width:72ch}
+
+/* departure-board caps */
+.caps,.mast b,.mast .what,.mast .ver{font-stretch:76%}
+.caps{letter-spacing:.07em}
+.key{font-stretch:80%;white-space:nowrap}
+.g{font-stretch:90%}
+nav.index a span{font-stretch:92%}
+/* collapsible sections */
+details.sec-d>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px}
+details.sec-d>summary::-webkit-details-marker{display:none}
+details.sec-d>summary::after{content:"";flex:none;width:11px;height:11px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:translateY(-3px) rotate(45deg);margin-right:8px;transition:transform .25s cubic-bezier(.16,1,.3,1)}
+details.sec-d:not([open])>summary::after{transform:rotate(-45deg)}
+details.sec-d:not([open])>summary{padding-bottom:8px}
+details.sec-d>summary:hover h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+details.sec-d>summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.print-only{display:none}
+.notice{border:1.5px solid var(--ink);padding:10px 14px;margin:4px 0 18px;max-width:68ch;font-size:15px}
+@media (prefers-reduced-motion:reduce){details.sec-d>summary::after{transition:none}}
+
+/* tablet: index becomes a strip, margin hides on screen */
+@media (max-width:1180px){
+  .frame{grid-template-columns:200px minmax(0,1fr)}
+  aside.margin{display:none}
+  nav.index{padding-left:20px}
+  main{padding:8px 32px 64px}
+  .mast{grid-template-columns:200px 1fr auto;padding:12px 20px 10px}
+}
+@media (min-width:600px) and (max-width:860px){
+  nav.index{position:static!important;flex-wrap:wrap!important;overflow:visible!important;padding-top:4px!important;padding-bottom:4px!important}
+  nav.index a{padding:6px 16px 6px 0!important}
+  html{scroll-padding-top:72px!important}
+}
+@media (max-width:860px){
+  .mast{grid-template-columns:1fr;gap:4px}
+  .mast .what{display:none}
+  html{scroll-padding-top:120px}
+  .frame{display:block}
+  nav.index{position:sticky;top:76px;z-index:4;height:auto;display:flex;overflow-x:auto;gap:0;border-right:0;border-bottom:1px solid var(--ink);padding:0 16px;background:var(--paper)}
+  nav.index h2{display:none}
+  nav.index a{border-top:0;grid-template-columns:12px auto;padding:10px 16px 10px 0;white-space:nowrap}
+  nav.index a em{display:none}
+  main{padding:0 16px 56px}
+  h1{font-size:30px} h2.sec{font-size:26px}
+  .route{grid-template-columns:32px minmax(0,1fr) minmax(84px,34%)}
+  .stem::before{left:11px}.stem::after{left:5px}.stop.branch .stem::after{left:7px}
+  .g{padding-left:10px!important}
+}
+
+/* print: A4, wide ruled notes margin on every page */
+@page{size:A4;margin:14mm 12mm 14mm 14mm;@bottom-left{content:counter(page);font:600 8pt Archivo,sans-serif;color:#3d3d3d}}
+@page dx{@top-left{content:"Diagnosis · Staging";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Early and locally advanced NSCLC · ESMO v1.3";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page s1{@top-left{content:"Stage I line";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Early and locally advanced NSCLC · ESMO v1.3";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page wt{@top-left{content:"Wild-type line";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Early and locally advanced NSCLC · ESMO v1.3";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page drv{@top-left{content:"Driver line";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Early and locally advanced NSCLC · ESMO v1.3";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page loc{@top-left{content:"Surgery · Radiotherapy";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Early and locally advanced NSCLC · ESMO v1.3";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page un{@top-left{content:"Unresectable stage III line";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Early and locally advanced NSCLC · ESMO v1.3";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page fu{@top-left{content:"Follow-up";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Early and locally advanced NSCLC · ESMO v1.3";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page quiz{@top-left{content:"Self-quiz · Answer key";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Early and locally advanced NSCLC · ESMO v1.3";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{font-size:10.5pt}
+  .mast{position:static;display:flex;justify-content:space-between;align-items:baseline;gap:4mm;padding:0 0 2mm;width:118mm}
+  .mast b{font-size:9pt}.mast .ver{font-size:8pt;gap:2mm}
+  .mast .what{display:none}
+  .frame{display:block}
+  nav.index{display:none}
+  aside.margin{display:block;position:fixed;top:0;bottom:0;right:0;width:62mm;border-left:.6pt solid var(--ink);background-color:transparent;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='80' preserveAspectRatio='none'%3E%3Crect y='79' width='10' height='1' fill='%23c4c4c4'/%3E%3C/svg%3E");background-size:100% 8mm;background-repeat:repeat-y}
+  main{padding:0;width:118mm}
+  section{padding-top:6mm;margin-top:8mm!important;border-top:.8pt solid var(--ink)!important}
+  section[style]{break-before:page;padding-top:0;margin-top:0!important;border-top:0!important}
+  section.first{break-before:auto;padding-top:8mm}
+  h1{font-size:22pt} h2.sec{font-size:19pt} h3{font-size:12.5pt;margin-top:7mm;break-after:avoid}
+  .lede{font-size:11.5pt}
+  .stop>div,table.recs tr,.quiz li{break-inside:avoid}
+  .route{grid-template-columns:9mm minmax(0,1fr) 27mm}
+  .g{white-space:normal}
+  .crumb,h2.sec,h3,.lede,.route .h{break-after:avoid}
+  .stem::before{left:3mm;width:1.4mm}.stem::after{left:1.6mm;width:4.2mm;height:4.2mm;border-width:1mm;top:3.4mm}
+  .stop.branch .stem::after{left:2mm;width:3.4mm;height:3.4mm}
+  .quiz details>summary{display:none}
+  .quiz details>.a{display:none}
+  .lines{display:block;height:16mm;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='80' preserveAspectRatio='none'%3E%3Crect y='79' width='10' height='1' fill='%23c4c4c4'/%3E%3C/svg%3E");background-size:100% 8mm;background-repeat:repeat-y}
+  .answer-key{display:block;break-before:page}
+  .answer-key ol{padding-left:7mm;margin:0}
+  .answer-key li{margin:0 0 3mm;break-inside:avoid}
+  footer.colophon{break-before:page}
+  .print-only{display:inline}.screen-only{display:none}
+  .legend{grid-template-columns:1fr 1fr;gap:0 6mm;margin-top:4mm}.legend div{padding-top:1.4mm;padding-bottom:1.4mm;font-size:9pt;line-height:1.45}
+  #read h2.sub{margin-top:5mm}
+  details.sec-d>summary{display:block}
+  details.sec-d>summary::after{display:none}
+  section.first{border-top:0!important;margin-top:0!important}
+  .route.short{break-inside:avoid}
+  .evidence{break-before:avoid}
+  .mast,#read{page:intro} #diagnosis,#staging{page:dx} #stage1{page:s1} #wt{page:wt} #driver{page:drv} #local{page:loc} #unres{page:un} #followup{page:fu} #quiz,footer.colophon{page:quiz}
+  a{text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <b>ESMO Study Line · Lung</b>
+  <span class="what">Early and locally advanced NSCLC</span>
+  <span class="ver">Living Guideline v1.3 · Aug 2026</span>
+</header>
+
+<div class="frame">
+<nav class="index" aria-label="Lines">
+  <h2 class="caps">Lines · stops</h2>
+  <a href="#read" style="--c:var(--l-gen)"><i></i><span>How to read</span><em></em></a>
+  <a href="#diagnosis" style="--c:var(--l-gen)"><i></i><span>Screening, diagnosis &amp; biomarkers</span><em>13</em></a>
+  <a href="#staging" style="--c:var(--l-gen)"><i></i><span>Staging &amp; fitness</span><em>14</em></a>
+  <a href="#stage1" style="--c:var(--l-s1)"><i></i><span>Stage I</span><em>10</em></a>
+  <a href="#wt" style="--c:var(--l-wt)"><i></i><span>Resectable II–III · wild-type</span><em>8</em></a>
+  <a href="#driver" style="--c:var(--l-drv)"><i></i><span>Resectable II–III · EGFR, ALK, RET</span><em>7</em></a>
+  <a href="#local" style="--c:var(--l-loc)"><i></i><span>Surgery &amp; radiotherapy</span><em>13</em></a>
+  <a href="#unres" style="--c:var(--l-un)"><i></i><span>Unresectable stage III</span><em>7</em></a>
+  <a href="#followup" style="--c:var(--l-gen)"><i></i><span>Follow-up</span><em>4</em></a>
+  <a href="#quiz" style="--c:var(--l-quiz)"><i></i><span>Self-quiz</span><em>20</em></a>
+</nav>
+
+<main>
+
+<section id="read" class="first">
+  <h1>Early and locally advanced non-small-cell lung cancer</h1>
+  <p class="lede">A condensed study version of the ESMO Living Guideline, v1.3 (August 2026), for stage I–III NSCLC. Each line follows one group from diagnosis through surgery or chemoradiotherapy to adjuvant or consolidation treatment, and every stop carries ESMO's grade.</p>
+  <h2 class="sub">Key: read each stage as a timetable line</h2>
+  <div class="route short" style="--line:var(--l-un)" role="table" aria-label="Key, using real unresectable stage III stops">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">Ring · a stop on the line</span>Unresectable stage III: concurrent chemoradiotherapy, 60 Gy once daily</div><div class="g">I, A</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Small ring · a branch or special case</span>Not fit for concurrent CRT: sequential CRT or RT alone</div><div class="g">I, A</div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">Diamond · after the main treatment</span>EGFR wild-type, no progression after concurrent CRT: durvalumab for 1 year</div><div class="g">I, A<small>MCBS 4</small></div></div>
+  </div>
+  <dl class="legend">
+    <div><dt>[III, A]</dt><dd>Level of evidence (I–V), grade of recommendation (A–E)</dd></div>
+    <div><dt>MCBS A (AT)</dt><dd>ESMO-MCBS v2.0 score (explanatory note, not ESMO: letters are curative-setting scores, numbers non-curative)</dd></div>
+    <div><dt>ESCAT I-A</dt><dd>Actionability tier of the genomic alteration</dd></div>
+    <div><dt>CRT · MDT</dt><dd>Chemoradiotherapy · multidisciplinary team; ChT–ICI = chemotherapy plus immune checkpoint inhibitor</dd></div>
+  </dl>
+  <p class="evidence">Recommendations are restated from ESMO's v1.3 slide set (August 2026). Original guideline: Zer A et al., <i>Ann Oncol</i> 2025;36(11):1245–1262. Where ESMO's algorithm and its recommendation table grade the same point differently, the guide follows the table and says so. This is a study aid, not a clinical reference: check against the current guideline at esmo.org.</p>
+</section>
+
+<section id="diagnosis">
+<details class="sec-d" open><summary><h2 class="sec">Screening, diagnosis and biomarkers</h2></summary>
+  <div class="crumb"><i></i>Epidemiology · pathology · molecular biology</div>
+  <p class="lede">Get a pathological diagnosis before any treatment decision. Test EGFR, ALK, RET and PD-L1 early, as part of the preoperative work-up, because they decide adjuvant and perioperative therapy.</p>
+  <table class="recs">
+    <thead><tr><th class="caps">Recommendation</th><th class="caps">LoE, GoR</th></tr></thead>
+    <tbody>
+      <tr><td>Low-dose CT screening, through established programmes, for current (&gt;30 pack-years) or former (quit &lt;15 years ago) smokers aged 55–74.</td><td>I, A</td></tr>
+      <tr><td>Give optimal smoking-cessation support: counselling, behavioural techniques and pharmacotherapy.</td><td>I, A</td></tr>
+      <tr><td>Clinical stage I–III: pathological diagnosis before any treatment decision.</td><td>IV, A</td></tr>
+      <tr><td>The MDT discusses feasibility and the diagnostic method (bronchoscopy, EBUS-guided sampling, transthoracic biopsy) based on patient and tumour.</td><td>IV, A</td></tr>
+      <tr><td>Surgical diagnosis for small high-risk nodules that can't be sampled less invasively, including PET-negative ones.</td><td>IV, A</td></tr>
+      <tr><td>Diagnose according to the 2021 WHO classification.</td><td>IV, A</td></tr>
+      <tr><td><b>EGFR</b> testing [ESCAT I-A] for stage IB (&gt;3 cm or high risk)–IIIC, to identify candidates for adjuvant or consolidation osimertinib.</td><td>I, A</td></tr>
+      <tr><td><b>RET</b> testing [ESCAT I-A] for stage IB (&gt;3 cm or high risk)–IIIA, to identify candidates for adjuvant selpercatinib.</td><td>I, A</td></tr>
+      <tr><td><b>ALK</b> testing [ESCAT I-A] for resectable stage II (≥4 cm)–IIIA, to identify candidates for adjuvant alectinib.</td><td>I, A</td></tr>
+      <tr><td><b>PD-L1</b> before deciding on pre- or perioperative ChT–ICI in stage II–III.</td><td>IV, A</td></tr>
+      <tr><td>PD-L1 for every resected stage II–IIIA tumour that had no preoperative ChT–ICI, to guide adjuvant immunotherapy.</td><td>I, A</td></tr>
+      <tr><td>Test as early as possible, within the preoperative work-up. For markers needing genomic sequencing, broad NGS can be recommended if feasible.</td><td>IV, A<br>V, B</td></tr>
+      <tr><td>ctDNA detection or clearance after curative treatment should <b>not</b> guide escalation or de-escalation outside trials.</td><td>IV, E</td></tr>
+    </tbody>
+  </table>
+</details>
+</section>
+
+<section id="staging">
+<details class="sec-d" open><summary><h2 class="sec">Staging, lymph nodes and fitness</h2></summary>
+  <div class="crumb"><i></i>Staging · pre-treatment risk assessment</div>
+  <p class="lede">CT and PET for all, then invasive nodal staging (EBUS preferred) whenever the mediastinum is abnormal or the tumour is central, larger than 3 cm, cN1 or FDG-negative. Brain MRI for stage II–III going to curative therapy.</p>
+  <h3>Lymph node staging</h3>
+  <div class="route" style="--line:var(--l-gen)" role="table" aria-label="Lymph node staging">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">All newly diagnosed NSCLC</span>CT and PET, or PET–CT</div><div class="g">I, A</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Mediastinum negative · low risk</span>cN0, peripheral (outer third) and ≤3 cm: go straight to treatment</div><div class="g"></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Mediastinum negative · higher risk</span>cN1, central, &gt;3 cm or FDG-negative primary: invasive mediastinal staging, EBUS preferred</div><div class="g">I, A</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Mediastinum positive</span>FDG-positive or short axis &gt;10 mm: invasive mediastinal and hilar staging, EBUS preferred</div><div class="g">I, A</div></div>
+  </div>
+  <table class="recs">
+    <thead><tr><th class="caps">Recommendation</th><th class="caps">LoE, GoR</th></tr></thead>
+    <tbody>
+      <tr><td>Detailed locoregional IASLC/TNM staging and cardiopulmonary fitness assessment choose the treatment.</td><td>III, A</td></tr>
+      <tr><td>Part-solid tumours: the T category uses the size of the invasive component.</td><td>III, A</td></tr>
+      <tr><td>Evaluate and treat multiple primary tumours as such. With the same histological subtype, NGS distinguishes multiple primaries from intrapulmonary metastasis.</td><td>III, A<br>III, A</td></tr>
+      <tr><td>Contrast CT plus PET (or PET–contrast CT) for nodes. Abnormal nodes need invasive mediastinal and hilar staging by representative endosonography.</td><td>I, A</td></tr>
+      <tr><td>EBUS/EUS-guided needle aspiration for suspicious nodes.</td><td>I, A</td></tr>
+      <tr><td>Pathological staging of resected specimens with IASLC/TNM criteria. Reporting spread through air spaces (STAS) can be recommended.</td><td>IV, A<br>III, B</td></tr>
+      <tr><td>Brain MRI for stage II–III patients considered for curative-intent therapy.</td><td>III, A</td></tr>
+      <tr><td>An MDT assesses functional tolerance for curative-intent therapy.</td><td>IV, A</td></tr>
+      <tr><td>Suspected or confirmed ILD: involve multidisciplinary ILD experts where feasible.</td><td>III, B</td></tr>
+      <tr><td>Surgical candidates: cardiac assessment (recalibrated thoracic revised cardiac risk index) and lung function. ppo-FEV1 and ppo-DLCO ≥60% and no other major comorbidities: proceed without more tests. Either &lt;30%: measure VO2 max. VO2 max &lt;10 ml/kg/min: discuss sublobar resection or non-surgical options.</td><td>IV, A</td></tr>
+    </tbody>
+  </table>
+</details>
+</section>
+
+<section id="stage1" style="--line:var(--l-s1)">
+<details class="sec-d" open><summary><h2 class="sec">Stage I</h2></summary>
+  <div class="crumb"><i></i>Stage I line · operable or inoperable</div>
+  <p class="lede">Operable patients have surgery (sublobar resection or lobectomy; anatomical resection preferred over wedge). Inoperable patients have SBRT. After R0 resection of a T &gt;3–4 cm N0 tumour, test EGFR and RET: osimertinib or selpercatinib if positive. After SBRT, only RET testing applies.</p>
+  <h3>Route 1 · Medically operable</h3>
+  <div class="route" role="table" aria-label="Stage I operable">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">Surgery</span>Sublobar resection for peripheral tumours ≤2 cm with no nodes on CT and PET [I, A], or pure ground-glass [III, B]. Lobectomy for solid tumours &gt;2 cm [II, B].</div><div class="g">III, A</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">R0 · T ≤3 cm N0, or EGFR/RET wild-type</span>Surveillance. A higher stage moves to the stage II–III routes.</div><div class="g">I, A</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">R0 · T &gt;3–4 cm N0 · EGFR ex19del or L858R</span>Osimertinib for 3 years</div><div class="g">I, A<small>MCBS A (AT)</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">R0 · T &gt;3–4 cm N0 · RET rearrangement</span>Selpercatinib for 3 years</div><div class="g">I, A</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">R1</span>Definitive PORT, 60 Gy in 30 fractions. The MDT sets its sequence with any adjuvant therapy [III, A].</div><div class="g">III, C</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">R2</span>MDT discussion</div><div class="g"></div></div>
+  </div>
+  <h3>Route 2 · Medically inoperable</h3>
+  <div class="route" role="table" aria-label="Stage I inoperable">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">SBRT</span>The non-surgical treatment of choice. Also for severe COPD and elderly or frail patients [III, A], and for selected interstitial pulmonary fibrosis after MDT and shared decision [III, B].</div><div class="g">II, A</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">T &gt;3–4 cm · RET rearrangement</span>Selpercatinib for 3 years after SBRT (optional branch)</div><div class="g">I, A</div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">Local progression</span>Salvage surgery, same indications as primary surgery, accepting higher operative risk</div><div class="g">IV, B</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Central or ultracentral tumours</span>Curative-intent RT with more fractionated schedules</div><div class="g">II, A</div></div>
+  </div>
+</details>
+</section>
+
+<section id="wt" style="--line:var(--l-wt)">
+<details class="sec-d" open><summary><h2 class="sec">Resectable stage II–III · EGFR, ALK and RET wild-type</h2></summary>
+  <div class="crumb"><i></i>Wild-type line · ChT–ICI eligible or not</div>
+  <p class="lede">For ChT–ICI candidates, neoadjuvant or perioperative chemo-immunotherapy is standard. Otherwise: surgery, then adjuvant cisplatin if chemotherapy-eligible, then atezolizumab (PD-L1 ≥1% of tumour cells, T ≥5 cm) or pembrolizumab (any PD-L1, T ≥4 cm). Chemotherapy-ineligible patients go straight to adjuvant pembrolizumab.</p>
+  <h3>Route 1 · ChT–ICI eligible</h3>
+  <div class="route short" role="table" aria-label="Wild-type ChT-ICI eligible">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">Neoadjuvant or perioperative ChT–ICI</span>Neoadjuvant nivolumab–ChT · neoadjuvant pembrolizumab–ChT then adjuvant pembrolizumab · durvalumab–ChT then adjuvant durvalumab · nivolumab–ChT then adjuvant nivolumab · tislelizumab–ChT then adjuvant tislelizumab</div><div class="g">I, A<small>all MCBS A (AT)</small></div></div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">Surgery</span>Anatomical resection with nodal dissection (see Surgery)</div><div class="g">III, A</div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">After surgery · perioperative regimens</span>The matching ICI (not after neoadjuvant-only nivolumab–ChT): nivolumab · pembrolizumab · durvalumab · tislelizumab</div><div class="g">I, A</div></div>
+  </div>
+  <h3>Route 2 · Not eligible for ChT–ICI</h3>
+  <div class="route" role="table" aria-label="Wild-type ChT-ICI ineligible">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">Surgery first</span>Then, after R0:</div><div class="g">III, A</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Adjuvant chemotherapy</span>Cisplatin-based chemotherapy for completely resected stage II–III. Carboplatin-based if cisplatin isn't possible.</div><div class="g">I, A · II, B</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">After cisplatin · PD-L1 ≥1%</span>Atezolizumab for 1 year: resected stage II–IIIA (T ≥5 cm), PD-L1 ≥1% of tumour cells</div><div class="g">I, A<small>MCBS A (AT)</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Any PD-L1 · with or without chemo</span>Pembrolizumab for 1 year: resected stage II–IIIA (T ≥4 cm), regardless of PD-L1. In the algorithm, chemotherapy-ineligible patients reach it directly.</div><div class="g">I, A<small>MCBS A (AT)</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">R1 or R2</span>MDT discussion: re-resection, adjuvant ChT, PORT or definitive CRT</div><div class="g"></div></div>
+  </div>
+  <p class="fn">The MDT defines the sequence (neoadjuvant, perioperative or adjuvant) before treatment, with EGFR, ALK, RET and PD-L1 at minimum [V, A]. N2 disease: resectability, and neoadjuvant or perioperative systemic therapy versus concurrent definitive CRT, are decided case by case by an experienced MDT [V, A]. Superior sulcus tumours (T3–4 N0–1): neoadjuvant CRT then surgery after MDT discussion [III, B]. SBRT is also recommended in stage II–III for severe COPD or elderly/frail patients [III, A], and for selected interstitial pulmonary fibrosis [III, B].</p>
+</details>
+</section>
+
+<section id="driver" style="--line:var(--l-drv)">
+<details class="sec-d" open><summary><h2 class="sec">Resectable stage II–III · EGFR, ALK or RET</h2></summary>
+  <div class="crumb"><i></i>Driver line · surgery, then targeted adjuvant therapy</div>
+  <p class="lede">Surgery first. For stage II–III and chemotherapy-eligible patients, adjuvant cisplatin comes before osimertinib or selpercatinib (each for 3 years). For ALK, chemotherapy before alectinib (2 years) may be considered.</p>
+  <div class="route" role="table" aria-label="Driver-positive resectable">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">Surgery</span>Anatomical resection with nodal dissection. R1 or R2: MDT discussion.</div><div class="g">III, A</div></div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">EGFR ex19del or L858R · ESCAT I-A</span>Adjuvant osimertinib for 3 years, for completely resected stage IB–IIIA, after chemotherapy as appropriate</div><div class="g">I, A<small>MCBS A (AT)</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">EGFR · chemotherapy first</span>Cisplatin-based chemotherapy before osimertinib for chemo-eligible stage II–III. Carboplatin if cisplatin isn't possible.</div><div class="g">I, A · I, B</div></div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">ALK rearrangement · ESCAT I-A</span>Adjuvant alectinib for 2 years, for completely resected stage II–IIIA (T ≥4 cm)</div><div class="g">I, A<small>MCBS A</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">ALK · chemotherapy first</span>Adjuvant chemotherapy before alectinib may be considered</div><div class="g">II, C</div></div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">RET rearrangement · ESCAT I-A</span>Adjuvant selpercatinib for 3 years, for stage IB–IIIA after definitive surgery or RT, after chemotherapy as appropriate</div><div class="g">I, A</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">RET · chemotherapy first</span>Cisplatin-based chemotherapy before selpercatinib for chemo-eligible stage II–III. Carboplatin if cisplatin isn't possible.</div><div class="g">I, A · II, B</div></div>
+  </div>
+  <p class="fn">Carboplatin is graded I, B before osimertinib in the recommendation table (the algorithm footnote grades carboplatin II, B) and II, B before selpercatinib.</p>
+</details>
+</section>
+
+<section id="local" style="--line:var(--l-loc)">
+<details class="sec-d" open><summary><h2 class="sec">Surgery and radiotherapy details</h2></summary>
+  <div class="crumb"><i></i>Local line · resectable stage I–III</div>
+  <table class="recs">
+    <thead><tr><th class="caps">Recommendation</th><th class="caps">LoE, GoR</th></tr></thead>
+    <tbody>
+      <tr><td>Offer surgery to every operable stage I–II patient willing to accept its risks.</td><td>III, A</td></tr>
+      <tr><td>Sublobar resection for peripheral, resectable tumours ≤2 cm with no nodes on CT and PET.</td><td>I, A</td></tr>
+      <tr><td>Anatomical resection is preferred over wedge resection.</td><td>I, A</td></tr>
+      <tr><td>Sublobar resection can be recommended for pure ground-glass lesions.</td><td>III, B</td></tr>
+      <tr><td>Lobectomy can be the standard for solid tumours &gt;2 cm.</td><td>II, B</td></tr>
+      <tr><td>Dissect three mediastinal and three hilar nodal stations (IASLC).</td><td>III, A</td></tr>
+      <tr><td>VATS or RATS for stage I–II. Minimally invasive surgery may be considered for resectable stage III, depending on surgeon experience.</td><td>I, A<br>V, C</td></tr>
+      <tr><td>Multifocal lung cancer: complete resection whenever possible. Tumour board discussion for every patient with multifocal disease.</td><td>III, B<br>III, A</td></tr>
+      <tr><td>N2 disease: an experienced MDT decides resectability and perioperative therapy versus definitive CRT, case by case.</td><td>V, A</td></tr>
+      <tr><td>SBRT is the non-surgical treatment of choice for stage I.</td><td>II, A</td></tr>
+      <tr><td>Salvage surgery after SBRT can be offered if feasible, with the same indications as primary surgery, accepting higher operative risk.</td><td>IV, B</td></tr>
+      <tr><td>PORT is <b>not</b> recommended after R0 resection, even with extracapsular nodal extension.</td><td>I, D</td></tr>
+      <tr><td>PORT (60 Gy/30 fractions) may be recommended after R1 resection, following MDT discussion. The MDT sets its sequence with adjuvant therapy.</td><td>III, C<br>III, A</td></tr>
+    </tbody>
+  </table>
+</details>
+</section>
+
+<section id="unres" style="--line:var(--l-un)">
+<details class="sec-d" open><summary><h2 class="sec">Unresectable stage III</h2></summary>
+  <div class="crumb"><i></i>Unresectable line · CRT, then consolidation</div>
+  <p class="lede">Start with EGFR and PD-L1 testing and MDT discussion. Concurrent CRT (60 Gy once daily, 2–3 cycles of a platinum doublet), then consolidation chosen by EGFR status: osimertinib if mutated; durvalumab or sugemalimab if wild-type.</p>
+  <div class="route" role="table" aria-label="Unresectable stage III">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">Concurrent CRT</span>For stage IIIA–C judged unresectable by the MDT. RT 60 Gy once daily. Platinum doublet for 2–3 cycles, preferably cisplatin–etoposide or carboplatin–paclitaxel (all histologies), or cisplatin–pemetrexed (non-squamous).</div><div class="g">I, A</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Not fit for concurrent CRT</span>Sequential CRT or RT alone</div><div class="g">I, A</div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">EGFR-mutated · no progression</span>Osimertinib consolidation after concurrent or sequential CRT</div><div class="g">I, A<small>MCBS 4</small></div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">EGFR wild-type · after concurrent CRT</span>Durvalumab for 1 year, started within 42 days of the end of CRT (the 42-day start is itself graded I, A)</div><div class="g">I, A<small>MCBS 4</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">EGFR wild-type · after sequential CRT</span>Durvalumab for 1 year can also be recommended. The algorithm grades this III, B; MCBS 4.</div><div class="g">II, B</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">EGFR, ALK and ROS1 wild-type</span>Sugemalimab for up to 24 months after concurrent or sequential CRT</div><div class="g">I, A<small>MCBS 3</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">After RT alone</span>Surveillance</div><div class="g">I, A</div></div>
+  </div>
+</details>
+</section>
+
+<section id="followup">
+<details class="sec-d" open><summary><h2 class="sec">Follow-up and survivorship</h2></summary>
+  <div class="crumb"><i></i>Follow-up · long-term implications</div>
+  <table class="recs">
+    <thead><tr><th class="caps">Recommendation</th><th class="caps">LoE, GoR</th></tr></thead>
+    <tbody>
+      <tr><td>After curative treatment, monitor for complications, recurrence and new primaries.</td><td>I, A</td></tr>
+      <tr><td>At least every 6 months for 2 years, then yearly to 5 years: history, examination, bloods and preferably contrast chest CT including the adrenals.</td><td>I, B</td></tr>
+      <tr><td>High risk of recurrence and a salvage candidate: CT every 3–6 months for 3 years, then yearly to 5 years. Tailor frequency for patients unsuitable for salvage or with extra risk factors.</td><td>III, B<br>V, B</td></tr>
+      <tr><td>Selective FDG–PET when serial CT suggests recurrence after SBRT or CRT.</td><td>III, B</td></tr>
+    </tbody>
+  </table>
+</details>
+</section>
+
+<section id="quiz" style="--line:var(--l-quiz)">
+<details class="sec-d" open><summary><h2 class="sec">Self-quiz</h2></summary>
+  <div class="crumb"><i></i>Self-quiz · exam and clinic</div>
+  <p class="lede"><span class="screen-only">Answer first, then tap "Show answer". Each answer gives its grade and links back to its section.</span><span class="print-only">Write your answer on the lines. The answer key, with grades, is on the last pages.</span></p>
+  <ol class="quiz">
+    <li><div class="q">Who should be offered low-dose CT screening?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Current smokers (&gt;30 pack-years) or former smokers who quit &lt;15 years ago, aged 55–74, through established programmes. <cite>[I, A] · <a href="#diagnosis">Diagnosis</a></cite></div></details></li>
+    <li><div class="q">Which stages need EGFR, RET and ALK testing, and for which adjuvant or consolidation drugs?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">EGFR: IB (&gt;3 cm or high risk)–IIIC, for adjuvant or consolidation osimertinib. RET: IB (&gt;3 cm or high risk)–IIIA, for selpercatinib. ALK: resectable II (≥4 cm)–IIIA, for alectinib. All [I, A]. <cite><a href="#diagnosis">Diagnosis</a></cite></div></details></li>
+    <li><div class="q">Should ctDNA after curative treatment guide escalation or de-escalation?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">No, not outside clinical trials. <cite>[IV, E] · <a href="#diagnosis">Diagnosis</a></cite></div></details></li>
+    <li><div class="q">CT/PET shows a negative mediastinum but a 4 cm central tumour. Next step?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Invasive mediastinal staging, EBUS preferred [I, A]. Only cN0, peripheral, ≤3 cm tumours go straight to treatment. <cite><a href="#staging">Staging</a></cite></div></details></li>
+    <li><div class="q">How is the T category assigned for a part-solid tumour?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">By the size of the invasive component. <cite>[III, A] · <a href="#staging">Staging</a></cite></div></details></li>
+    <li><div class="q">ppo-FEV1 of 25%: what next? And what does a VO2 max of 9 ml/kg/min mean?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Below 30%, measure VO2 max. VO2 max &lt;10 ml/kg/min means discussing sublobar resection or non-surgical options. <cite>[IV, A] · <a href="#staging">Staging</a></cite></div></details></li>
+    <li><div class="q">Which tumours suit sublobar resection, and when is lobectomy standard?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Sublobar: peripheral, resectable ≤2 cm with no nodes on CT and PET [I, A], or pure ground-glass [III, B]. Lobectomy: solid tumours &gt;2 cm [II, B]. <cite><a href="#local">Surgery</a></cite></div></details></li>
+    <li><div class="q">How many nodal stations should be dissected?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Three mediastinal and three hilar stations. <cite>[III, A] · <a href="#local">Surgery</a></cite></div></details></li>
+    <li><div class="q">Medically inoperable stage I: treatment of choice, and its grade?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">SBRT [II, A]. For central or ultracentral tumours, more fractionated curative RT [II, A]. <cite><a href="#stage1">Stage I</a></cite></div></details></li>
+    <li><div class="q">Resected stage I, R0, T 3.5 cm N0, EGFR L858R. Adjuvant therapy?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Osimertinib for 3 years [I, A; MCBS A (AT)]. <cite><a href="#stage1">Stage I</a></cite></div></details></li>
+    <li><div class="q">Is PORT indicated after R0 resection with extracapsular nodal extension?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">No [I, D]. PORT (60 Gy/30 fractions) may be recommended after R1 resection, after MDT discussion [III, C]. <cite><a href="#local">Radiotherapy</a></cite></div></details></li>
+    <li><div class="q">Resectable stage II–III, wild-type, fit for ChT–ICI: which regimens are recommended?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Neoadjuvant or perioperative ChT–ICI [I, A; all MCBS A (AT)]: neoadjuvant nivolumab–ChT; or perioperative pembrolizumab, durvalumab, nivolumab or tislelizumab with ChT, followed by the same ICI after surgery. <cite><a href="#wt">Wild-type route 1</a></cite></div></details></li>
+    <li><div class="q">Not eligible for ChT–ICI: after surgery and cisplatin, who gets atezolizumab, and who gets pembrolizumab?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Atezolizumab for 1 year: stage II–IIIA (T ≥5 cm) with PD-L1 ≥1% [I, A]. Pembrolizumab for 1 year: stage II–IIIA (T ≥4 cm), regardless of PD-L1 [I, A]. Both MCBS A (AT). <cite><a href="#wt">Wild-type route 2</a></cite></div></details></li>
+    <li><div class="q">How long are adjuvant osimertinib, alectinib and selpercatinib given?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Osimertinib 3 years, alectinib 2 years, selpercatinib 3 years. All [I, A]. <cite><a href="#driver">Driver line</a></cite></div></details></li>
+    <li><div class="q">ALK-positive resected stage IIIA: is chemotherapy before alectinib required?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">No. It may be considered [II, C]. Alectinib for 2 years is [I, A; MCBS A]. <cite><a href="#driver">Driver line</a></cite></div></details></li>
+    <li><div class="q">What is the RT dose and chemotherapy for concurrent CRT in unresectable stage III?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">60 Gy once daily, with 2–3 cycles of a platinum doublet: cisplatin–etoposide, carboplatin–paclitaxel, or cisplatin–pemetrexed (non-squamous). All [I, A]. <cite><a href="#unres">Unresectable</a></cite></div></details></li>
+    <li><div class="q">EGFR-mutated unresectable stage III, no progression after CRT: consolidation?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Osimertinib, after concurrent or sequential CRT [I, A; MCBS 4]. <cite><a href="#unres">Unresectable</a></cite></div></details></li>
+    <li><div class="q">When must durvalumab start after CRT, and how does its grade differ after sequential CRT?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Within 42 days of the end of CRT. After concurrent CRT: [I, A; MCBS 4]. After sequential CRT: [II, B] in the recommendations ([III, B; MCBS 4] in the algorithm). <cite><a href="#unres">Unresectable</a></cite></div></details></li>
+    <li><div class="q">What molecular status does sugemalimab consolidation require, and for how long is it given?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">EGFR wild-type with no ALK or ROS1 aberrations; up to 24 months after concurrent or sequential CRT [I, A; MCBS 3]. <cite><a href="#unres">Unresectable</a></cite></div></details></li>
+    <li><div class="q">What is the standard surveillance schedule after curative treatment?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">At least every 6 months for 2 years, then yearly to 5 years, preferably with contrast chest CT including the adrenals [I, B]. High-risk salvage candidates: CT every 3–6 months for 3 years [III, B]. <cite><a href="#followup">Follow-up</a></cite></div></details></li>
+  </ol>
+  <div class="answer-key" aria-hidden="true">
+    <h3>Answer key</h3>
+    <ol></ol>
+  </div>
+</details>
+</section>
+
+<footer class="colophon">
+  <p><b>Sources.</b> ESMO Early and Locally Advanced NSCLC Living Guideline v1.3 (August 2026), slide set; Zer A et al. Early and locally advanced non-small-cell lung cancer: ESMO Clinical Practice Guideline for diagnosis, treatment and follow-up. <i>Ann Oncol</i> 2025;36(11):1245–1262, doi:10.1016/j.annonc.2025.08.003.</p>
+  <p>Study aid for personal use, not a clinical reference. The prescribing information approved by regulators is the authoritative source for indications. Check against the current guideline at esmo.org/guidelines.</p>
+</footer>
+
+</main>
+<aside class="margin" aria-hidden="true"></aside>
+</div>
+
+<script>
+// Open a collapsed section when navigating to it, and open everything before printing.
+(function(){
+  function openTo(id){var el=id&&document.getElementById(id);var d=el&&el.querySelector('details.sec-d');if(d)d.open=true;}
+  addEventListener('hashchange',function(){openTo(location.hash.slice(1));});
+  openTo(location.hash.slice(1));
+  addEventListener('beforeprint',function(){document.querySelectorAll('details.sec-d').forEach(function(d){d.open=true;});});
+})();
+// Print: copy each quiz answer into the answer key at the end.
+(function(){
+  var key=document.querySelector('.answer-key ol');
+  document.querySelectorAll('.quiz .a').forEach(function(a){
+    var li=document.createElement('li'); li.innerHTML=a.innerHTML; key.appendChild(li);
+  });
+})();
+</script>
+</body>
+</html>
