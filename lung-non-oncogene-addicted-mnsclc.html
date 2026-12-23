@@ -195,7 +195,7 @@ details.sec-d>summary:focus-visible{outline:2px solid var(--ink);outline-offset:
   .answer-key li{margin:0 0 3mm;break-inside:avoid}
   footer.colophon{break-before:page}
   .print-only{display:inline}.screen-only{display:none}
-  .legend{grid-template-columns:1fr 1fr;gap:0 6mm;margin-top:4mm}.legend div{padding:1.4mm 0;font-size:9pt}
+  .legend{grid-template-columns:1fr 1fr;gap:0 6mm;margin-top:4mm}.legend div{padding-top:1.4mm;padding-bottom:1.4mm;font-size:9pt;line-height:1.45}
   #read h2.sub{margin-top:5mm}
   details.sec-d>summary{display:block}
   details.sec-d>summary::after{display:none}
@@ -334,7 +334,7 @@ details.sec-d>summary:focus-visible{outline:2px solid var(--ink);outline-offset:
   <h3>Route 1 · Before choosing systemic therapy</h3>
   <div class="route short" role="table" aria-label="Squamous selection">
     <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
-    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">Never or former light smoker, long-time ex-smoker, or age &lt;50</span>Run molecular tests. If positive, give targeted therapy (see the oncogene-addicted guide). If negative, follow the PS and PD-L1 routes below.</div><div class="g"></div></div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">Who gets molecular tests</span>Never or former light smokers (&lt;15 pack-years), long-time ex-smokers, or age &lt;50: run molecular tests. If positive, give targeted therapy (see the oncogene-addicted guide). If negative, follow the PS and PD-L1 routes below.</div><div class="g"></div></div>
     <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Oligometastatic</span>Systemic therapy plus local radical therapy (LRT)</div><div class="g">II, B</div></div>
   </div>
 
@@ -386,14 +386,16 @@ details.sec-d>summary:focus-visible{outline:2px solid var(--ink);outline-offset:
     <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps"><span class="new">2025</span>PS 2</span>ICI monotherapy can be considered with PD-L1 ≥50%.</div><div class="g">II, B</div></div>
     <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">PS 0–1 · instead of monotherapy</span>Chemo–ICI · nivolumab–ipilimumab with two cycles of PBC · <span class="new">2025</span>tislelizumab–pemetrexed–platinum (non-squamous only) · <span class="new">2025</span>durvalumab–tremelimumab with chemotherapy (five cycles of tremelimumab)</div><div class="g">IV, B<small>MCBS 4 · 4 · 4</small></div></div>
     <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Duration · PD-L1 ≥50%</span>Adjust to efficacy and tolerability. ICIs can be stopped after 2 years. Stop nivolumab–ipilimumab maintenance after 2 years.</div><div class="g">IV, A · I, A · I, A</div></div>
-    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">Progression · PS 0–2</span>Platinum doublet [I, A / II, A; MCBS 4] ± maintenance pemetrexed [I, A; MCBS 4 / I, B] or gemcitabine [I, C] · PBC–bevacizumab then bevacizumab maintenance [I, A; MCBS 2] ± pemetrexed [I, A] · ICI re-challenge [III, B]</div><div class="g">see text</div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">Progression · PS 0–2</span>Platinum doublet, ± maintenance pemetrexed (I, A; MCBS 4 / I, B) or gemcitabine (I, C)</div><div class="g">I, A / II, A<small>MCBS 4</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Progression · with bevacizumab</span>PBC–bevacizumab, then bevacizumab maintenance ± pemetrexed</div><div class="g">I, A · I, A<small>MCBS 2</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Progression · re-challenge</span>ICI re-challenge, if ICI was stopped earlier for reasons other than progression or severe toxicity</div><div class="g">III, B</div></div>
     <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Progression · PS 3–4</span>Best supportive care alone</div><div class="g">III, A</div></div>
   </div>
 
   <h3>Route 2 · PS 0–1, any PD-L1</h3>
   <div class="route" role="table" aria-label="Non-squamous any PD-L1">
     <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
-    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">First line · ICI–platinum doublet, then ICI ± pemetrexed or bevacizumab</span>Preferred to chemotherapy alone [I, A]. Options: pembrolizumab–pemetrexed–platinum · atezolizumab–bevacizumab–paclitaxel–carboplatin · atezolizumab–carboplatin–nab-paclitaxel · cemiplimab–PBC with pemetrexed maintenance <span class="flag">FDA approved; EMA only if PD-L1 ≥1% of TCs</span> · <span class="new">2025</span>sugemalimab–PBC</div><div class="g">I, A<small>MCBS 4/A · 3 · 3 · 4 · 4</small></div></div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">First line · ICI–PBC, then ICI</span>Maintenance ICI ± pemetrexed or bevacizumab. Preferred to chemotherapy alone [I, A]. Options: pembrolizumab–pemetrexed–platinum · atezolizumab–bevacizumab–paclitaxel–carboplatin · atezolizumab–carboplatin–nab-paclitaxel · cemiplimab–PBC with pemetrexed maintenance <span class="flag">FDA approved; EMA only if PD-L1 ≥1% of TCs</span> · <span class="new">2025</span>sugemalimab–PBC</div><div class="g">I, A<small>MCBS 4/A · 3 · 3 · 4 · 4</small></div></div>
     <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Any histology</span>Nivolumab–ipilimumab plus two cycles of PBC · durvalumab–tremelimumab–PBC</div><div class="g">I, A<small>MCBS 4 · 4</small></div></div>
     <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Dual ICI alone · PD-L1 ≥1% only</span>Nivolumab–ipilimumab <span class="flag">FDA, not EMA</span></div><div class="g">I, A<small>MCBS 4</small></div></div>
     <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Duration</span>Adjust to efficacy and tolerability. ICIs can be stopped after 2 years. Stop nivolumab–ipilimumab maintenance after 2 years.</div><div class="g">IV, A · I, B · I, A</div></div>
@@ -404,7 +406,7 @@ details.sec-d>summary:focus-visible{outline:2px solid var(--ink);outline-offset:
   <h3>Route 3 · PS 2 and PD-L1 &lt;50%</h3>
   <div class="route" role="table" aria-label="Non-squamous PS 2 PD-L1 low">
     <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
-    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">First line</span>Platinum doublet [I, A / II, A] · atezolizumab [I, B; MCBS 4] · single-agent chemotherapy [I, B / II, B]</div><div class="g">see text</div></div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">First line</span>Platinum doublet · atezolizumab · single-agent chemotherapy</div><div class="g">I, A / II, A<br>I, B · I, B / II, B<small>atezolizumab MCBS 4</small></div></div>
     <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">Progression · PS 0–2</span>Anti-PD-(L)1 monotherapy if not given first line. Other options as for second line after chemo–ICI: pemetrexed if not given first line [I, B], docetaxel [I, B], nintedanib–docetaxel [II, B], ramucirumab–docetaxel [I, B; MCBS 1].</div><div class="g">I, A<small>MCBS 5</small></div></div>
     <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps"><span class="new">2025</span>Consider adding tumour treating fields</span>TTFields (MCBS 4) to ICI monotherapy or to docetaxel</div><div class="g">II, B · II, C</div></div>
     <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Any line · PS 3–4</span>Best supportive care alone, regardless of PD-L1</div><div class="g">III, A</div></div>
@@ -433,7 +435,7 @@ details.sec-d>summary:focus-visible{outline:2px solid var(--ink);outline-offset:
   <h3>Route 2 · Non-squamous</h3>
   <div class="route" role="table" aria-label="Non-squamous, ICI contraindicated">
     <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
-    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">PS 0–1</span>Platinum doublet, pemetrexed preferred [I, A / II, A; MCBS 4] ± maintenance pemetrexed [I, A; MCBS 4 / I, B] or gemcitabine [I, C]</div><div class="g">see text</div></div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">PS 0–1</span>Platinum doublet, pemetrexed preferred, ± maintenance pemetrexed (I, A; MCBS 4 / I, B) or gemcitabine (I, C)</div><div class="g">I, A / II, A<small>MCBS 4</small></div></div>
     <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">PS 0–1 · with bevacizumab</span>PBC–bevacizumab then bevacizumab maintenance, ± pemetrexed. The MCBS 2 score applies to NSCLC other than predominantly squamous histology.</div><div class="g">I, A · I, A<small>MCBS 2</small></div></div>
     <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">PS 2</span>Platinum doublet (carboplatin and pemetrexed preferred; pemetrexed maintenance if PS improves to 0–1) · single-agent chemotherapy</div><div class="g">I, A · I, B</div></div>
     <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">Progression · PS 0–2</span>Pemetrexed · docetaxel · nintedanib–docetaxel · ramucirumab–docetaxel</div><div class="g">I, B · I, B · II, B · I, B<small>ramucirumab–docetaxel MCBS 1</small></div></div>
