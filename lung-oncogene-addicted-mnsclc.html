@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Oncogene-addicted mNSCLC · ESMO Study Line</title>
+<style>
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url("assets/fonts/archivo-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url("assets/fonts/archivo-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  --ink:#121212; --ink-2:#3d3d3d; --rule:#d9d9d9; --paper:#fff; --note:#ececec;
+  --signal:#d8202a;
+  --l-gen:#5a5a5a; --l-egfr:#1f5fa8; --l-alk:#2e8b57; --l-ros1:#c77d12; --l-braf:#6b3fa0;
+  --l-rare:#0e7c86; --l-kras:#8a5a2b; --l-her2:#b0306a; --l-quiz:#121212;
+  --line:var(--l-gen);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+::selection{background:var(--ink);color:#fff}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.caps{text-transform:uppercase;letter-spacing:.08em;font-size:12px;font-weight:700}
+
+/* masthead */
+.mast{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:2px solid var(--ink);display:grid;grid-template-columns:240px 1fr auto;gap:24px;align-items:end;padding:14px 32px 10px}
+.mast b{font-size:14px;text-transform:uppercase;letter-spacing:.08em;font-weight:800}
+.mast .what{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2)}
+.mast .ver{display:flex;gap:12px;align-items:center;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2)}
+.key{background:var(--signal);color:#fff;font-weight:700;padding:2px 7px;letter-spacing:.04em}
+
+/* frame */
+.frame{display:grid;grid-template-columns:240px minmax(0,1fr) 280px}
+nav.index{position:sticky;top:58px;align-self:start;height:calc(100vh - 58px);overflow:auto;border-right:1px solid var(--ink);padding:22px 0 24px 32px}
+nav.index h2{margin:0 0 10px;color:var(--ink-2)}
+nav.index a{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:center;padding:9px 16px 9px 0;border-top:1px solid var(--rule);font-weight:600;text-decoration:none}
+nav.index a i{width:14px;height:14px;background:var(--c)}
+nav.index a em{font-style:normal;font-size:12px;color:var(--ink-2);font-weight:500}
+nav.index a:hover span{text-decoration:underline}
+main{padding:8px 48px 80px;min-width:0}
+aside.margin{border-left:1px solid var(--ink);background:repeating-linear-gradient(var(--paper) 0 31px,var(--note) 31px 32px)}
+
+/* sections */
+section{--line:var(--l-gen);padding-top:40px}
+section+section{border-top:2px solid var(--ink);margin-top:48px}
+.crumb{display:flex;gap:10px;align-items:center;color:var(--ink-2);font-size:14px;font-weight:600;margin:-4px 0 12px}
+.crumb i{width:14px;height:14px;background:var(--line)}
+h1{font-size:32px;line-height:1.08;letter-spacing:-.015em;font-weight:750;margin:6px 0 10px;text-wrap:balance}
+h2.sec{font-size:32px;line-height:1.1;letter-spacing:-.012em;font-weight:750;margin:8px 0 10px;text-wrap:balance}
+h3,h2.sub{font-size:20px;line-height:1.25;font-weight:700;margin:36px 0 10px;text-wrap:balance}
+p{margin:0 0 14px;max-width:68ch}
+.lede{font-size:18px;line-height:1.55;color:#262626;max-width:64ch}
+.evidence{font-size:14px;color:var(--ink-2);max-width:68ch;margin-top:12px}
+.evidence b{color:var(--ink)}
+
+/* route = timetable */
+.route{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(128px,190px);border-top:2px solid var(--ink);margin:6px 0 4px}
+.route .h{padding:7px 0;border-bottom:1px solid var(--ink);color:var(--ink-2)}
+.route .h.r{text-align:right}
+.stop{display:contents}
+.stop>div{padding:11px 0;border-bottom:1px solid var(--rule)}
+.stem{position:relative}
+.stem::before{content:"";position:absolute;left:15px;top:0;bottom:0;width:6px;background:var(--line)}
+.stem::after{content:"";position:absolute;left:9px;top:15px;width:18px;height:18px;border-radius:50%;background:var(--paper);border:4px solid var(--line)}
+.stop.pd .stem::after{border-radius:0;transform:rotate(45deg) scale(.8);border-color:var(--ink);background:var(--ink)}
+.stop.branch .stem::after{left:11px;width:14px;height:14px;border-width:3px;top:17px}
+.stop .k{display:block;margin-bottom:2px}
+.stop .t{padding-right:24px}
+.stop .t>*{max-width:62ch}
+.stop .t ul{margin:4px 0 0;padding-left:18px}
+.stop .t li{margin:2px 0}
+.g{text-align:right;font-weight:700;padding-left:16px!important;white-space:normal;text-wrap:balance}
+.g small,.g .was{display:block;font-weight:500;font-size:12px;color:var(--ink-2);white-space:normal}
+.chg{color:var(--signal)}
+.g .was{color:var(--signal)}
+.flag{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--ink-2);white-space:normal;display:inline-block}
+.flag{border:1px solid var(--ink-2);padding:0 4px;margin-left:4px}
+.new{display:inline-block;background:var(--signal);color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;padding:0 5px;margin-right:6px;vertical-align:2px}
+.fn{font-size:13px;color:var(--ink-2);margin:8px 0 0;max-width:68ch}
+
+/* tables (testing, staging) */
+table.recs{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);margin:6px 0}
+table.recs th{text-align:left;padding:7px 0;border-bottom:1px solid var(--ink);color:var(--ink-2)}
+table.recs th:last-child,table.recs td:last-child{text-align:right;white-space:nowrap;padding-left:16px;font-weight:700;vertical-align:top}
+table.recs td{padding:10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+table.recs td:first-child{max-width:62ch}
+
+/* legend */
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 32px;border-top:2px solid var(--ink);margin-top:20px}
+.legend div{padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.legend dt{font-weight:700}
+.legend dd{margin:2px 0 0}
+
+/* quiz */
+.quiz{counter-reset:q;padding:0;margin:8px 0 0;list-style:none}
+.quiz li{counter-increment:q;border-top:1px solid var(--rule);padding:14px 0 14px 44px;position:relative}
+.quiz li::before{content:counter(q,decimal-leading-zero);position:absolute;left:0;top:14px;font-weight:800;color:var(--ink-2)}
+.quiz .q{font-weight:600;max-width:64ch}
+.quiz details{margin-top:6px}
+.quiz summary{cursor:pointer;display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:4px 0;border-bottom:1.5px solid var(--ink);list-style:none}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz details[open] summary{color:var(--ink-2);border-color:var(--ink-2)}
+.quiz .a{margin-top:8px;max-width:64ch}
+.quiz .a cite{font-style:normal;color:var(--ink-2);font-size:13px}
+.lines,.answer-key{display:none}
+
+footer.colophon{border-top:2px solid var(--ink);margin-top:56px;padding-top:16px;font-size:14px;color:var(--ink-2)}
+footer.colophon p{max-width:72ch}
+
+/* departure-board caps */
+.caps,.mast b,.mast .what,.mast .ver{font-stretch:76%}
+.caps{letter-spacing:.07em}
+.key{font-stretch:80%;white-space:nowrap}
+.g{font-stretch:90%}
+nav.index a span{font-stretch:92%}
+/* collapsible sections */
+details.sec-d>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px}
+details.sec-d>summary::-webkit-details-marker{display:none}
+details.sec-d>summary::after{content:"";flex:none;width:11px;height:11px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:translateY(-3px) rotate(45deg);margin-right:8px;transition:transform .25s cubic-bezier(.16,1,.3,1)}
+details.sec-d:not([open])>summary::after{transform:rotate(-45deg)}
+details.sec-d:not([open])>summary{padding-bottom:8px}
+details.sec-d>summary:hover h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+details.sec-d>summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.print-only{display:none}
+@media (prefers-reduced-motion:reduce){details.sec-d>summary::after{transition:none}}
+
+/* tablet: index becomes a strip, margin hides on screen */
+@media (max-width:1180px){
+  .frame{grid-template-columns:200px minmax(0,1fr)}
+  aside.margin{display:none}
+  nav.index{padding-left:20px}
+  main{padding:8px 32px 64px}
+  .mast{grid-template-columns:200px 1fr auto;padding:12px 20px 10px}
+}
+@media (min-width:600px) and (max-width:860px){
+  nav.index{position:static!important;flex-wrap:wrap!important;overflow:visible!important;padding-top:4px!important;padding-bottom:4px!important}
+  nav.index a{padding:6px 16px 6px 0!important}
+  html{scroll-padding-top:72px!important}
+}
+@media (max-width:860px){
+  .mast{grid-template-columns:1fr;gap:4px}
+  .mast .what{display:none}
+  html{scroll-padding-top:120px}
+  .frame{display:block}
+  nav.index{position:sticky;top:76px;z-index:4;height:auto;display:flex;overflow-x:auto;gap:0;border-right:0;border-bottom:1px solid var(--ink);padding:0 16px;background:var(--paper)}
+  nav.index h2{display:none}
+  nav.index a{border-top:0;grid-template-columns:12px auto;padding:10px 16px 10px 0;white-space:nowrap}
+  nav.index a em{display:none}
+  main{padding:0 16px 56px}
+  h1{font-size:30px} h2.sec{font-size:26px}
+  .route{grid-template-columns:32px minmax(0,1fr) minmax(84px,34%)}
+  .stem::before{left:11px}.stem::after{left:5px}.stop.branch .stem::after{left:7px}
+  .g{padding-left:10px!important}
+}
+
+/* print: A4, wide ruled notes margin on every page */
+@page{size:A4;margin:14mm 12mm 14mm 14mm;@bottom-left{content:counter(page);font:600 8pt Archivo,sans-serif;color:#3d3d3d}}
+@page dx{@top-left{content:"Testing · Staging";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Oncogene-addicted mNSCLC · ESMO v1.4";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page egfr{@top-left{content:"EGFR line";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Oncogene-addicted mNSCLC · ESMO v1.4";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page alk{@top-left{content:"ALK line";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Oncogene-addicted mNSCLC · ESMO v1.4";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page ros1{@top-left{content:"ROS1 line";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Oncogene-addicted mNSCLC · ESMO v1.4";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page braf{@top-left{content:"BRAF V600 line";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Oncogene-addicted mNSCLC · ESMO v1.4";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page rare{@top-left{content:"NTRK · MET · RET lines";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Oncogene-addicted mNSCLC · ESMO v1.4";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page kras{@top-left{content:"KRAS G12C · c-Met · NRG1 lines";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Oncogene-addicted mNSCLC · ESMO v1.4";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page her2{@top-left{content:"HER2 line";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Oncogene-addicted mNSCLC · ESMO v1.4";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page fu{@top-left{content:"Special populations · Follow-up";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Oncogene-addicted mNSCLC · ESMO v1.4";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page quiz{@top-left{content:"Self-quiz · Answer key";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Oncogene-addicted mNSCLC · ESMO v1.4";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{font-size:10.5pt}
+  .mast{position:static;display:flex;justify-content:space-between;align-items:baseline;gap:4mm;padding:0 0 2mm;width:118mm}
+  .mast b{font-size:9pt}.mast .ver{font-size:8pt;gap:2mm}
+  .mast .what{display:none}
+  .frame{display:block}
+  nav.index{display:none}
+  aside.margin{display:block;position:fixed;top:0;bottom:0;right:0;width:62mm;border-left:.6pt solid var(--ink);background-color:transparent;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='80' preserveAspectRatio='none'%3E%3Crect y='79' width='10' height='1' fill='%23c4c4c4'/%3E%3C/svg%3E");background-size:100% 8mm;background-repeat:repeat-y}
+  main{padding:0;width:118mm}
+  section{padding-top:6mm;margin-top:8mm!important;border-top:.8pt solid var(--ink)!important}
+  section[style]{break-before:page;padding-top:0;margin-top:0!important;border-top:0!important}
+  section.first{break-before:auto;padding-top:8mm}
+  h1{font-size:22pt} h2.sec{font-size:19pt} h3{font-size:12.5pt;margin-top:7mm;break-after:avoid}
+  .lede{font-size:11.5pt}
+  .stop>div,table.recs tr,.quiz li{break-inside:avoid}
+  .route{grid-template-columns:9mm minmax(0,1fr) 27mm}
+  .g{white-space:normal}
+  .crumb,h2.sec,h3,.lede,.route .h{break-after:avoid}
+  .stem::before{left:3mm;width:1.4mm}.stem::after{left:1.6mm;width:4.2mm;height:4.2mm;border-width:1mm;top:3.4mm}
+  .stop.branch .stem::after{left:2mm;width:3.4mm;height:3.4mm}
+  .quiz details>summary{display:none}
+  .quiz details>.a{display:none}
+  .lines{display:block;height:16mm;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='80' preserveAspectRatio='none'%3E%3Crect y='79' width='10' height='1' fill='%23c4c4c4'/%3E%3C/svg%3E");background-size:100% 8mm;background-repeat:repeat-y}
+  .answer-key{display:block;break-before:page}
+  .answer-key ol{padding-left:7mm;margin:0}
+  .answer-key li{margin:0 0 3mm;break-inside:avoid}
+  footer.colophon{break-before:page}
+  .print-only{display:inline}.screen-only{display:none}
+  details.sec-d>summary{display:block}
+  details.sec-d>summary::after{display:none}
+  section.first{border-top:0!important;margin-top:0!important}
+  .route.short{break-inside:avoid}
+  .evidence{break-before:avoid}
+  .mast,#read{page:intro} #testing,#staging{page:dx} #egfr{page:egfr} #alk{page:alk} #ros1{page:ros1} #braf{page:braf}
+  #rare{page:rare} #kras{page:kras} #her2{page:her2} #followup{page:fu} #quiz,footer.colophon{page:quiz}
+  a{text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <b>ESMO Study Line · Lung</b>
+  <span class="what">Oncogene-addicted metastatic NSCLC</span>
+  <span class="ver">Living Guideline v1.4 · Nov 2026 <span class="key">v1.4 change</span></span>
+</header>
+
+<div class="frame">
+<nav class="index" aria-label="Lines">
+  <h2 class="caps">Lines · stops</h2>
+  <a href="#read" style="--c:var(--l-gen)"><i></i><span>How to read</span><em></em></a>
+  <a href="#testing" style="--c:var(--l-gen)"><i></i><span>Testing</span><em>13</em></a>
+  <a href="#staging" style="--c:var(--l-gen)"><i></i><span>Staging &amp; response</span><em>11</em></a>
+  <a href="#egfr" style="--c:var(--l-egfr)"><i></i><span>EGFR</span><em>21</em></a>
+  <a href="#alk" style="--c:var(--l-alk)"><i></i><span>ALK</span><em>11</em></a>
+  <a href="#ros1" style="--c:var(--l-ros1)"><i></i><span>ROS1</span><em>7</em></a>
+  <a href="#braf" style="--c:var(--l-braf)"><i></i><span>BRAF V600</span><em>5</em></a>
+  <a href="#rare" style="--c:var(--l-rare)"><i></i><span>NTRK · MET · RET</span><em>7</em></a>
+  <a href="#kras" style="--c:var(--l-kras)"><i></i><span>KRAS G12C · c&#8209;Met · NRG1</span><em>7</em></a>
+  <a href="#her2" style="--c:var(--l-her2)"><i></i><span>HER2</span><em>6</em></a>
+  <a href="#followup" style="--c:var(--l-gen)"><i></i><span>Special populations &amp; follow-up</span><em>7</em></a>
+  <a href="#quiz" style="--c:var(--l-quiz)"><i></i><span>Self-quiz</span><em>20</em></a>
+</nav>
+
+<main>
+
+<!-- HOW TO READ -->
+<section id="read" class="first">
+  <h1>Oncogene-addicted metastatic non-small-cell lung cancer</h1>
+  <p class="lede">A condensed study version of the ESMO Living Guideline, v1.4 (November 2026). Each driver is a line: follow it from first-line treatment through progression, and every stop carries the grading ESMO gives it.</p>
+  <h2 class="sub">Key: read each driver as a timetable line</h2>
+  <div class="route short" style="--line:var(--l-egfr)" role="table" aria-label="Key, using real EGFR stops">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">Ring · a stop on the line</span>EGFR first line: lazertinib–amivantamab-vmjw · osimertinib · osimertinib–pemetrexed–platinum doublet</div><div class="g">I, A<small>MCBS 4 · 4 · 3</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Small ring · a branch or special case</span>Brain metastases: a combination over osimertinib monotherapy</div><div class="g">II, B</div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">Diamond · progression</span>Slow, asymptomatic progression with ongoing benefit: continue the EGFR TKI</div><div class="g chg">III, B<span class="was">red = changed in v1.4, was III, A</span></div></div>
+  </div>
+  <dl class="legend">
+    <div><dt>[III, A]</dt><dd>Level of evidence (I–V), grade of recommendation (A–E)</dd></div>
+    <div><dt>MCBS 4</dt><dd>ESMO-MCBS v2.0 score, for EMA- or FDA-approved therapies</dd></div>
+    <div><dt>ESCAT I-A</dt><dd>Actionability tier of the genomic alteration</dd></div>
+    <div><dt><span class="flag">FDA, not EMA</span></dt><dd>Approval status as reported in v1.4</dd></div>
+    <div><dt>Order</dt><dd>Within a grade, options are listed alphabetically</dd></div>
+  </dl>
+  <p class="evidence">Recommendations are restated from ESMO's v1.3 slide set (February 2026) and the v1.4 update letter (Hendriks et al., <i>Ann Oncol</i> 2026). Original guideline: Hendriks et al., <i>Ann Oncol</i> 2023;34:339–357. This is a study aid, not a clinical reference: check against the current guideline at esmo.org.</p>
+</section>
+
+<!-- TESTING -->
+<section id="testing">
+  <details class="sec-d" open><summary><h2 class="sec">Testing: who, what and how</h2></summary>
+  <div class="crumb"><i></i>Diagnosis, pathology &amp; molecular biology</div>
+  <p class="lede">Test every advanced non-squamous NSCLC. Test squamous NSCLC only in unusual cases: patients under 50, never or light smokers, or long-time ex-smokers.</p>
+  <table class="recs">
+    <thead><tr><th class="caps">Recommendation</th><th class="caps">LoE, GoR</th></tr></thead>
+    <tbody>
+      <tr><td>Obtain adequate tissue for histological diagnosis and molecular testing.</td><td>IV, A</td></tr>
+      <tr><td>Make the pathological diagnosis according to the 2021 WHO classification of lung tumours.</td><td>IV, A</td></tr>
+      <tr><td>Subtype every NSCLC wherever possible. Use IHC stains to keep NSCLC-NOS below 10% of diagnoses.</td><td>IV, A</td></tr>
+      <tr><td>Molecular tests are recommended in advanced non-squamous carcinoma, and not in a confident squamous diagnosis except in unusual cases: young (&lt;50 years), never (&lt;100 cigarettes in a lifetime) or former light smokers (≤15 pack-years), or long-time ex-smokers (quit &gt;15 years ago).</td><td>IV, A</td></tr>
+      <tr><td><b>EGFR</b> mutation status should be determined.<br>Test coverage should span exons 18–21, including resistance mutations.<br>At a minimum, test ex19del and ex21 L858R.</td><td>I, A<br>III, A<br>I, A</td></tr>
+      <tr><td><b>T790M</b> testing at relapse on first- or second-generation EGFR TKIs is mandatory.</td><td>I, A</td></tr>
+      <tr><td><b>ALK</b> rearrangements should be tested.<br>FISH remains a standard. IHC with high-performance antibodies and validated assays is an accepted equivalent for screening.</td><td>I, A<br>III, A</td></tr>
+      <tr><td><b>ROS1</b> rearrangements should be tested.<br>FISH remains a standard. IHC may be used for screening.</td><td>II, A<br>IV, A</td></tr>
+      <tr><td><b>BRAF V600</b> mutation status should be tested.</td><td>II, A</td></tr>
+      <tr><td><b>NTRK</b> rearrangements should be tested. Screen by IHC or NGS, and validate a positive result.</td><td>II, A</td></tr>
+      <tr><td>Test <b>MET</b> ex14 skipping, <b>MET</b> amplification, <b>RET</b> rearrangements, <b>KRAS G12C</b>, <b>c-Met</b> overexpression, <b>NRG1</b> fusions, and <b>HER2</b> mutations and overexpression.</td><td>II, A</td></tr>
+      <tr><td>Multiplex platforms (NGS) are preferable, if available.<br>RNA-based NGS is preferred for fusion genes.<br>Every test needs internal validation, quality control and external quality assurance.</td><td>III, A<br>III, B<br>III, A</td></tr>
+      <tr><td><b>cfDNA</b> (liquid biopsy) can detect drivers and resistance mutations, but a negative cfDNA result still requires a tissue biopsy.</td><td>II, A</td></tr>
+    </tbody>
+  </table>
+</details>
+</section>
+
+<!-- STAGING -->
+<section id="staging">
+  <details class="sec-d" open><summary><h2 class="sec">Staging, work-up and response</h2></summary>
+  <div class="crumb"><i></i>Staging &amp; risk assessment</div>
+  <p class="lede">Stage with TNM 9th edition. Base the work-up on contrast CT of the chest and upper abdomen, and choose baseline tests according to the toxicity of the planned targeted therapy.</p>
+  <table class="recs">
+    <thead><tr><th class="caps">Recommendation</th><th class="caps">LoE, GoR</th></tr></thead>
+    <tbody>
+      <tr><td>Record a complete history: precise smoking history, comorbidities, weight loss, ECOG PS and examination.</td><td>IV, A</td></tr>
+      <tr><td>Routine haematology, renal and hepatic function, and bone biochemistry. Other tests (e.g. lipids, creatine kinase) depend on the targeted therapy's toxicity.</td><td>IV, A</td></tr>
+      <tr><td>ECG if the targeted therapy can cause cardiac events, including rhythm changes such as long QT.</td><td>IV, A</td></tr>
+      <tr><td>Contrast-enhanced CT of the chest and upper abdomen (liver, adrenals) at diagnosis.</td><td>IV, A</td></tr>
+      <tr><td>Consider CNS imaging at diagnosis for all metastatic patients. It is required with neurological symptoms or signs. Consider gadolinium-enhanced MRI for all patients, if available.</td><td>IV, B<br>IV, A<br>IV, B</td></tr>
+      <tr><td>Bone imaging if bone metastases are suspected. Bone scintigraphy, ideally with CT, can be used. FDG-PET-CT is the most sensitive modality.</td><td>IV, B<br>IV, B<br>III, B</td></tr>
+      <tr><td>Suspected oligometastatic disease: FDG-PET-CT and brain imaging. Confirm a solitary metastatic site cytologically or histologically.</td><td>IV, A</td></tr>
+      <tr><td>Oligometastatic disease: confirm mediastinal disease pathologically if it changes the plan.</td><td>IV, A</td></tr>
+      <tr><td>Stage according to AJCC/UICC TNM 9th edition.</td><td>IV, A</td></tr>
+      <tr><td>Evaluate response after 8–12 weeks with the same imaging used at baseline. A follow-up PET is not routine: high sensitivity, but low specificity.</td><td>IV, B<br>IV, C</td></tr>
+      <tr><td>Measure response with RECIST v1.1. Its relevance is debatable, because patients can benefit from continuing the same TKI beyond RECIST progression.</td><td>IV, A<br>III, A</td></tr>
+    </tbody>
+  </table>
+</details>
+</section>
+
+<!-- EGFR -->
+<section id="egfr" style="--line:var(--l-egfr)">
+  <details class="sec-d" open><summary><h2 class="sec">EGFR</h2></summary>
+  <div class="crumb"><i></i>EGFR line · ex19del / L858R ESCAT I-A · uncommon ESCAT I-B · ex20ins ESCAT I-A</div>
+  <p class="lede">Every patient with a sensitising EGFR mutation gets a first-line EGFR TKI, whatever their PS, sex, smoking history or histology [I, A]. A third-generation regimen is preferred.</p>
+
+  <h3>Route 1 · Classical activating mutation, before systemic progression</h3>
+  <div class="route" role="table" aria-label="EGFR first line">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">Who</span>PS 0–2. For PS 3–4, all of the following options still apply.</div><div class="g">I, A<small>PS 3–4: III, A</small></div></div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">First line · preferred (3rd generation)</span>Lazertinib–amivantamab-vmjw · osimertinib · osimertinib–pemetrexed–platinum doublet</div><div class="g">I, A<small>MCBS 4 · 4 · 3</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">High-risk features (e.g. brain metastases)</span>A combination can be recommended over osimertinib monotherapy.</div><div class="g">II, B</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Single-agent EGFR TKI</span>Still a standard first-line option, given the toxicity, cost and inconvenience of combinations. Other single agents: afatinib, erlotinib, gefitinib, dacomitinib.</div><div class="g">I, A<small>others I, B · MCBS 5 · 4 · 4 · 3</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Other first-line combinations</span>Erlotinib–ramucirumab · erlotinib–bevacizumab · gefitinib–carboplatin–pemetrexed</div><div class="g">I, B<small>MCBS 3 · 1 · —</small></div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">Radiological progression, ongoing benefit</span>Moderate (slowly growing, asymptomatic) progression with ongoing clinical benefit: continue the EGFR TKI.</div><div class="g chg">III, B<span class="was">was III, A</span></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Oligoprogression</span>Local treatment (surgery or RT) and continue targeted therapy.</div><div class="g">IV, C</div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">Systemic progression</span>Go to route 3 (after a 1st/2nd-generation TKI) or route 4 (after a 3rd-generation TKI).</div><div class="g"></div></div>
+  </div>
+
+  <h3>Route 2 · Uncommon sensitising mutations and exon 20 insertions</h3>
+  <div class="route" role="table" aria-label="EGFR uncommon and ex20ins">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">Major uncommon, non-ex20ins</span>Afatinib · osimertinib. Uncommon non-ex20ins mutations make up 10–20% of patients.</div><div class="g">I, B · III, B<small>afatinib MCBS 4</small></div></div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">ex20ins · first line</span>Amivantamab–carboplatin–pemetrexed. If amivantamab is not available, a platinum doublet ± ICI.</div><div class="g">I, B · IV, B<small>MCBS 3</small></div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps"><span class="new">v1.4</span>ex20ins · progression</span>If amivantamab was not part of earlier therapy: amivantamab-vmjw ("could be recommended").</div><div class="g">III, B<span class="was">wording was "generally recommended"</span><small>MCBS 3</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">ex20ins · after platinum doublet</span>Sunvozertinib, for progression on or after a platinum-based doublet. <span class="flag">FDA, not EMA</span></div><div class="g">III, B</div></div>
+  </div>
+  <p class="evidence"><b>Evidence named in v1.4:</b> WU-KONG1B, a phase II trial of sunvozertinib after platinum-based chemotherapy.</p>
+
+  <h3>Route 3 · Progression on a 1st- or 2nd-generation TKI</h3>
+  <div class="route" role="table" aria-label="EGFR after first or second generation TKI">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">Test</span>Tumour re-biopsy and/or plasma cfDNA, at least for T790M. If cfDNA shows no T790M, a re-biopsy is strongly recommended because cfDNA can be falsely negative.</div><div class="g">I, A<small>ESCAT I-A</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">T790M positive</span>Osimertinib as second line.</div><div class="g">I, A<small>MCBS 4</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">T790M negative or re-biopsy not feasible</span>Also the next step after osimertinib. Platinum-based doublet · atezolizumab–bevacizumab–paclitaxel–carboplatin (PS 0–1, no ICI contraindication)</div><div class="g">III, A · III, B<small>MCBS 3</small></div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">After EGFR TKI and platinum chemotherapy</span>Datopotamab deruxtecan <span class="flag">FDA: after EGFR therapy and PBC, not EMA</span> · T-DXd for HER2-positive (IHC 3+) tumours <span class="flag">FDA, not EMA</span></div><div class="g">III, B · III, B<small>Dato-DXd MCBS 2</small></div></div>
+  </div>
+
+  <h3>Route 4 · Progression on a 3rd-generation TKI</h3>
+  <div class="route" role="table" aria-label="EGFR after third generation TKI">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">Test</span>NGS genomic analysis: tissue, or cfDNA followed by tissue if cfDNA finds no target.</div><div class="g">III, C</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Resistance mechanism identified</span>Clinical trial. If none is available, treat as no mechanism identified.</div><div class="g">III, B</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">No resistance mechanism identified</span>Amivantamab–carboplatin–pemetrexed (weigh amivantamab's additional toxicity) · platinum-based doublet · atezolizumab–bevacizumab–paclitaxel–carboplatin</div><div class="g">I, A · III, A · III, B<small>MCBS 2 · — · 3</small></div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">After EGFR TKI and platinum chemotherapy</span>Datopotamab deruxtecan <span class="flag">FDA: after EGFR therapy and PBC, not EMA</span> · T-DXd for HER2-positive (IHC 3+) tumours <span class="flag">FDA, not EMA</span></div><div class="g">III, B · III, B<small>Dato-DXd MCBS 2</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Single-agent ICI</span>Only after progression on EGFR TKIs <em>and</em> chemotherapy.</div><div class="g">IV, C</div></div>
+  </div>
+  <p class="evidence"><b>Evidence named in v1.4:</b> datopotamab deruxtecan pooled analysis in EGFR-mutated NSCLC (Ahn, <i>J Thorac Oncol</i> 2025); T-DXd in HER2-overexpressing NSCLC, DESTINY-Lung01 and the phase IB DESTINY-Lung03, which included patients pretreated with EGFR TKIs.</p>
+</details>
+</section>
+
+<!-- ALK -->
+<section id="alk" style="--line:var(--l-alk)">
+  <details class="sec-d" open><summary><h2 class="sec">ALK fusion</h2></summary>
+  <div class="crumb"><i></i>ALK line · ESCAT I-A</div>
+  <p class="lede">First line: alectinib, brigatinib, lorlatinib or ensartinib, all preferred over crizotinib and ceritinib. Lorlatinib is the preferred choice, especially with brain metastases.</p>
+
+  <h3>Route 1 · Before systemic progression</h3>
+  <div class="route" role="table" aria-label="ALK first line">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">First line</span>Alectinib · brigatinib · lorlatinib</div><div class="g">I, A<small>MCBS 4 · 4 · 4</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">First line, additional option</span>Ensartinib. <span class="flag">FDA, not EMA</span></div><div class="g">I, B<small>MCBS 3</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Less preferred</span>Crizotinib · ceritinib</div><div class="g">I, B<small>MCBS 4 · 4</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps"><span class="new">v1.4</span>Preferred agent</span>Lorlatinib is preferred, especially with brain metastases. In v1.3 it was preferred only with brain metastases, within the I, A list.</div><div class="g chg">II, A<span class="was">new separate grade</span></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Oligoprogression</span>Local treatment (surgery or RT) and continue targeted therapy.</div><div class="g">IV, C</div></div>
+  </div>
+
+  <h3>Route 2 · After systemic progression</h3>
+  <div class="route" role="table" aria-label="ALK after progression">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">Test</span>Re-biopsy is recommended but not mandatory for the decision.</div><div class="g"></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Progression on, or intolerance to, crizotinib</span>Alectinib</div><div class="g">I, A<small>MCBS 4</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Crizotinib resistance · additional options</span>Ceritinib · lorlatinib · brigatinib. Lorlatinib: FDA approved; EMA approval is after progression on crizotinib and at least one other ALK TKI.</div><div class="g">I, A · III, A · III, C<small>all MCBS 4</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">After a 2nd-generation ALK TKI</span>Lorlatinib</div><div class="g">III, A<small>MCBS 4</small></div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">Systemic progression</span>If no previous lorlatinib: lorlatinib (III, A; MCBS 4). After lorlatinib: platinum-based doublet.</div><div class="g">III, A</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">After lorlatinib, may be considered</span>Atezolizumab–bevacizumab–paclitaxel–carboplatin</div><div class="g chg">III, C<span class="was">was III, B</span><small>MCBS 3</small></div></div>
+  </div>
+  <p class="evidence"><b>Evidence named in v1.4:</b> eXalt3, a phase III trial in which ensartinib gave significantly better PFS than crizotinib in ALK TKI-naive patients.</p>
+</details>
+</section>
+
+<!-- ROS1 -->
+<section id="ros1" style="--line:var(--l-ros1)">
+  <details class="sec-d" open><summary><h2 class="sec">ROS1 fusion</h2></summary>
+  <div class="crumb"><i></i>ROS1 line · ESCAT I-B</div>
+  <p class="lede">First line: crizotinib or entrectinib, with repotrectinib and taletrectinib as additional options. Entrectinib is preferred over crizotinib with brain metastases.</p>
+  <div class="route" role="table" aria-label="ROS1 route">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">First line</span>Crizotinib · entrectinib</div><div class="g">III, A<small>MCBS 3 · 3</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Brain metastases</span>Entrectinib preferred over crizotinib, if available.</div><div class="g">III, A</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Additional first-line options</span>Repotrectinib · taletrectinib <span class="flag">taletrectinib FDA, not EMA</span></div><div class="g">III, A · <span class="chg">III, A</span><span class="was">taletrectinib was III, B</span><small>repotrectinib MCBS 3</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Oligoprogression</span>Local treatment (surgery or RT) and continue targeted therapy.</div><div class="g">IV, C</div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">Systemic progression</span>Re-biopsy if a ROS1 TKI was given first line.</div><div class="g"></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">After first-line crizotinib</span>Repotrectinib · platinum-based doublet</div><div class="g">III, A · IV, A<small>MCBS 3</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps"><span class="new">v1.4</span>After ≥1 ROS1 TKI</span>Taletrectinib · zidesamtinib <span class="flag">Both FDA, not EMA</span></div><div class="g chg">III, A · III, A</div></div>
+  </div>
+  <p class="evidence"><b>Evidence named in v1.4:</b> taletrectinib, pooled TRUST-I and TRUST-II (TKI-naive and pretreated patients); zidesamtinib, ARROS-1 (TKI-pretreated patients).</p>
+</details>
+</section>
+
+<!-- BRAF -->
+<section id="braf" style="--line:var(--l-braf)">
+  <details class="sec-d" open><summary><h2 class="sec">BRAF V600 mutation</h2></summary>
+  <div class="crumb"><i></i>BRAF line · V600 · ESCAT I-B</div>
+  <p class="lede">Use BRAF–MEK inhibition first line, or at progression if it wasn't given first line. After BRAF–MEK, the next step depends on smoking history.</p>
+  <div class="route" role="table" aria-label="BRAF route">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">First line</span>Dabrafenib–trametinib · encorafenib–binimetinib</div><div class="g">III, A<small>MCBS 2 · 3</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Oligoprogression</span>Local treatment (surgery or RT) and continue targeted therapy.</div><div class="g">IV, C</div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">Systemic progression, BRAF–MEK not yet given</span>Dabrafenib–trametinib · encorafenib–binimetinib</div><div class="g">III, A<small>MCBS 2 · 3</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">After first-line BRAF–MEK · no smoking history</span>Platinum-based doublet ± immunotherapy</div><div class="g">IV, A</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">After first-line BRAF–MEK · smoking history</span>Immunotherapy ± chemotherapy, per the non-oncogene-addicted mNSCLC CPG</div><div class="g">IV, B</div></div>
+  </div>
+</details>
+</section>
+
+<!-- NTRK MET RET -->
+<section id="rare" style="--line:var(--l-rare)">
+  <details class="sec-d" open><summary><h2 class="sec">NTRK fusion, MET ex14 skipping, RET fusion</h2></summary>
+  <div class="crumb"><i></i>NTRK · MET · RET lines</div>
+  <p class="lede">Three separate lines. RET has the strongest first-line evidence (selpercatinib, I, A). NTRK TKIs are graded for patients without satisfactory alternatives.</p>
+
+  <h3>NTRK fusion · ESCAT I-C</h3>
+  <div class="route short" role="table" aria-label="NTRK route">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">First line</span>Entrectinib · larotrectinib, for patients with no satisfactory treatment options and if not received before</div><div class="g">III, A<small>MCBS 3 · 3</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Only if no NTRK TKI is available first line</span>Platinum doublet ± ICI</div><div class="g">IV, B</div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">Progression</span>After an NTRK TKI: repotrectinib (also when no satisfactory options). No prior NTRK TKI: entrectinib · larotrectinib. Platinum doublet ± ICI.</div><div class="g">III, A · III, A · IV, B</div></div>
+  </div>
+
+  <h3>MET exon 14 skipping · ESCAT I-B</h3>
+  <div class="route short" role="table" aria-label="MET route">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">First or second line</span>Capmatinib · tepotinib</div><div class="g">III, A<small>MCBS 3 · 3</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">No MET TKI available first line</span>Platinum doublet ± ICI</div><div class="g">IV, B</div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">Progression after first-line chemotherapy</span>MET TKI monotherapy</div><div class="g">III, A<small>MCBS 3</small></div></div>
+  </div>
+
+  <h3>RET fusion · ESCAT I-A</h3>
+  <div class="route short" role="table" aria-label="RET route">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">First line</span>Selpercatinib · pralsetinib</div><div class="g">I, A · III, A<small>MCBS 3 · 3</small></div></div>
+  </div>
+</details>
+</section>
+
+<!-- KRAS cMET NRG1 -->
+<section id="kras" style="--line:var(--l-kras)">
+  <details class="sec-d" open><summary><h2 class="sec">KRAS G12C, c-Met overexpression, NRG1 fusion</h2></summary>
+  <div class="crumb"><i></i>KRAS G12C · c-Met · NRG1 lines</div>
+  <p class="lede">Targeted drugs here come after first-line treatment. First line follows the non-oncogene-addicted algorithms (KRAS, c-Met) or a platinum doublet ± ICI (NRG1).</p>
+
+  <h3>KRAS G12C · ESCAT I-A</h3>
+  <div class="route short" role="table" aria-label="KRAS route">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">First line</span>Follow the non-oncogene-addicted mNSCLC CPG.</div><div class="g">III, A</div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">Progression</span>Adagrasib · sotorasib</div><div class="g">I, B<small>MCBS 2 · 3</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">After first-line ICI monotherapy</span>Platinum doublet</div><div class="g">III, A</div></div>
+  </div>
+
+  <h3>c-Met overexpression</h3>
+  <div class="route short" role="table" aria-label="c-Met route">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">First line</span>Follow the non-oncogene-addicted mNSCLC CPG.</div><div class="g">III, A</div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">After first line</span>Telisotuzumab vedotin-tllv, for non-squamous NSCLC with high c-Met overexpression: ≥50% of tumour cells with strong (3+) staining. <span class="flag">FDA, not EMA</span></div><div class="g">III, B<small>MCBS 3 (v1.3; not restated in v1.4)</small></div></div>
+  </div>
+
+  <h3>NRG1 fusion · ESCAT II-B</h3>
+  <div class="route short" role="table" aria-label="NRG1 route">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">First line</span>Platinum doublet ± ICI</div><div class="g">IV, B</div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">After first line</span>Zenocutuzumab-zbco. <span class="flag">FDA, not EMA</span></div><div class="g">III, B</div></div>
+  </div>
+  <p class="evidence"><b>Evidence named in v1.4:</b> LUMINOSITY, a phase II trial of telisotuzumab vedotin in previously treated, EGFR-wild-type, non-squamous NSCLC with high c-Met; zenocutuzumab in NRG1 fusion-positive NSCLC (Schram, <i>NEJM</i> 2025).</p>
+</details>
+</section>
+
+<!-- HER2 -->
+<section id="her2" style="--line:var(--l-her2)">
+  <details class="sec-d" open><summary><h2 class="sec">HER2: activating mutation or overexpression</h2></summary>
+  <div class="crumb"><i></i>HER2 line · ESCAT II-B</div>
+  <p class="lede">New in v1.4: a HER2 tyrosine kinase domain (TKD) mutation now has targeted first-line options, sevabertinib and zongertinib. HER2 overexpression (IHC 3+) still follows the non-oncogene-addicted first line.</p>
+
+  <h3>HER2 activating mutation</h3>
+  <div class="route" role="table" aria-label="HER2 mutation route">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps"><span class="new">v1.4</span>First line · TKD mutation</span>Sevabertinib · zongertinib <span class="flag">Both FDA, not EMA</span></div><div class="g chg">III, A</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">First line · if unavailable, or not a TKD mutation</span>Platinum doublet ± ICI</div><div class="g">IV, B</div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">After first line</span>Trastuzumab deruxtecan</div><div class="g">III, B<small>MCBS 3</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Non-squamous, TKD mutation, after prior systemic therapy</span>Sevabertinib · zongertinib <span class="flag">Both FDA, not EMA</span></div><div class="g">III, B<small>MCBS 2 · 3</small></div></div>
+  </div>
+
+  <h3>HER2 overexpression (IHC 3+)</h3>
+  <div class="route short" role="table" aria-label="HER2 overexpression route">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">First line</span>Follow the non-oncogene-addicted mNSCLC CPG.</div><div class="g">III, A</div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">After first line</span>Trastuzumab deruxtecan</div><div class="g">III, B<small>MCBS 3</small></div></div>
+  </div>
+  <p class="evidence"><b>Evidence named in v1.4:</b> zongertinib, Beamion LUNG-1; sevabertinib, SOHO-01. Both in treatment-naive non-squamous NSCLC with a HER2 TKD mutation.</p>
+</details>
+</section>
+
+<!-- FOLLOW UP -->
+<section id="followup">
+  <details class="sec-d" open><summary><h2 class="sec">Special populations and follow-up</h2></summary>
+  <div class="crumb"><i></i>Special populations · follow-up · survivorship</div>
+  <table class="recs">
+    <thead><tr><th class="caps">Recommendation</th><th class="caps">LoE, GoR</th></tr></thead>
+    <tbody>
+      <tr><td>Give TKIs to patients with PS ≥2 and an oncogenic driver.</td><td>III, A</td></tr>
+      <tr><td>Give TKIs to elderly patients.</td><td>II, A</td></tr>
+      <tr><td>Oligometastatic at diagnosis: long PFS is possible with systemic therapy plus local ablative therapy (high-dose RT or surgery). Evidence is limited, so clinical trials are preferred.</td><td>II, B</td></tr>
+      <tr><td>Oligoprogression on targeted therapy: local ablative therapy may help, including longer DFS. Data are limited, so clinical trials are preferred.</td><td>IV, C</td></tr>
+      <tr><td>Follow up every 8–12 weeks if a next line of therapy is an option.</td><td>IV, A</td></tr>
+      <tr><td>Offer psychosocial support if needed. Encourage smoking cessation.</td><td>IV, A</td></tr>
+      <tr><td>Start palliative care early, in parallel with standard oncological care.</td><td>I, A</td></tr>
+    </tbody>
+  </table>
+</details>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" style="--line:var(--l-quiz)">
+  <details class="sec-d" open><summary><h2 class="sec">Self-quiz</h2></summary>
+  <div class="crumb"><i></i>Self-quiz · exam and clinic</div>
+  <p class="lede"><span class="screen-only">Answer first, then tap "Show answer". Each answer gives its grade and links back to its section.</span><span class="print-only">Write your answer on the lines. The answer key, with grades, is on the last pages.</span></p>
+  <ol class="quiz">
+    <li><div class="q">A 44-year-old never-smoker has a confident diagnosis of squamous-cell carcinoma. Is molecular testing recommended?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Yes, as an unusual case. Molecular tests are not recommended for confident squamous diagnoses <i>except</i> in young patients (&lt;50), never smokers (&lt;100 cigarettes in a lifetime) or former light smokers (≤15 pack-years), or long-time ex-smokers (quit &gt;15 years). <cite>[IV, A] · <a href="#testing">Testing</a></cite></div></details></li>
+    <li><div class="q">Material is limited. What is the minimum EGFR testing, and what is the ideal coverage?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Minimum: ex19del and ex21 L858R [I, A]. Ideal: exons 18–21, including resistance mutations [III, A]. <cite><a href="#testing">Testing</a></cite></div></details></li>
+    <li><div class="q">A cfDNA panel finds no driver. What next?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">A tissue biopsy. Every patient with a negative cfDNA test still needs one. <cite>[II, A] · <a href="#testing">Testing</a></cite></div></details></li>
+    <li><div class="q">Which NGS approach is preferred for detecting fusion genes?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">RNA-based NGS. <cite>[III, B] · <a href="#testing">Testing</a></cite></div></details></li>
+    <li><div class="q">When should response be evaluated, and is follow-up PET routine?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">After 8–12 weeks, with the same imaging used at baseline [IV, B]. PET is not routine because of its low specificity [IV, C]. Use RECIST v1.1 [IV, A]. <cite><a href="#staging">Staging</a></cite></div></details></li>
+    <li><div class="q">What are the three preferred first-line regimens for ex19del or L858R, with their MCBS scores?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Lazertinib–amivantamab-vmjw (MCBS 4), osimertinib (MCBS 4) and osimertinib–pemetrexed–platinum (MCBS 3), all [I, A]. <cite><a href="#egfr">EGFR route 1</a></cite></div></details></li>
+    <li><div class="q">A patient with EGFR L858R has brain metastases. Monotherapy or combination?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">A combination can be recommended over osimertinib monotherapy in high-risk features such as brain metastases. <cite>[II, B] · <a href="#egfr">EGFR route 1</a></cite></div></details></li>
+    <li><div class="q">What is recommended for a major uncommon, non-exon 20 insertion EGFR mutation?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Afatinib [I, B; MCBS 4] or osimertinib [III, B]. <cite><a href="#egfr">EGFR route 2</a></cite></div></details></li>
+    <li><div class="q">A patient on EGFR TKI has slowly growing, asymptomatic progression and is still benefiting. What does v1.4 say, and what changed?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Continue the EGFR TKI, now graded [III, B] (was [III, A]). <cite><a href="#egfr">EGFR route 1</a></cite></div></details></li>
+    <li><div class="q">Progression on first-line gefitinib, and plasma cfDNA shows no T790M. Next step?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Re-biopsy (strongly recommended because cfDNA can be falsely negative). T790M testing at this point is [I, A]. If T790M-positive: osimertinib [I, A; MCBS 4]. If negative: platinum doublet [III, A], or atezolizumab–bevacizumab–paclitaxel–carboplatin [III, B; MCBS 3] for PS 0–1. <cite><a href="#egfr">EGFR route 3</a></cite></div></details></li>
+    <li><div class="q">Progression on first-line osimertinib, and NGS finds no resistance mechanism. What options are listed, in order?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Amivantamab–carboplatin–pemetrexed [I, A; MCBS 2], a platinum doublet [III, A], or atezolizumab–bevacizumab–paclitaxel–carboplatin [III, B; MCBS 3] for PS 0–1 with no ICI contraindication. <cite><a href="#egfr">EGFR route 4</a></cite></div></details></li>
+    <li><div class="q">What is the first-line treatment for EGFR ex20ins, and what comes after a platinum doublet?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Amivantamab–carboplatin–pemetrexed [I, B; MCBS 3]. If unavailable, a platinum doublet ± ICI [IV, B]. After progression on or after a platinum doublet: sunvozertinib [III, B; FDA, not EMA]. <cite><a href="#egfr">EGFR route 2</a></cite></div></details></li>
+    <li><div class="q">ALK-positive with brain metastases: which first-line agent is preferred, and with what grade?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Lorlatinib [II, A]. v1.3 already preferred it with brain metastases (within the [I, A] list). v1.4 makes it the preferred agent overall, especially with brain metastases, with its own grade. <cite><a href="#alk">ALK route 1</a></cite></div></details></li>
+    <li><div class="q">Progression on lorlatinib. What are the options, and which grade changed in v1.4?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">A platinum doublet [III, A]. Atezolizumab–bevacizumab–paclitaxel–carboplatin may be considered, now [III, C] (was [III, B]). <cite><a href="#alk">ALK route 2</a></cite></div></details></li>
+    <li><div class="q">ROS1-positive with brain metastases: which first-line agent is preferred over crizotinib?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Entrectinib, if available. <cite>[III, A] · <a href="#ros1">ROS1</a></cite></div></details></li>
+    <li><div class="q">ROS1-positive after first-line crizotinib: what are the options?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Repotrectinib [III, A; MCBS 3] or a platinum doublet [IV, A]. After at least one ROS1 TKI, v1.4 also lists taletrectinib and zidesamtinib [III, A; FDA, not EMA]. <cite><a href="#ros1">ROS1</a></cite></div></details></li>
+    <li><div class="q">BRAF V600E after first-line BRAF–MEK, in a heavy smoker. What next, and how would a never-smoker differ?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Smoker: immunotherapy ± chemotherapy, per the non-oncogene-addicted CPG [IV, B]. Never-smoker: a platinum doublet ± immunotherapy [IV, A]. <cite><a href="#braf">BRAF</a></cite></div></details></li>
+    <li><div class="q">KRAS G12C: where do sotorasib and adagrasib sit?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">At progression on prior therapy: adagrasib (MCBS 2) or sotorasib (MCBS 3) [I, B]. First line follows the non-oncogene-addicted CPG [III, A]. <cite><a href="#kras">KRAS G12C</a></cite></div></details></li>
+    <li><div class="q">A HER2 TKD mutation is found at diagnosis. First-line options under v1.4?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Sevabertinib or zongertinib [III, A; FDA, not EMA]. If unavailable, or for a non-TKD mutation: a platinum doublet ± ICI [IV, B]. <cite><a href="#her2">HER2</a></cite></div></details></li>
+    <li><div class="q">What c-Met result qualifies a patient for telisotuzumab vedotin, and when is it given?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Non-squamous NSCLC with high c-Met overexpression (≥50% of tumour cells with strong 3+ staining), after first-line therapy [III, B; FDA, not EMA]. <cite><a href="#kras">c-Met</a></cite></div></details></li>
+  </ol>
+
+  <div class="answer-key" aria-hidden="true">
+    <h3>Answer key</h3>
+    <ol></ol>
+  </div>
+</details>
+</section>
+
+<footer class="colophon">
+  <p><b>Sources.</b> ESMO Oncogene-addicted Metastatic NSCLC Living Guideline v1.3 (February 2026), slide set; Hendriks LEL, Passaro A, Popat S, Reck M. Updated treatment recommendations for systemic treatment: from the ESMO oncogene-addicted metastatic NSCLC Living Guideline. <i>Ann Oncol</i> 2026, doi:10.1016/j.annonc.2026.10.1291 (v1.4); Hendriks LE et al. <i>Ann Oncol</i> 2023;34(4):339–357.</p>
+  <p>Study aid for personal use, not a clinical reference. The prescribing information approved by regulators is the authoritative source for indications. Check against the current guideline at esmo.org/guidelines.</p>
+</footer>
+
+</main>
+<aside class="margin" aria-hidden="true"></aside>
+</div>
+
+<script>
+// Open a collapsed section when navigating to it, and open everything before printing.
+(function(){
+  function openTo(id){var el=id&&document.getElementById(id);var d=el&&el.querySelector('details.sec-d');if(d)d.open=true;}
+  addEventListener('hashchange',function(){openTo(location.hash.slice(1));});
+  openTo(location.hash.slice(1));
+  addEventListener('beforeprint',function(){document.querySelectorAll('details.sec-d').forEach(function(d){d.open=true;});});
+})();
+// Print: copy each quiz answer into the answer key at the end.
+(function(){
+  var key=document.querySelector('.answer-key ol');
+  document.querySelectorAll('.quiz .a').forEach(function(a){
+    var li=document.createElement('li'); li.innerHTML=a.innerHTML; key.appendChild(li);
+  });
+})();
+</script>
+</body>
+</html>
