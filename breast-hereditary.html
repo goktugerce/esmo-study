@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hereditary breast–ovarian cancer syndromes · ESMO Study Line</title>
+<style>
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url("assets/fonts/archivo-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url("assets/fonts/archivo-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  --ink:#121212; --ink-2:#3d3d3d; --rule:#d9d9d9; --paper:#fff; --note:#ececec;
+  --signal:#d8202a;
+  --l-gen:#5a5a5a; --l-br:#b0306a; --l-ov:#6b3fa0; --l-oth:#1f5fa8; --l-mod:#c77d12; --l-rep:#2e8b57; --l-quiz:#121212;
+  --line:var(--l-gen);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+::selection{background:var(--ink);color:#fff}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.caps{text-transform:uppercase;letter-spacing:.08em;font-size:12px;font-weight:700}
+
+/* masthead */
+.mast{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:2px solid var(--ink);display:grid;grid-template-columns:240px 1fr auto;gap:24px;align-items:end;padding:14px 32px 10px}
+.mast b{font-size:14px;text-transform:uppercase;letter-spacing:.08em;font-weight:800}
+.mast .what{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2)}
+.mast .ver{display:flex;gap:12px;align-items:center;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2)}
+.key{background:var(--signal);color:#fff;font-weight:700;padding:2px 7px;letter-spacing:.04em}
+
+/* frame */
+.frame{display:grid;grid-template-columns:240px minmax(0,1fr) 280px}
+nav.index{position:sticky;top:58px;align-self:start;height:calc(100vh - 58px);overflow:auto;border-right:1px solid var(--ink);padding:22px 0 24px 32px}
+nav.index h2{margin:0 0 10px;color:var(--ink-2)}
+nav.index a{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:center;padding:9px 16px 9px 0;border-top:1px solid var(--rule);font-weight:600;text-decoration:none}
+nav.index a i{width:14px;height:14px;background:var(--c)}
+nav.index a em{font-style:normal;font-size:12px;color:var(--ink-2);font-weight:500}
+nav.index a:hover span{text-decoration:underline}
+main{padding:8px 48px 80px;min-width:0}
+aside.margin{border-left:1px solid var(--ink);background:repeating-linear-gradient(var(--paper) 0 31px,var(--note) 31px 32px)}
+
+/* sections */
+section{--line:var(--l-gen);padding-top:40px}
+section+section{border-top:2px solid var(--ink);margin-top:48px}
+.crumb{display:flex;gap:10px;align-items:center;color:var(--ink-2);font-size:14px;font-weight:600;margin:-4px 0 12px}
+.crumb i{width:14px;height:14px;background:var(--line)}
+h1{font-size:32px;line-height:1.08;letter-spacing:-.015em;font-weight:750;margin:6px 0 10px;text-wrap:balance}
+h2.sec{font-size:32px;line-height:1.1;letter-spacing:-.012em;font-weight:750;margin:8px 0 10px;text-wrap:balance}
+h3,h2.sub{font-size:20px;line-height:1.25;font-weight:700;margin:36px 0 10px;text-wrap:balance}
+p{margin:0 0 14px;max-width:68ch}
+.lede{font-size:18px;line-height:1.55;color:#262626;max-width:64ch}
+.evidence{font-size:14px;color:var(--ink-2);max-width:68ch;margin-top:12px}
+.evidence b{color:var(--ink)}
+
+/* route = timetable */
+.route{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(128px,190px);border-top:2px solid var(--ink);margin:6px 0 4px}
+.route .h{padding:7px 0;border-bottom:1px solid var(--ink);color:var(--ink-2)}
+.route .h.r{text-align:right}
+.stop{display:contents}
+.stop>div{padding:11px 0;border-bottom:1px solid var(--rule)}
+.stem{position:relative}
+.stem::before{content:"";position:absolute;left:15px;top:0;bottom:0;width:6px;background:var(--line)}
+.stem::after{content:"";position:absolute;left:9px;top:15px;width:18px;height:18px;border-radius:50%;background:var(--paper);border:4px solid var(--line)}
+.stop.pd .stem::after{border-radius:0;transform:rotate(45deg) scale(.8);border-color:var(--ink);background:var(--ink)}
+.stop.branch .stem::after{left:11px;width:14px;height:14px;border-width:3px;top:17px}
+.stop .k{display:block;margin-bottom:2px}
+.stop .t{padding-right:24px}
+.stop .t>*{max-width:62ch}
+.stop .t ul{margin:4px 0 0;padding-left:18px}
+.stop .t li{margin:2px 0}
+.g{text-align:right;font-weight:700;padding-left:16px!important;white-space:normal;text-wrap:balance}
+.g small,.g .was{display:block;font-weight:500;font-size:12px;color:var(--ink-2);white-space:normal}
+.chg{color:var(--signal)}
+.g .was{color:var(--signal)}
+.flag{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--ink-2);white-space:normal;display:inline-block}
+.flag{border:1px solid var(--ink-2);padding:0 4px;margin-left:4px}
+.new{display:inline-block;background:var(--signal);color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;padding:0 5px;margin-right:6px;vertical-align:2px}
+.fn{font-size:13px;color:var(--ink-2);margin:8px 0 0;max-width:68ch}
+
+/* tables (testing, staging) */
+table.recs{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);margin:6px 0}
+table.recs th{text-align:left;padding:7px 0;border-bottom:1px solid var(--ink);color:var(--ink-2)}
+table.recs th:last-child,table.recs td:last-child{text-align:right;white-space:nowrap;padding-left:16px;font-weight:700;vertical-align:top}
+table.recs td{padding:10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+table.recs td:first-child{max-width:62ch}
+
+/* legend */
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 32px;border-top:2px solid var(--ink);margin-top:20px}
+.legend div{padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.legend dt{font-weight:700}
+.legend dd{margin:2px 0 0}
+
+/* quiz */
+.quiz{counter-reset:q;padding:0;margin:8px 0 0;list-style:none}
+.quiz li{counter-increment:q;border-top:1px solid var(--rule);padding:14px 0 14px 44px;position:relative}
+.quiz li::before{content:counter(q,decimal-leading-zero);position:absolute;left:0;top:14px;font-weight:800;color:var(--ink-2)}
+.quiz .q{font-weight:600;max-width:64ch}
+.quiz details{margin-top:6px}
+.quiz summary{cursor:pointer;display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:4px 0;border-bottom:1.5px solid var(--ink);list-style:none}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz details[open] summary{color:var(--ink-2);border-color:var(--ink-2)}
+.quiz .a{margin-top:8px;max-width:64ch}
+.quiz .a cite{font-style:normal;color:var(--ink-2);font-size:13px}
+.lines,.answer-key{display:none}
+
+footer.colophon{border-top:2px solid var(--ink);margin-top:56px;padding-top:16px;font-size:14px;color:var(--ink-2)}
+footer.colophon p{max-width:72ch}
+
+/* departure-board caps */
+.caps,.mast b,.mast .what,.mast .ver{font-stretch:76%}
+.caps{letter-spacing:.07em}
+.key{font-stretch:80%;white-space:nowrap}
+.g{font-stretch:90%}
+nav.index a span{font-stretch:92%}
+/* collapsible sections */
+details.sec-d>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px}
+details.sec-d>summary::-webkit-details-marker{display:none}
+details.sec-d>summary::after{content:"";flex:none;width:11px;height:11px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:translateY(-3px) rotate(45deg);margin-right:8px;transition:transform .25s cubic-bezier(.16,1,.3,1)}
+details.sec-d:not([open])>summary::after{transform:rotate(-45deg)}
+details.sec-d:not([open])>summary{padding-bottom:8px}
+details.sec-d>summary:hover h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+details.sec-d>summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.print-only{display:none}
+.notice{border:1.5px solid var(--ink);padding:10px 14px;margin:4px 0 18px;max-width:68ch;font-size:15px}
+@media (prefers-reduced-motion:reduce){details.sec-d>summary::after{transition:none}}
+
+/* tablet: index becomes a strip, margin hides on screen */
+@media (max-width:1180px){
+  .frame{grid-template-columns:200px minmax(0,1fr)}
+  aside.margin{display:none}
+  nav.index{padding-left:20px}
+  main{padding:8px 32px 64px}
+  .mast{grid-template-columns:200px 1fr auto;padding:12px 20px 10px}
+}
+@media (min-width:600px) and (max-width:860px){
+  nav.index{position:static!important;flex-wrap:wrap!important;overflow:visible!important;padding-top:4px!important;padding-bottom:4px!important}
+  nav.index a{padding:6px 16px 6px 0!important}
+  html{scroll-padding-top:72px!important}
+}
+@media (max-width:860px){
+  .mast{grid-template-columns:1fr;gap:4px}
+  .mast .what{display:none}
+  html{scroll-padding-top:120px}
+  .frame{display:block}
+  nav.index{position:sticky;top:76px;z-index:4;height:auto;display:flex;overflow-x:auto;gap:0;border-right:0;border-bottom:1px solid var(--ink);padding:0 16px;background:var(--paper)}
+  nav.index h2{display:none}
+  nav.index a{border-top:0;grid-template-columns:12px auto;padding:10px 16px 10px 0;white-space:nowrap}
+  nav.index a em{display:none}
+  main{padding:0 16px 56px}
+  h1{font-size:30px} h2.sec{font-size:26px}
+  .route{grid-template-columns:32px minmax(0,1fr) minmax(84px,34%)}
+  .stem::before{left:11px}.stem::after{left:5px}.stop.branch .stem::after{left:7px}
+  .g{padding-left:10px!important}
+}
+
+/* print: A4, wide ruled notes margin on every page */
+@page{size:A4;margin:14mm 12mm 14mm 14mm;@bottom-left{content:counter(page);font:600 8pt Archivo,sans-serif;color:#3d3d3d}}
+@page dx{@top-left{content:"Testing · Counselling";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Hereditary breast–ovarian syndromes · ESMO 2023";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page br{@top-left{content:"Breast line";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Hereditary breast–ovarian syndromes · ESMO 2023";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page ov{@top-left{content:"Ovarian line";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Hereditary breast–ovarian syndromes · ESMO 2023";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page oth{@top-left{content:"Men · Prostate · Pancreas";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Hereditary breast–ovarian syndromes · ESMO 2023";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page mod{@top-left{content:"Other genes";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Hereditary breast–ovarian syndromes · ESMO 2023";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page rep{@top-left{content:"Fertility · Menopause · Psychology";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Hereditary breast–ovarian syndromes · ESMO 2023";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page fig{@top-left{content:"Figures";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Hereditary breast–ovarian syndromes · ESMO 2023";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page quiz{@top-left{content:"Self-quiz · Answer key";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Hereditary breast–ovarian syndromes · ESMO 2023";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{font-size:10.5pt}
+  .mast{position:static;display:flex;justify-content:space-between;align-items:baseline;gap:4mm;padding:0 0 2mm;width:118mm}
+  .mast b{font-size:9pt}.mast .ver{font-size:8pt;gap:2mm}
+  .mast .what{display:none}
+  .frame{display:block}
+  nav.index{display:none}
+  aside.margin{display:block;position:fixed;top:0;bottom:0;right:0;width:62mm;border-left:.6pt solid var(--ink);background-color:transparent;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='80' preserveAspectRatio='none'%3E%3Crect y='79' width='10' height='1' fill='%23c4c4c4'/%3E%3C/svg%3E");background-size:100% 8mm;background-repeat:repeat-y}
+  main{padding:0;width:118mm}
+  section{padding-top:6mm;margin-top:8mm!important;border-top:.8pt solid var(--ink)!important}
+  section[style]{break-before:page;padding-top:0;margin-top:0!important;border-top:0!important}
+  section.first{break-before:auto;padding-top:8mm}
+  h1{font-size:22pt} h2.sec{font-size:19pt} h3{font-size:12.5pt;margin-top:7mm;break-after:avoid}
+  .lede{font-size:11.5pt}
+  .stop>div,table.recs tr,.quiz li{break-inside:avoid}
+  .route{grid-template-columns:9mm minmax(0,1fr) 27mm}
+  .g{white-space:normal}
+  .crumb,h2.sec,h3,.lede,.route .h{break-after:avoid}
+  .stem::before{left:3mm;width:1.4mm}.stem::after{left:1.6mm;width:4.2mm;height:4.2mm;border-width:1mm;top:3.4mm}
+  .stop.branch .stem::after{left:2mm;width:3.4mm;height:3.4mm}
+  .quiz details>summary{display:none}
+  .quiz details>.a{display:none}
+  .lines{display:block;height:16mm;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='80' preserveAspectRatio='none'%3E%3Crect y='79' width='10' height='1' fill='%23c4c4c4'/%3E%3C/svg%3E");background-size:100% 8mm;background-repeat:repeat-y}
+  .answer-key{display:block;break-before:page}
+  .answer-key ol{padding-left:7mm;margin:0}
+  .answer-key li{margin:0 0 3mm;break-inside:avoid}
+  footer.colophon{break-before:page}
+  .print-only{display:inline}.screen-only{display:none}
+  .legend{grid-template-columns:1fr 1fr;gap:0 6mm;margin-top:4mm}.legend div{padding-top:1.4mm;padding-bottom:1.4mm;font-size:9pt;line-height:1.45}
+  #read h2.sub{margin-top:5mm}
+  details.sec-d>summary{display:block}
+  details.sec-d>summary::after{display:none}
+  section.first{border-top:0!important;margin-top:0!important}
+  .route.short{break-inside:avoid}
+  .evidence{break-before:avoid}
+  .mast,#read{page:intro} #testing{page:dx} #breast{page:br} #ovary{page:ov} #other,#moderate{page:oth} #repro{page:rep} #figures{page:fig} #quiz,footer.colophon{page:quiz}
+  a{text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <b>ESMO Study Line · Breast</b>
+  <span class="what">Hereditary breast–ovarian cancer syndromes</span>
+  <span class="ver">Clinical Practice Guideline · 2023</span>
+</header>
+
+<div class="frame">
+<nav class="index" aria-label="Lines">
+  <h2 class="caps">Lines · stops</h2>
+  <a href="#read" style="--c:var(--l-gen)"><i></i><span>How to read</span><em></em></a>
+  <a href="#testing" style="--c:var(--l-gen)"><i></i><span>Testing &amp; counselling</span><em>6</em></a>
+  <a href="#breast" style="--c:var(--l-br)"><i></i><span>Breast risk</span><em>18</em></a>
+  <a href="#ovary" style="--c:var(--l-ov)"><i></i><span>Ovarian risk</span><em>7</em></a>
+  <a href="#other" style="--c:var(--l-oth)"><i></i><span>Men, prostate &amp; pancreas</span><em>6</em></a>
+  <a href="#moderate" style="--c:var(--l-mod)"><i></i><span>Other genes</span><em>4</em></a>
+  <a href="#repro" style="--c:var(--l-rep)"><i></i><span>Fertility, menopause &amp; psychology</span><em>8</em></a>
+  <a href="#figures" style="--c:var(--l-gen)"><i></i><span>Figures</span><em></em></a>
+  <a href="#quiz" style="--c:var(--l-quiz)"><i></i><span>Self-quiz</span><em>20</em></a>
+</nav>
+
+<main>
+
+<section id="read" class="first">
+  <h1>Hereditary breast–ovarian cancer syndromes</h1>
+  <p class="lede">A condensed study version of the ESMO Clinical Practice Guideline on risk reduction and screening of cancer in hereditary breast–ovarian cancer (HBOC) syndromes (<i>Ann Oncol</i> 2023;34(1):33–47). Each organ is a line, from screening to risk-reducing medication and surgery, with ESMO's grade at every stop.</p>
+  <h2 class="sub">Key: read each organ as a timetable line</h2>
+  <div class="route short" style="--line:var(--l-ov)" role="table" aria-label="Key, using real ovarian stops">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">Grade</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">Ring · a stop on the line</span>BRCA1/2: RRBSO is the most effective ovarian cancer risk reduction</div><div class="g">A</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Small ring · a branch or special case</span>BRIP1, RAD51C or RAD51D: consider RRBSO at 45–50 after childbearing</div><div class="g">C</div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">Diamond · after the main step</span>No evidence to support routine screening after RRBSO</div><div class="g">D</div></div>
+  </div>
+  <dl class="legend">
+    <div><dt>[A]–[E]</dt><dd>This guideline gives a grade of recommendation only, with no level of evidence</dd></div>
+    <div><dt>PV</dt><dd>Pathogenic variant; HBOC = hereditary breast–ovarian cancer</dd></div>
+    <div><dt>RRM · BRRM</dt><dd>Risk-reducing mastectomy · bilateral RRM; RRMeds = risk-reducing medication</dd></div>
+    <div><dt>RRBSO</dt><dd>Risk-reducing bilateral salpingo-oophorectomy; RRS = risk-reducing surgery</dd></div>
+  </dl>
+  <p class="evidence">Recommendations are restated from the guideline's recommendation boxes; the two figures are transcribed under Figures. This is a study aid, not a clinical reference: check against the current guideline at esmo.org.</p>
+</section>
+
+<section id="testing">
+<details class="sec-d" open><summary><h2 class="sec">Testing and counselling</h2></summary>
+  <div class="crumb"><i></i>Genetic testing · post-test counselling · follow-up</div>
+  <table class="recs">
+    <thead><tr><th class="caps">Recommendation</th><th class="caps">Grade</th></tr></thead>
+    <tbody>
+      <tr><td>Offer individuals with significant family history genetic testing with multigene panels of clinically validated HBOC genes.</td><td>A</td></tr>
+      <tr><td>Be aware that family history-based testing misses about half of HBOC gene carriers; strategies to identify them are being developed.</td><td>A</td></tr>
+      <tr><td>Post-test counselling should cover medical and psychological implications for the individual and the family.</td><td>A</td></tr>
+      <tr><td>Individualise risk management, using validated tools when available.</td><td>B</td></tr>
+      <tr><td>Manage risk in specialised, multidisciplinary high-risk clinics, including psychologists where possible.</td><td>A</td></tr>
+      <tr><td>Make raising awareness and availability of testing in at-risk relatives a priority.</td><td>A</td></tr>
+    </tbody>
+  </table>
+</details>
+</section>
+
+<section id="breast" style="--line:var(--l-br)">
+<details class="sec-d" open><summary><h2 class="sec">Breast cancer risk management</h2></summary>
+  <div class="crumb"><i></i>Breast line · screening, lifestyle, medication, surgery</div>
+  <p class="lede">MRI-based intensified screening from age 30 (or 5 years before the youngest affected relative) for BRCA1, BRCA2 and PALB2, unless the woman chooses risk-reducing mastectomy. BRRM is the most effective risk reduction for BRCA1/2.</p>
+  <h3>Route 1 · Intensified screening</h3>
+  <div class="route" role="table" aria-label="Breast screening">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">Grade</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">Who</span>Women with HBOC who do not opt for risk-reducing mastectomy</div><div class="g">A</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Core test</span>Breast MRI is the essential component of intensified screening</div><div class="g">A</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">BRCA1, BRCA2, PALB2 · start</span>Age 30, or 5 years younger than the youngest affected family member</div><div class="g">A</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Interval</span>Annual; for BRCA1, 6-monthly screening should be considered</div><div class="g">A</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">If 6-monthly</span>May be best achieved by annual MRI; depending on availability, resources and local guidelines, in between may be considered: ages 30–39, ultrasound ± mammography; age ≥40, mammography ± ultrasound</div><div class="g">C · C</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">End date</span>No evidence on when to stop; decide on breast density, comorbidities and priorities</div><div class="g">C</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">After non-metastatic hereditary BC</span>After BCS or unilateral mastectomy, continue intensified screening</div><div class="g">A</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Ovarian cancer in prolonged remission</span>Early or advanced stage at diagnosis, no evidence of recurrence: intensified breast screening should be considered</div><div class="g">C</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Quality</span>Rigorous quality assurance: sensitivity, false-positive and recall rates, MR-guided biopsy available</div><div class="g">A</div></div>
+  </div>
+  <h3>Route 2 · Lifestyle, medication and surgery</h3>
+  <div class="route" role="table" aria-label="Breast risk reduction">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">Grade</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">Lifestyle</span>Moderate or strenuous exercise most days if appropriate; avoid overweight and obesity; encourage breastfeeding [B]. Minimise alcohol [C].</div><div class="g">B · C</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Hormonal contraception</span>Weigh a possible rise in breast cancer risk against efficacy, convenience and lower ovarian cancer risk</div><div class="g">C</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Risk-reducing medication</span>Can be considered for primary and contralateral risk reduction in women who decline BRRM or whose risk doesn't warrant surgery</div><div class="g">C</div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">BRRM · BRCA1/2</span>The most effective breast risk reduction; discuss within individually tailored decision-making</div><div class="g">B</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">BRRM · other high-risk genes</span>Discuss with family history in TP53, PTEN, STK11, CDH1 and PALB2 carriers</div><div class="g">C</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Technique</span>Nipple-sparing mastectomy is a reasonable alternative to total mastectomy. Immediate reconstruction is safe and should be offered.</div><div class="g">C · C</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Stage I–III high-risk PV-associated BC</span>Not TP53: BCS with radiation is a safe alternative to RRM; consider RRM by prognosis, risks, benefits and preference</div><div class="g">C</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Ovarian cancer in prolonged remission</span>RRM may be considered case by case</div><div class="g">C</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">After RRM</span>No evidence for continued routine imaging [D]. A baseline MRI in the first year to assess residual tissue is reasonable; decide further imaging case by case [C].</div><div class="g">D · C</div></div>
+  </div>
+</details>
+</section>
+
+<section id="ovary" style="--line:var(--l-ov)">
+<details class="sec-d" open><summary><h2 class="sec">Ovarian cancer risk management</h2></summary>
+  <div class="crumb"><i></i>Ovarian line · RRBSO timing by gene</div>
+  <p class="lede">For BRCA1/2, RRBSO is the most effective strategy; it should be carried out after childbearing at 35–40 (BRCA1) or 40–45 (BRCA2). In BRIP1, RAD51C and RAD51D it should be considered at 45–50. Screening is of uncertain benefit and may be considered from the RRBSO age until RRBSO.</p>
+  <div class="route" role="table" aria-label="Ovarian risk">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">Grade</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">BRCA1/2 · most effective</span>RRBSO</div><div class="g">A</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Timing</span>After childbearing: BRCA1 at 35–40, BRCA2 at 40–45, adjusted for family history</div><div class="g">B</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">BRIP1, RAD51C, RAD51D · PALB2</span>RRBSO should be considered at 45–50 after childbearing. For PALB2, RRBSO may be considered after menopause. Lynch syndrome: see the ESMO hereditary GI guideline.</div><div class="g">C</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Salpingectomy</span>Risk-reducing salpingectomy (alone, or with delayed oophorectomy) is not recommended outside a clinical trial</div><div class="g">C</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Screening until RRBSO</span>Of uncertain benefit: 6-monthly transvaginal ultrasound plus CA-125 may be considered from the RRBSO age until surgery. Explain RRBSO's clear benefit and screening's limits and harms.</div><div class="g">C</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Where</span>In tertiary or high-volume centres, with structured protocols and an experienced sonographer</div><div class="g">C</div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">After RRBSO</span>No evidence to support routine screening</div><div class="g">D</div></div>
+  </div>
+</details>
+</section>
+
+<section id="other" style="--line:var(--l-oth)">
+<details class="sec-d" open><summary><h2 class="sec">Male carriers, prostate and pancreas</h2></summary>
+  <div class="crumb"><i></i>Other BRCA-associated cancers · male carriers</div>
+  <table class="recs">
+    <thead><tr><th class="caps">Recommendation</th><th class="caps">Grade</th></tr></thead>
+    <tbody>
+      <tr><td><b>Male BRCA2 carriers</b> with additional high-risk features (gynaecomastia, Klinefelter syndrome): consider annual mammography or ultrasound from age 50, or 10 years before the earliest male breast cancer in the family.</td><td>C</td></tr>
+      <tr><td>Encourage male BRCA2 carriers to notice breast changes and seek medical attention.</td><td>C</td></tr>
+      <tr><td><b>Prostate:</b> offer annual PSA screening to male BRCA2 carriers from age 40. It may also be considered for male ATM carriers from age 40.</td><td>B<br>C</td></tr>
+      <tr><td><b>Pancreas · STK11:</b> annual contrast-enhanced MRI and/or endoscopic ultrasound may be considered from age 35, or 5–10 years before the affected relative.</td><td>C</td></tr>
+      <tr><td><b>Pancreas · BRCA1, BRCA2, ATM, TP53 or PALB2</b> with at least one first- or second-degree relative with exocrine pancreatic cancer: the same screening may be considered from age 50, or 5–10 years before the affected relative.</td><td>C</td></tr>
+      <tr><td>Screen in a high-volume centre, ideally within a clinical trial.</td><td>C<br>A</td></tr>
+    </tbody>
+  </table>
+</details>
+</section>
+
+<section id="moderate" style="--line:var(--l-mod)">
+<details class="sec-d" open><summary><h2 class="sec">Other moderate- to high-risk genes</h2></summary>
+  <div class="crumb"><i></i>Non-BRCA pathogenic variants</div>
+  <table class="recs">
+    <thead><tr><th class="caps">Recommendation</th><th class="caps">Grade</th></tr></thead>
+    <tbody>
+      <tr><td>ATM, BARD1, CHEK2 (truncating), RAD51C or RAD51D: comprehensive breast cancer risk assessment to decide MRI eligibility.</td><td>C</td></tr>
+      <tr><td>CDH1, PTEN or STK11: intensified breast screening from age 30, or 5 years before the youngest affected relative. TP53: from age 20.</td><td>A</td></tr>
+      <tr><td>BRIP1, RAD51C and RAD51D: consider RRBSO at 45–50 after childbearing. PALB2: RRBSO may be considered after menopause.</td><td>C</td></tr>
+      <tr><td>Validated risk tools such as CanRisk may be used to aid individual risk management.</td><td>C</td></tr>
+    </tbody>
+  </table>
+</details>
+</section>
+
+<section id="repro" style="--line:var(--l-rep)">
+<details class="sec-d" open><summary><h2 class="sec">Fertility, menopause and psychological care</h2></summary>
+  <div class="crumb"><i></i>Reproductive · endocrine · psychological issues</div>
+  <table class="recs">
+    <thead><tr><th class="caps">Recommendation</th><th class="caps">Grade</th></tr></thead>
+    <tbody>
+      <tr><td>Encourage healthy female carriers to complete childbearing before the RRBSO age. If not feasible, oocyte and embryo cryopreservation can be offered at a young age.</td><td>A<br>B</td></tr>
+      <tr><td>Inform patients about prenatal diagnosis and preimplantation genetic testing (PGT).</td><td>A</td></tr>
+      <tr><td>Unaffected BRCA1/2 carriers: HRT after RRBSO may be considered for menopausal symptoms, after discussing limitations and risks.</td><td>C</td></tr>
+      <tr><td>Consider bone assessment tailored to risk factors, with preventive or therapeutic measures as indicated.</td><td>B</td></tr>
+      <tr><td>Low-dose intravaginal oestrogens may be considered for genitourinary symptoms of menopause.</td><td>C</td></tr>
+      <tr><td>Assess the need for informational and emotional support before disclosing results; offer referral for psychological counselling or support.</td><td>B</td></tr>
+      <tr><td>Ask about sexual health whatever the age, partner status or orientation, and offer support for sexual dysfunction.</td><td>A</td></tr>
+      <tr><td>Polygenic risk scores, interval salpingectomy, novel risk-reduction strategies and liquid biopsy for early detection should be studied in clinical trials.</td><td>A</td></tr>
+    </tbody>
+  </table>
+</details>
+</section>
+
+<section id="figures">
+<details class="sec-d" open><summary><h2 class="sec">Figures</h2></summary>
+  <div class="crumb"><i></i>Transcribed from the guideline's two figures</div>
+  <p class="lede">The guideline's two figures summarise screening and risk reduction for BRCA1 and BRCA2 carriers. Where they differ from the recommendation boxes, it is noted.</p>
+  <h3>Figure 1 · BRCA1</h3>
+  <div class="route" style="--line:var(--l-br)" role="table" aria-label="Figure 1 BRCA1">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">Grade</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">Breast screening</span>MRI from age 30, or 5 years younger than the youngest family member with BC, at 6-monthly intervals (the recommendation box says 6-monthly screening should be considered)</div><div class="g">A · A</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">If MRI not available</span>Ages 30–39: ultrasound ± mammography. Age ≥40: mammography ± ultrasound. (The recommendation box frames these as the in-between imaging of 6-monthly screening.)</div><div class="g">C</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Breast risk reduction</span>BRRM [B]. After BRRM with reconstruction: baseline MRI [C]; if residual tissue is negligible, no further imaging [D]. RRMeds [C].</div><div class="g">B · C · D · C</div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">Ovarian</span>6-monthly transvaginal ultrasound and CA-125 [C]. RRBSO between ages 35 and 40 [A] (the recommendation box grades the timing B). Following RRBSO, no further intensified gynaecological screening.</div><div class="g">C · A</div></div>
+  </div>
+  <h3>Figure 2 · BRCA2</h3>
+  <div class="route short" style="--line:var(--l-ov)" role="table" aria-label="Figure 2 BRCA2">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">Grade</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">Breast screening</span>MRI from age 30, or 5 years younger than the youngest family member with BC, performed annually</div><div class="g">A · A</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Breast risk reduction</span>BRRM [B]. After BRRM with reconstruction: baseline MRI [C]; if residual tissue is negligible, no further imaging [D]. RRMeds [C].</div><div class="g">B · C · D · C</div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">Ovarian</span>6-monthly transvaginal ultrasound and CA-125 [C]. RRBSO between ages 40 and 45 [A] (the recommendation box grades the timing B). Following RRBSO, no further intensified gynaecological screening.</div><div class="g">C · A</div></div>
+  </div>
+</details>
+</section>
+
+<section id="quiz" style="--line:var(--l-quiz)">
+<details class="sec-d" open><summary><h2 class="sec">Self-quiz</h2></summary>
+  <div class="crumb"><i></i>Self-quiz · exam and clinic</div>
+  <p class="lede"><span class="screen-only">Answer first, then tap "Show answer". Each answer gives its grade and links back to its section.</span><span class="print-only">Write your answer on the lines. The answer key, with grades, is on the last pages.</span></p>
+  <ol class="quiz">
+    <li><div class="q">What kind of genetic test should someone with a significant family history be offered?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">A multigene panel of clinically validated HBOC genes. <cite>[A] · <a href="#testing">Testing</a></cite></div></details></li>
+    <li><div class="q">What proportion of HBOC carriers does family history-based testing miss?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">About half. <cite>[A] · <a href="#testing">Testing</a></cite></div></details></li>
+    <li><div class="q">What is the essential component of intensified breast screening?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Breast MRI. <cite>[A] · <a href="#breast">Breast route 1</a></cite></div></details></li>
+    <li><div class="q">When should intensified screening start for a BRCA2 carrier whose sister was diagnosed at 32?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">At age 30, or 5 years younger than the youngest affected relative (here, 27). <cite>[A] · <a href="#breast">Breast route 1</a></cite></div></details></li>
+    <li><div class="q">BRCA1 carrier: what screening interval should be considered, and how can it be done?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">6-monthly screening should be considered [A]. It may be best achieved by annual MRI; depending on availability and local guidelines, in between may be considered ultrasound ± mammography at 30–39, or mammography ± ultrasound at ≥40 [C]. <cite><a href="#breast">Breast route 1</a></cite></div></details></li>
+    <li><div class="q">At what age should intensified screening stop?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">There is no evidence on an end date: decide on breast density, comorbidities and the patient's priorities. <cite>[C] · <a href="#breast">Breast route 1</a></cite></div></details></li>
+    <li><div class="q">Is routine breast imaging needed after risk-reducing mastectomy?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">No evidence supports it [D]. A baseline MRI in the first year to assess residual tissue is reasonable [C]. <cite><a href="#breast">Breast route 2</a></cite></div></details></li>
+    <li><div class="q">What is the most effective breast cancer risk reduction for BRCA1/2 carriers?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Bilateral risk-reducing mastectomy, discussed within individually tailored decision-making. <cite>[B] · <a href="#breast">Breast route 2</a></cite></div></details></li>
+    <li><div class="q">Stage II breast cancer in a BRCA1 carrier: is breast conservation acceptable?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Yes. In stage I–III high-risk PV-associated BC (not TP53), BCS with radiation is a safe alternative to RRM [C]. <cite><a href="#breast">Breast route 2</a></cite></div></details></li>
+    <li><div class="q">Who can be considered for risk-reducing medication?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Women who decline BRRM, or whose risk doesn't warrant surgery, for primary and contralateral risk reduction. <cite>[C] · <a href="#breast">Breast route 2</a></cite></div></details></li>
+    <li><div class="q">At what age should RRBSO be done for BRCA1 and BRCA2 carriers?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">After childbearing: BRCA1 at 35–40, BRCA2 at 40–45, adjusted for family history [B]. <cite><a href="#ovary">Ovarian</a></cite></div></details></li>
+    <li><div class="q">RRBSO for RAD51C, RAD51D or BRIP1 carriers: when?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">It should be considered at 45–50, after childbearing. <cite>[C] · <a href="#ovary">Ovarian</a></cite></div></details></li>
+    <li><div class="q">Is risk-reducing salpingectomy alone an option?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Not outside a clinical trial. <cite>[C] · <a href="#ovary">Ovarian</a></cite></div></details></li>
+    <li><div class="q">What ovarian screening may be considered before RRBSO, and what is its status?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">6-monthly transvaginal ultrasound plus CA-125 from the RRBSO age until surgery, of uncertain benefit [C]. No evidence supports screening after RRBSO [D]. <cite><a href="#ovary">Ovarian</a></cite></div></details></li>
+    <li><div class="q">Which male carriers should be offered PSA screening, and from what age?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">BRCA2 carriers, annually from 40 [B]. It may also be considered for ATM carriers from 40 [C]. <cite><a href="#other">Prostate</a></cite></div></details></li>
+    <li><div class="q">Which carriers with a family history of pancreatic cancer may be considered for pancreatic screening, and from what age?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">BRCA1, BRCA2, ATM, TP53 or PALB2 carriers with at least one first- or second-degree relative with exocrine pancreatic cancer, from age 50 (or 5–10 years before the relative) [C], ideally within a trial [A]. <cite><a href="#other">Pancreas</a></cite></div></details></li>
+    <li><div class="q">At what age does intensified breast screening start for TP53 carriers?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">From age 20. CDH1, PTEN and STK11: age 30, or 5 years before the youngest affected relative. <cite>[A] · <a href="#moderate">Other genes</a></cite></div></details></li>
+    <li><div class="q">CHEK2 truncating variant: is breast MRI automatic?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">No. A comprehensive breast cancer risk assessment decides MRI eligibility. <cite>[C] · <a href="#moderate">Other genes</a></cite></div></details></li>
+    <li><div class="q">A healthy BRCA1 carrier wants children later. What does ESMO advise?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Encourage completing childbearing before the RRBSO age [A]. If not feasible, oocyte and embryo cryopreservation can be offered at a young age [B]. <cite><a href="#repro">Fertility</a></cite></div></details></li>
+    <li><div class="q">Can an unaffected BRCA1/2 carrier have HRT after RRBSO?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">It may be considered for menopausal symptoms, after discussing limitations and risks. <cite>[C] · <a href="#repro">Menopause</a></cite></div></details></li>
+  </ol>
+  <div class="answer-key" aria-hidden="true">
+    <h3>Answer key</h3>
+    <ol></ol>
+  </div>
+</details>
+</section>
+
+<footer class="colophon">
+  <p><b>Source.</b> Risk reduction and screening of cancer in hereditary breast–ovarian cancer syndromes: ESMO Clinical Practice Guideline. <i>Ann Oncol</i> 2023;34(1):33–47, doi:10.1016/j.annonc.2022.10.004.</p>
+  <p>Study aid for personal use, not a clinical reference. Check against the current guideline at esmo.org/guidelines.</p>
+</footer>
+
+</main>
+<aside class="margin" aria-hidden="true"></aside>
+</div>
+
+<script>
+// Open a collapsed section when navigating to it, and open everything before printing.
+(function(){
+  function openTo(id){var el=id&&document.getElementById(id);var d=el&&el.querySelector('details.sec-d');if(d)d.open=true;}
+  addEventListener('hashchange',function(){openTo(location.hash.slice(1));});
+  openTo(location.hash.slice(1));
+  addEventListener('beforeprint',function(){document.querySelectorAll('details.sec-d').forEach(function(d){d.open=true;});});
+})();
+// Print: copy each quiz answer into the answer key at the end.
+(function(){
+  var key=document.querySelector('.answer-key ol');
+  document.querySelectorAll('.quiz .a').forEach(function(a){
+    var li=document.createElement('li'); li.innerHTML=a.innerHTML; key.appendChild(li);
+  });
+})();
+</script>
+</body>
+</html>
