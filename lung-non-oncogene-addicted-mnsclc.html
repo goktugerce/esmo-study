@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Non-oncogene-addicted mNSCLC · ESMO Study Line</title>
+<style>
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url("assets/fonts/archivo-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url("assets/fonts/archivo-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  --ink:#121212; --ink-2:#3d3d3d; --rule:#d9d9d9; --paper:#fff; --note:#ececec;
+  --signal:#d8202a;
+  --l-gen:#5a5a5a; --l-sq:#1f5fa8; --l-nsq:#2e8b57; --l-noici:#c77d12; --l-ps2:#6b3fa0;
+  --l-2l:#0e7c86; --l-local:#8a5a2b; --l-quiz:#121212;
+  --line:var(--l-gen);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+::selection{background:var(--ink);color:#fff}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.caps{text-transform:uppercase;letter-spacing:.08em;font-size:12px;font-weight:700}
+
+/* masthead */
+.mast{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:2px solid var(--ink);display:grid;grid-template-columns:240px 1fr auto;gap:24px;align-items:end;padding:14px 32px 10px}
+.mast b{font-size:14px;text-transform:uppercase;letter-spacing:.08em;font-weight:800}
+.mast .what{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2)}
+.mast .ver{display:flex;gap:12px;align-items:center;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2)}
+.key{background:var(--signal);color:#fff;font-weight:700;padding:2px 7px;letter-spacing:.04em}
+
+/* frame */
+.frame{display:grid;grid-template-columns:240px minmax(0,1fr) 280px}
+nav.index{position:sticky;top:58px;align-self:start;height:calc(100vh - 58px);overflow:auto;border-right:1px solid var(--ink);padding:22px 0 24px 32px}
+nav.index h2{margin:0 0 10px;color:var(--ink-2)}
+nav.index a{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:center;padding:9px 16px 9px 0;border-top:1px solid var(--rule);font-weight:600;text-decoration:none}
+nav.index a i{width:14px;height:14px;background:var(--c)}
+nav.index a em{font-style:normal;font-size:12px;color:var(--ink-2);font-weight:500}
+nav.index a:hover span{text-decoration:underline}
+main{padding:8px 48px 80px;min-width:0}
+aside.margin{border-left:1px solid var(--ink);background:repeating-linear-gradient(var(--paper) 0 31px,var(--note) 31px 32px)}
+
+/* sections */
+section{--line:var(--l-gen);padding-top:40px}
+section+section{border-top:2px solid var(--ink);margin-top:48px}
+.crumb{display:flex;gap:10px;align-items:center;color:var(--ink-2);font-size:14px;font-weight:600;margin:-4px 0 12px}
+.crumb i{width:14px;height:14px;background:var(--line)}
+h1{font-size:32px;line-height:1.08;letter-spacing:-.015em;font-weight:750;margin:6px 0 10px;text-wrap:balance}
+h2.sec{font-size:32px;line-height:1.1;letter-spacing:-.012em;font-weight:750;margin:8px 0 10px;text-wrap:balance}
+h3,h2.sub{font-size:20px;line-height:1.25;font-weight:700;margin:36px 0 10px;text-wrap:balance}
+p{margin:0 0 14px;max-width:68ch}
+.lede{font-size:18px;line-height:1.55;color:#262626;max-width:64ch}
+.evidence{font-size:14px;color:var(--ink-2);max-width:68ch;margin-top:12px}
+.evidence b{color:var(--ink)}
+
+/* route = timetable */
+.route{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(128px,190px);border-top:2px solid var(--ink);margin:6px 0 4px}
+.route .h{padding:7px 0;border-bottom:1px solid var(--ink);color:var(--ink-2)}
+.route .h.r{text-align:right}
+.stop{display:contents}
+.stop>div{padding:11px 0;border-bottom:1px solid var(--rule)}
+.stem{position:relative}
+.stem::before{content:"";position:absolute;left:15px;top:0;bottom:0;width:6px;background:var(--line)}
+.stem::after{content:"";position:absolute;left:9px;top:15px;width:18px;height:18px;border-radius:50%;background:var(--paper);border:4px solid var(--line)}
+.stop.pd .stem::after{border-radius:0;transform:rotate(45deg) scale(.8);border-color:var(--ink);background:var(--ink)}
+.stop.branch .stem::after{left:11px;width:14px;height:14px;border-width:3px;top:17px}
+.stop .k{display:block;margin-bottom:2px}
+.stop .t{padding-right:24px}
+.stop .t>*{max-width:62ch}
+.stop .t ul{margin:4px 0 0;padding-left:18px}
+.stop .t li{margin:2px 0}
+.g{text-align:right;font-weight:700;padding-left:16px!important;white-space:normal;text-wrap:balance}
+.g small,.g .was{display:block;font-weight:500;font-size:12px;color:var(--ink-2);white-space:normal}
+.chg{color:var(--signal)}
+.g .was{color:var(--signal)}
+.flag{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--ink-2);white-space:normal;display:inline-block}
+.flag{border:1px solid var(--ink-2);padding:0 4px;margin-left:4px}
+.new{display:inline-block;background:var(--signal);color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;padding:0 5px;margin-right:6px;vertical-align:2px}
+.fn{font-size:13px;color:var(--ink-2);margin:8px 0 0;max-width:68ch}
+
+/* tables (testing, staging) */
+table.recs{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);margin:6px 0}
+table.recs th{text-align:left;padding:7px 0;border-bottom:1px solid var(--ink);color:var(--ink-2)}
+table.recs th:last-child,table.recs td:last-child{text-align:right;white-space:nowrap;padding-left:16px;font-weight:700;vertical-align:top}
+table.recs td{padding:10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+table.recs td:first-child{max-width:62ch}
+
+/* legend */
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 32px;border-top:2px solid var(--ink);margin-top:20px}
+.legend div{padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.legend dt{font-weight:700}
+.legend dd{margin:2px 0 0}
+
+/* quiz */
+.quiz{counter-reset:q;padding:0;margin:8px 0 0;list-style:none}
+.quiz li{counter-increment:q;border-top:1px solid var(--rule);padding:14px 0 14px 44px;position:relative}
+.quiz li::before{content:counter(q,decimal-leading-zero);position:absolute;left:0;top:14px;font-weight:800;color:var(--ink-2)}
+.quiz .q{font-weight:600;max-width:64ch}
+.quiz details{margin-top:6px}
+.quiz summary{cursor:pointer;display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:4px 0;border-bottom:1.5px solid var(--ink);list-style:none}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz details[open] summary{color:var(--ink-2);border-color:var(--ink-2)}
+.quiz .a{margin-top:8px;max-width:64ch}
+.quiz .a cite{font-style:normal;color:var(--ink-2);font-size:13px}
+.lines,.answer-key{display:none}
+
+footer.colophon{border-top:2px solid var(--ink);margin-top:56px;padding-top:16px;font-size:14px;color:var(--ink-2)}
+footer.colophon p{max-width:72ch}
+
+/* departure-board caps */
+.caps,.mast b,.mast .what,.mast .ver{font-stretch:76%}
+.caps{letter-spacing:.07em}
+.key{font-stretch:80%;white-space:nowrap}
+.g{font-stretch:90%}
+nav.index a span{font-stretch:92%}
+/* collapsible sections */
+details.sec-d>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px}
+details.sec-d>summary::-webkit-details-marker{display:none}
+details.sec-d>summary::after{content:"";flex:none;width:11px;height:11px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:translateY(-3px) rotate(45deg);margin-right:8px;transition:transform .25s cubic-bezier(.16,1,.3,1)}
+details.sec-d:not([open])>summary::after{transform:rotate(-45deg)}
+details.sec-d:not([open])>summary{padding-bottom:8px}
+details.sec-d>summary:hover h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+details.sec-d>summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.print-only{display:none}
+@media (prefers-reduced-motion:reduce){details.sec-d>summary::after{transition:none}}
+
+/* tablet: index becomes a strip, margin hides on screen */
+@media (max-width:1180px){
+  .frame{grid-template-columns:200px minmax(0,1fr)}
+  aside.margin{display:none}
+  nav.index{padding-left:20px}
+  main{padding:8px 32px 64px}
+  .mast{grid-template-columns:200px 1fr auto;padding:12px 20px 10px}
+}
+@media (min-width:600px) and (max-width:860px){
+  nav.index{position:static!important;flex-wrap:wrap!important;overflow:visible!important;padding-top:4px!important;padding-bottom:4px!important}
+  nav.index a{padding:6px 16px 6px 0!important}
+  html{scroll-padding-top:72px!important}
+}
+@media (max-width:860px){
+  .mast{grid-template-columns:1fr;gap:4px}
+  .mast .what{display:none}
+  html{scroll-padding-top:120px}
+  .frame{display:block}
+  nav.index{position:sticky;top:76px;z-index:4;height:auto;display:flex;overflow-x:auto;gap:0;border-right:0;border-bottom:1px solid var(--ink);padding:0 16px;background:var(--paper)}
+  nav.index h2{display:none}
+  nav.index a{border-top:0;grid-template-columns:12px auto;padding:10px 16px 10px 0;white-space:nowrap}
+  nav.index a em{display:none}
+  main{padding:0 16px 56px}
+  h1{font-size:30px} h2.sec{font-size:26px}
+  .route{grid-template-columns:32px minmax(0,1fr) minmax(84px,34%)}
+  .stem::before{left:11px}.stem::after{left:5px}.stop.branch .stem::after{left:7px}
+  .g{padding-left:10px!important}
+}
+
+/* print: A4, wide ruled notes margin on every page */
+@page{size:A4;margin:14mm 12mm 14mm 14mm;@bottom-left{content:counter(page);font:600 8pt Archivo,sans-serif;color:#3d3d3d}}
+@page dx{@top-left{content:"Diagnosis · Staging · Principles";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Non-oncogene-addicted mNSCLC · ESMO v1.2";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page sq{@top-left{content:"Squamous line";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Non-oncogene-addicted mNSCLC · ESMO v1.2";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page nsq{@top-left{content:"Non-squamous line";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Non-oncogene-addicted mNSCLC · ESMO v1.2";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page noici{@top-left{content:"ICI-contraindicated line";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Non-oncogene-addicted mNSCLC · ESMO v1.2";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page ps2{@top-left{content:"PS ≥2 · Elderly";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Non-oncogene-addicted mNSCLC · ESMO v1.2";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page second{@top-left{content:"Second line";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Non-oncogene-addicted mNSCLC · ESMO v1.2";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page local{@top-left{content:"Oligometastatic · Local therapy";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Non-oncogene-addicted mNSCLC · ESMO v1.2";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page fu{@top-left{content:"Follow-up";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Non-oncogene-addicted mNSCLC · ESMO v1.2";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@page quiz{@top-left{content:"Self-quiz · Answer key";font:700 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#121212}@top-right{content:"Non-oncogene-addicted mNSCLC · ESMO v1.2";font:500 8pt Archivo,sans-serif;font-stretch:76%;letter-spacing:.06em;text-transform:uppercase;color:#3d3d3d}}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{font-size:10.5pt}
+  .mast{position:static;display:flex;justify-content:space-between;align-items:baseline;gap:4mm;padding:0 0 2mm;width:118mm}
+  .mast b{font-size:9pt}.mast .ver{font-size:8pt;gap:2mm}
+  .mast .what{display:none}
+  .frame{display:block}
+  nav.index{display:none}
+  aside.margin{display:block;position:fixed;top:0;bottom:0;right:0;width:62mm;border-left:.6pt solid var(--ink);background-color:transparent;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='80' preserveAspectRatio='none'%3E%3Crect y='79' width='10' height='1' fill='%23c4c4c4'/%3E%3C/svg%3E");background-size:100% 8mm;background-repeat:repeat-y}
+  main{padding:0;width:118mm}
+  section{padding-top:6mm;margin-top:8mm!important;border-top:.8pt solid var(--ink)!important}
+  section[style]{break-before:page;padding-top:0;margin-top:0!important;border-top:0!important}
+  section.first{break-before:auto;padding-top:8mm}
+  h1{font-size:22pt} h2.sec{font-size:19pt} h3{font-size:12.5pt;margin-top:7mm;break-after:avoid}
+  .lede{font-size:11.5pt}
+  .stop>div,table.recs tr,.quiz li{break-inside:avoid}
+  .route{grid-template-columns:9mm minmax(0,1fr) 27mm}
+  .g{white-space:normal}
+  .crumb,h2.sec,h3,.lede,.route .h{break-after:avoid}
+  .stem::before{left:3mm;width:1.4mm}.stem::after{left:1.6mm;width:4.2mm;height:4.2mm;border-width:1mm;top:3.4mm}
+  .stop.branch .stem::after{left:2mm;width:3.4mm;height:3.4mm}
+  .quiz details>summary{display:none}
+  .quiz details>.a{display:none}
+  .lines{display:block;height:16mm;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='80' preserveAspectRatio='none'%3E%3Crect y='79' width='10' height='1' fill='%23c4c4c4'/%3E%3C/svg%3E");background-size:100% 8mm;background-repeat:repeat-y}
+  .answer-key{display:block;break-before:page}
+  .answer-key ol{padding-left:7mm;margin:0}
+  .answer-key li{margin:0 0 3mm;break-inside:avoid}
+  footer.colophon{break-before:page}
+  .print-only{display:inline}.screen-only{display:none}
+  .legend{grid-template-columns:1fr 1fr;gap:0 6mm;margin-top:4mm}.legend div{padding:1.4mm 0;font-size:9pt}
+  #read h2.sub{margin-top:5mm}
+  details.sec-d>summary{display:block}
+  details.sec-d>summary::after{display:none}
+  section.first{border-top:0!important;margin-top:0!important}
+  .route.short{break-inside:avoid}
+  .evidence{break-before:avoid}
+  .mast,#read{page:intro} #diagnosis,#staging,#general{page:dx} #sq{page:sq} #nsq{page:nsq} #noici{page:noici}
+  #ps2{page:ps2} #second{page:second} #local{page:local} #followup{page:fu} #quiz,footer.colophon{page:quiz}
+  a{text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <b>ESMO Study Line · Lung</b>
+  <span class="what">Non-oncogene-addicted metastatic NSCLC</span>
+  <span class="ver">Living Guideline v1.2 · Jan 2025 <span class="key">2025 update</span></span>
+</header>
+
+<div class="frame">
+<nav class="index" aria-label="Lines">
+  <h2 class="caps">Lines · stops</h2>
+  <a href="#read" style="--c:var(--l-gen)"><i></i><span>How to read</span><em></em></a>
+  <a href="#diagnosis" style="--c:var(--l-gen)"><i></i><span>Diagnosis &amp; pathology</span><em>13</em></a>
+  <a href="#staging" style="--c:var(--l-gen)"><i></i><span>Staging &amp; response</span><em>11</em></a>
+  <a href="#general" style="--c:var(--l-gen)"><i></i><span>General principles</span><em>6</em></a>
+  <a href="#sq" style="--c:var(--l-sq)"><i></i><span>Squamous · ICI eligible</span><em>18</em></a>
+  <a href="#nsq" style="--c:var(--l-nsq)"><i></i><span>Non-squamous · ICI eligible</span><em>16</em></a>
+  <a href="#noici" style="--c:var(--l-noici)"><i></i><span>ICI contraindicated</span><em>22</em></a>
+  <a href="#ps2" style="--c:var(--l-ps2)"><i></i><span>PS ≥2 &amp; elderly</span><em>9</em></a>
+  <a href="#second" style="--c:var(--l-2l)"><i></i><span>Second line</span><em>14</em></a>
+  <a href="#local" style="--c:var(--l-local)"><i></i><span>Oligometastatic &amp; local therapy</span><em>17</em></a>
+  <a href="#followup" style="--c:var(--l-gen)"><i></i><span>Follow-up</span><em>4</em></a>
+  <a href="#quiz" style="--c:var(--l-quiz)"><i></i><span>Self-quiz</span><em>20</em></a>
+</nav>
+
+<main>
+
+<!-- HOW TO READ -->
+<section id="read" class="first">
+  <h1>Non-oncogene-addicted metastatic non-small-cell lung cancer</h1>
+  <p class="lede">A condensed study version of the ESMO Living Guideline, v1.2 (January 2025), for stage IV NSCLC with no targetable driver. Each line follows one patient group from first-line treatment through progression, and every stop carries the grading ESMO gives it.</p>
+  <h2 class="sub">Key: read each group as a timetable line</h2>
+  <div class="route short" style="--line:var(--l-sq)" role="table" aria-label="Key, using real squamous stops">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">Ring · a stop on the line</span>Squamous, PS 0–1, any PD-L1: ICI–platinum doublet followed by ICI</div><div class="g">I, A<small>MCBS 4/A · 4</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Small ring · a branch or special case</span>Dual ICI alone, PD-L1 ≥1%: nivolumab–ipilimumab</div><div class="g">I, A<small>MCBS 4</small></div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">Diamond · progression</span>PS 0–2 after chemo–ICI: docetaxel</div><div class="g">I, B</div></div>
+  </div>
+  <dl class="legend">
+    <div><dt>[III, A]</dt><dd>Level of evidence (I–V), grade of recommendation (A–E)</dd></div>
+    <div><dt>MCBS 4/A</dt><dd>ESMO-MCBS v1.1 score (number = non-curative; letter = curative scale)</dd></div>
+    <div><dt><span class="key">2025 update</span></dt><dd>Named in the 2025 <i>Annals</i> update letter, with its trial</dd></div>
+    <div><dt><span class="flag">FDA, not EMA</span></dt><dd>Approval status as reported by ESMO</dd></div>
+    <div><dt>ICI</dt><dd>Immune checkpoint inhibitor; PBC = platinum-based doublet chemotherapy</dd></div>
+  </dl>
+  <p class="evidence">Recommendations are restated from ESMO's v1.2 slide set (January 2025), cross-checked against the 2025 update letter (Hendriks et al., <i>Ann Oncol</i> 2025;36:1223–1227). Original guideline: Hendriks et al., <i>Ann Oncol</i> 2023;34:358–376. This is a study aid, not a clinical reference: check against the current guideline at esmo.org.</p>
+</section>
+
+<!-- DIAGNOSIS -->
+<section id="diagnosis">
+<details class="sec-d" open><summary><h2 class="sec">Diagnosis and pathology</h2></summary>
+  <div class="crumb"><i></i>Pathology &amp; molecular biology</div>
+  <p class="lede">Biopsy a metastasis when you can: it diagnoses and stages at once. PD-L1 IHC should be systematically determined in every advanced NSCLC.</p>
+  <table class="recs">
+    <thead><tr><th class="caps">Recommendation</th><th class="caps">LoE, GoR</th></tr></thead>
+    <tbody>
+      <tr><td>Preferably, biopsy a metastatic lesion, for both diagnosis and staging.</td><td>IV, B</td></tr>
+      <tr><td>Bronchoscopy suits central lesions: bronchial washing, brushing, and bronchial and transbronchial biopsy.</td><td>IV, A</td></tr>
+      <tr><td>EBUS and/or EUS evaluate regional lymph nodes.</td><td>IV, A</td></tr>
+      <tr><td>Image-guided (typically CT) transthoracic fine-needle aspiration and/or core biopsy for mid to peripheral lesions.</td><td>IV, A</td></tr>
+      <tr><td>With a pleural effusion, thoracentesis can be both diagnostic and symptomatic treatment.</td><td>IV, A</td></tr>
+      <tr><td>If less invasive techniques can't give an accurate diagnosis, consider surgical approaches (mediastinoscopy, mediastinotomy, thoracoscopy).</td><td>IV, B</td></tr>
+      <tr><td>Encourage pathologist–interventionalist collaboration, including rapid onsite sample evaluation (ROSE).</td><td>IV, A</td></tr>
+      <tr><td>Obtain adequate tissue for histology and molecular testing, re-biopsying where possible if the first sample is inadequate.</td><td>IV, A</td></tr>
+      <tr><td>Diagnose according to the 2021 WHO classification of lung tumours.</td><td>IV, A</td></tr>
+      <tr><td>Subtype every NSCLC wherever possible. Use IHC to keep NSCLC-NOS below 10%.</td><td>IV, A</td></tr>
+      <tr><td><b>PD-L1 IHC</b> should be systematically determined in advanced NSCLC.</td><td>I, A</td></tr>
+      <tr><td>Labs using cytology for PD-L1 must validate their assays against tissue biopsies of the same tumour.</td><td>IV, A</td></tr>
+      <tr><td>PD-L1 testing is required for first-line pembrolizumab, atezolizumab and cemiplimab monotherapy and nivolumab–ipilimumab (FDA approved, not EMA approved), and for second-line pembrolizumab.</td><td>I, A</td></tr>
+    </tbody>
+  </table>
+  <p class="fn">Molecular testing for drivers (EGFR, ALK, ROS1, BRAF, RET, MET, EGFR ex20ins, KRAS G12C, NTRK, HER2) follows the oncogene-addicted guideline. In squamous carcinoma, test never or former light smokers (&lt;15 pack-years), long-time ex-smokers, or patients under 50.</p>
+</details>
+</section>
+
+<!-- STAGING -->
+<section id="staging">
+<details class="sec-d" open><summary><h2 class="sec">Staging, work-up and response</h2></summary>
+  <div class="crumb"><i></i>Staging &amp; risk assessment</div>
+  <p class="lede">These v1.2 slides stage with the TNM 8th edition. Evaluate response after two to three cycles, and add endocrine and serological tests before ICIs.</p>
+  <table class="recs">
+    <thead><tr><th class="caps">Recommendation</th><th class="caps">LoE, GoR</th></tr></thead>
+    <tbody>
+      <tr><td>Record a complete history: precise smoking history, comorbidities, weight loss, ECOG PS and examination.</td><td>IV, A</td></tr>
+      <tr><td>Routine haematology, renal and hepatic function, and bone biochemistry. Add endocrine and serological tests if the patient will receive ICIs.</td><td>IV, A</td></tr>
+      <tr><td>Contrast-enhanced CT of the chest and (upper) abdomen, including liver and adrenals, at diagnosis.</td><td>IV, A</td></tr>
+      <tr><td>Consider CNS imaging at diagnosis for all metastatic patients. It is required with neurological symptoms or signs.</td><td>IV, B<br>IV, A</td></tr>
+      <tr><td>Bone imaging if bone metastases are suspected. Bone scintigraphy, ideally with CT, can be used. FDG–PET–CT is the most sensitive modality.</td><td>IV, B<br>IV, B<br>III, B</td></tr>
+      <tr><td>Suspected oligometastatic disease (≤5 metastases): FDG–PET–CT and brain imaging.</td><td>IV, A</td></tr>
+      <tr><td>Stage with AJCC/UICC TNM 8th edition. Confirm a solitary metastatic site cytologically or histologically.</td><td>IV, A<br>IV, A</td></tr>
+      <tr><td>Evaluate response after two to three cycles, with the same imaging used at baseline.</td><td>IV, B</td></tr>
+      <tr><td>Follow-up PET is not routine: high sensitivity, but relatively low specificity.</td><td>IV, C</td></tr>
+      <tr><td>Measure response with RECIST v1.1.</td><td>IV, A</td></tr>
+      <tr><td>On ICIs, formally use RECIST. irRECIST, iRECIST and imRECIST are not validated but may help the overall assessment.</td><td>IV, C</td></tr>
+    </tbody>
+  </table>
+</details>
+</section>
+
+<!-- GENERAL -->
+<section id="general">
+<details class="sec-d" open><summary><h2 class="sec">General principles</h2></summary>
+  <div class="crumb"><i></i>Systemic therapy · all patients</div>
+  <table class="recs">
+    <thead><tr><th class="caps">Recommendation</th><th class="caps">LoE, GoR</th></tr></thead>
+    <tbody>
+      <tr><td>Base the strategy on histology, molecular pathology, age, PS, comorbidities and the patient's preferences.</td><td>IV, A</td></tr>
+      <tr><td>Offer systemic therapy to every stage IV patient with PS 0–2.</td><td>I, A</td></tr>
+      <tr><td>Strongly encourage smoking cessation at any stage: it improves outcome.</td><td>II, A</td></tr>
+      <tr><td>Discuss oligometastatic disease upfront in the multidisciplinary tumour board.</td><td>IV, A</td></tr>
+      <tr><td><b>Pemetrexed</b> is restricted to non-squamous carcinoma, in any line.</td><td>I, A</td></tr>
+      <tr><td>Start palliative care early, in parallel with standard oncological care.</td><td>I, A</td></tr>
+    </tbody>
+  </table>
+</details>
+</section>
+
+<!-- SQUAMOUS -->
+<section id="sq" style="--line:var(--l-sq)">
+<details class="sec-d" open><summary><h2 class="sec">Squamous-cell carcinoma, no contraindication to ICI</h2></summary>
+  <div class="crumb"><i></i>Squamous line · stage IV SqCC</div>
+  <p class="lede">PD-L1 and PS choose the route. Chemo–ICI is preferred to chemotherapy alone at any PD-L1. With PD-L1 ≥50%, ICI monotherapy is the standard.</p>
+
+  <h3>Route 1 · Before choosing systemic therapy</h3>
+  <div class="route short" role="table" aria-label="Squamous selection">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">Never or former light smoker, long-time ex-smoker, or age &lt;50</span>Run molecular tests. If positive, give targeted therapy (see the oncogene-addicted guide). If negative, follow the PS and PD-L1 routes below.</div><div class="g"></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Oligometastatic</span>Systemic therapy plus local radical therapy (LRT)</div><div class="g">II, B</div></div>
+  </div>
+
+  <h3>Route 2 · PS 0–2 and PD-L1 ≥50%</h3>
+  <div class="route" role="table" aria-label="Squamous PD-L1 high">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">First line · standard</span>Anti-PD-(L)1 monotherapy: pembrolizumab · atezolizumab (also if ICs ≥10%) · cemiplimab</div><div class="g">I, A<small>MCBS 5/A · 5 · 4</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps"><span class="new">2025</span>PS 2</span>ICI monotherapy can be considered with PD-L1 ≥50%.</div><div class="g">II, B</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">PS 0–1 · instead of monotherapy</span>Chemo–ICI · nivolumab–ipilimumab with two cycles of PBC · <span class="new">2025</span>durvalumab–tremelimumab with chemotherapy (five cycles of tremelimumab)</div><div class="g">IV, B<small>MCBS 4 · 4</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Duration · PD-L1 ≥50%</span>Adjust to efficacy and tolerability. ICIs can be stopped after 2 years. Stop nivolumab–ipilimumab maintenance after 2 years.</div><div class="g">IV, A · I, A · I, A</div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">Progression · PS 0–2</span>Platinum doublet ± gemcitabine maintenance · ICI re-challenge (if ICI was stopped earlier, not for progression or severe toxicity)</div><div class="g">I, A · I, C · III, B</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Progression · PS 3–4</span>Best supportive care alone</div><div class="g">III, A</div></div>
+  </div>
+
+  <h3>Route 3 · PS 0–1, any PD-L1</h3>
+  <div class="route" role="table" aria-label="Squamous any PD-L1">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">First line · ICI–platinum doublet, then ICI</span>Preferred to chemotherapy alone [I, A]. Options: pembrolizumab–carboplatin–(nab-)paclitaxel · cemiplimab–PBC <span class="flag">FDA approved; EMA only if PD-L1 ≥1% of TCs</span> · <span class="new">2025</span>sugemalimab–PBC · <span class="new">2025</span>tislelizumab–carboplatin–paclitaxel</div><div class="g">I, A<small>MCBS 4/A · 4 · 4 · 4</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Any histology</span>Nivolumab–ipilimumab plus two cycles of PBC · durvalumab–tremelimumab–PBC</div><div class="g">I, A<small>MCBS 4 · 4</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Dual ICI alone · PD-L1 ≥1% only</span>Nivolumab–ipilimumab <span class="flag">FDA, not EMA</span></div><div class="g">I, A<small>MCBS 4</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Duration</span>Adjust to efficacy and tolerability. ICIs can be stopped after 2 years. Stop nivolumab–ipilimumab maintenance after 2 years because of toxicity.</div><div class="g">IV, A · I, B · I, A</div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">Progression · PS 0–2</span>Docetaxel · ramucirumab–docetaxel · afatinib · ICI re-challenge. Chemotherapy choice depends on first line.</div><div class="g">I, B · I, B · I, C · III, B<small>MCBS 1 · 2</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Progression · PS 3–4</span>Best supportive care alone</div><div class="g">III, A</div></div>
+  </div>
+
+  <h3>Route 4 · PS 2 and PD-L1 &lt;50%</h3>
+  <div class="route" role="table" aria-label="Squamous PS 2 PD-L1 low">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">First line</span>Platinum doublet · atezolizumab · single-agent chemotherapy</div><div class="g">I, A · I, B · I, B<small>atezolizumab MCBS 4</small></div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">Progression · PS 0–2</span>Anti-PD-(L)1 monotherapy if not given first line · docetaxel · ramucirumab–docetaxel · afatinib</div><div class="g">I, A · I, B · I, B · I, C<small>MCBS 5 · — · 1 · 2</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps"><span class="new">2025</span>Consider adding tumour treating fields</span>TTFields (MCBS 4) to ICI monotherapy or to docetaxel</div><div class="g">II, B · II, C</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Any line · PS 3–4</span>Best supportive care alone, regardless of PD-L1</div><div class="g">III, A</div></div>
+  </div>
+  <p class="fn">At any progression: if oligoprogression, consider local therapy and continue systemic therapy. ICI monotherapy is not recommended for PD-L1 &lt;50% or for never smokers [I, D]; a never smoker has smoked &lt;100 cigarettes in a lifetime, and "smoker" covers all kinds of tobacco. For atezolizumab, "PD-L1 ≥50%" means ≥50% of tumour cells or ≥10% of tumour-infiltrating immune cells.</p>
+  <p class="evidence"><b>Evidence named in the 2025 update:</b> RATIONALE-307 (phase III, squamous: tislelizumab–PBC improved PFS); GEMSTONE-302 (phase III: sugemalimab–PBC improved PFS vs placebo–PBC); POSEIDON (phase III: durvalumab–tremelimumab–PBC improved PFS and OS, persisting at 5 years); PePS2 (phase II: ICI in PS 2); LUNAR (phase III: TTFields with ICI or docetaxel after PBC improved OS).</p>
+</details>
+</section>
+
+<!-- NON-SQUAMOUS -->
+<section id="nsq" style="--line:var(--l-nsq)">
+<details class="sec-d" open><summary><h2 class="sec">Non-squamous carcinoma, no contraindication to ICI</h2></summary>
+  <div class="crumb"><i></i>Non-squamous line · stage IV NSqNSCC, molecular tests negative</div>
+  <p class="lede">The same PD-L1 and PS logic applies, but pemetrexed and bevacizumab are available, and there are more chemo–ICI options. Every non-squamous patient needs negative molecular tests first.</p>
+
+  <h3>Route 1 · PS 0–2 and PD-L1 ≥50%</h3>
+  <div class="route" role="table" aria-label="Non-squamous PD-L1 high">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">First line · standard</span>Anti-PD-(L)1 monotherapy: pembrolizumab · atezolizumab (also if ICs ≥10%) · cemiplimab</div><div class="g">I, A<small>MCBS 5/A · 5 · 4</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps"><span class="new">2025</span>PS 2</span>ICI monotherapy can be considered with PD-L1 ≥50%.</div><div class="g">II, B</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">PS 0–1 · instead of monotherapy</span>Chemo–ICI · nivolumab–ipilimumab with two cycles of PBC · <span class="new">2025</span>tislelizumab–pemetrexed–platinum (non-squamous only) · <span class="new">2025</span>durvalumab–tremelimumab with chemotherapy (five cycles of tremelimumab)</div><div class="g">IV, B<small>MCBS 4 · 4 · 4</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Duration · PD-L1 ≥50%</span>Adjust to efficacy and tolerability. ICIs can be stopped after 2 years. Stop nivolumab–ipilimumab maintenance after 2 years.</div><div class="g">IV, A · I, A · I, A</div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">Progression · PS 0–2</span>Platinum doublet [I, A / II, A; MCBS 4] ± maintenance pemetrexed [I, A; MCBS 4 / I, B] or gemcitabine [I, C] · PBC–bevacizumab then bevacizumab maintenance [I, A; MCBS 2] ± pemetrexed [I, A] · ICI re-challenge [III, B]</div><div class="g">see text</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Progression · PS 3–4</span>Best supportive care alone</div><div class="g">III, A</div></div>
+  </div>
+
+  <h3>Route 2 · PS 0–1, any PD-L1</h3>
+  <div class="route" role="table" aria-label="Non-squamous any PD-L1">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">First line · ICI–platinum doublet, then ICI ± pemetrexed or bevacizumab</span>Preferred to chemotherapy alone [I, A]. Options: pembrolizumab–pemetrexed–platinum · atezolizumab–bevacizumab–paclitaxel–carboplatin · atezolizumab–carboplatin–nab-paclitaxel · cemiplimab–PBC with pemetrexed maintenance <span class="flag">FDA approved; EMA only if PD-L1 ≥1% of TCs</span> · <span class="new">2025</span>sugemalimab–PBC</div><div class="g">I, A<small>MCBS 4/A · 3 · 3 · 4 · 4</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Any histology</span>Nivolumab–ipilimumab plus two cycles of PBC · durvalumab–tremelimumab–PBC</div><div class="g">I, A<small>MCBS 4 · 4</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Dual ICI alone · PD-L1 ≥1% only</span>Nivolumab–ipilimumab <span class="flag">FDA, not EMA</span></div><div class="g">I, A<small>MCBS 4</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Duration</span>Adjust to efficacy and tolerability. ICIs can be stopped after 2 years. Stop nivolumab–ipilimumab maintenance after 2 years.</div><div class="g">IV, A · I, B · I, A</div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">Progression · PS 0–2</span>Pemetrexed (if not given first line) · docetaxel · nintedanib–docetaxel · ramucirumab–docetaxel · ICI re-challenge</div><div class="g">I, B · I, B · II, B · I, B · III, B<small>ramucirumab–docetaxel MCBS 1</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Progression · PS 3–4</span>Best supportive care alone</div><div class="g">III, A</div></div>
+  </div>
+
+  <h3>Route 3 · PS 2 and PD-L1 &lt;50%</h3>
+  <div class="route" role="table" aria-label="Non-squamous PS 2 PD-L1 low">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">First line</span>Platinum doublet [I, A / II, A] · atezolizumab [I, B; MCBS 4] · single-agent chemotherapy [I, B / II, B]</div><div class="g">see text</div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">Progression · PS 0–2</span>Anti-PD-(L)1 monotherapy if not given first line. Other options as for second line after chemo–ICI: pemetrexed if not given first line [I, B], docetaxel [I, B], nintedanib–docetaxel [II, B], ramucirumab–docetaxel [I, B; MCBS 1].</div><div class="g">I, A<small>MCBS 5</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps"><span class="new">2025</span>Consider adding tumour treating fields</span>TTFields (MCBS 4) to ICI monotherapy or to docetaxel</div><div class="g">II, B · II, C</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">Any line · PS 3–4</span>Best supportive care alone, regardless of PD-L1</div><div class="g">III, A</div></div>
+  </div>
+  <p class="fn">Oligometastatic: systemic therapy plus LRT [II, B]. At any progression: if oligoprogression, consider local therapy and continue systemic therapy. Where ESMO's algorithm prints two grades (e.g. "I, A / II, A"), they are copied as printed. The PS ≥2 table grades PS 2 doublets I, A (carboplatin preferred) and II, A (pemetrexed preferred).</p>
+  <p class="evidence"><b>Evidence named in the 2025 update:</b> RATIONALE-304 (phase III, non-squamous: tislelizumab–PBC improved PFS); GEMSTONE-302 (sugemalimab–PBC); POSEIDON (durvalumab–tremelimumab–PBC, PFS and OS benefit persisting at 5 years).</p>
+</details>
+</section>
+
+<!-- NO ICI -->
+<section id="noici" style="--line:var(--l-noici)">
+<details class="sec-d" open><summary><h2 class="sec">Contraindication to immunotherapy</h2></summary>
+  <div class="crumb"><i></i>ICI-contraindicated line · chemotherapy-based</div>
+  <p class="lede">Platinum doublets for PS 0–2, with maintenance chosen by histology. Squamous carcinoma uses a third-generation agent; non-squamous prefers pemetrexed, with or without bevacizumab.</p>
+
+  <h3>Route 1 · Squamous</h3>
+  <div class="route" role="table" aria-label="Squamous, ICI contraindicated">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">PS 0–1</span>Platinum doublet. After 4 cycles of gemcitabine–cisplatin: gemcitabine maintenance.</div><div class="g">I, A / I, C</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">PS 2</span>Platinum doublet · single-agent chemotherapy</div><div class="g">I, A · I, B</div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">Progression · PS 0–2</span>Docetaxel · ramucirumab–docetaxel · afatinib (unknown EGFR status or EGFR wild-type)</div><div class="g">I, B · I, B · I, C<small>MCBS 1 · 2</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps"><span class="new">2025</span>Consider adding tumour treating fields</span>TTFields (MCBS 4) to docetaxel</div><div class="g">II, C</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">PS 3–4</span>Best supportive care alone</div><div class="g">III, A</div></div>
+  </div>
+
+  <h3>Route 2 · Non-squamous</h3>
+  <div class="route" role="table" aria-label="Non-squamous, ICI contraindicated">
+    <div class="h"></div><div class="h caps">Stop</div><div class="h r caps">LoE, GoR · MCBS</div>
+    <div class="stop"><div class="stem"></div><div class="t"><span class="k caps">PS 0–1</span>Platinum doublet, pemetrexed preferred [I, A / II, A; MCBS 4] ± maintenance pemetrexed [I, A; MCBS 4 / I, B] or gemcitabine [I, C]</div><div class="g">see text</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">PS 0–1 · with bevacizumab</span>PBC–bevacizumab then bevacizumab maintenance, ± pemetrexed. The MCBS 2 score applies to NSCLC other than predominantly squamous histology.</div><div class="g">I, A · I, A<small>MCBS 2</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">PS 2</span>Platinum doublet (carboplatin and pemetrexed preferred; pemetrexed maintenance if PS improves to 0–1) · single-agent chemotherapy</div><div class="g">I, A · I, B</div></div>
+    <div class="stop pd"><div class="stem"></div><div class="t"><span class="k caps">Progression · PS 0–2</span>Pemetrexed · docetaxel · nintedanib–docetaxel · ramucirumab–docetaxel</div><div class="g">I, B · I, B · II, B · I, B<small>ramucirumab–docetaxel MCBS 1</small></div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps"><span class="new">2025</span>Consider adding tumour treating fields</span>TTFields (MCBS 4) to docetaxel</div><div class="g">II, C</div></div>
+    <div class="stop branch"><div class="stem"></div><div class="t"><span class="k caps">PS 3–4</span>Best supportive care alone</div><div class="g">III, A</div></div>
+  </div>
+
+  <h3>Chemotherapy details</h3>
+  <table class="recs">
+    <thead><tr><th class="caps">Recommendation</th><th class="caps">LoE, GoR</th></tr></thead>
+    <tbody>
+      <tr><td>Consider platinum doublets in every patient with PS 0–2 and no major comorbidities.</td><td>I, A</td></tr>
+      <tr><td>Four cycles, then less toxic maintenance monotherapy, or four cycles alone if maintenance isn't suitable. Up to a maximum of six cycles [IV, B].</td><td>I, A</td></tr>
+      <tr><td>Carboplatin–nab-paclitaxel is an option, especially with higher neurotoxicity risk, paclitaxel hypersensitivity, or contraindications to paclitaxel premedication.</td><td>I, B</td></tr>
+      <tr><td>Squamous, PS 0–2, no major comorbidities: platinum plus a third-generation agent (gemcitabine, vinorelbine, taxanes).</td><td>I, A</td></tr>
+      <tr><td>Non-squamous: pemetrexed-based combinations are preferred to gemcitabine- or docetaxel-based ones.</td><td>I, A<br><small>MCBS 4</small></td></tr>
+      <tr><td>Bevacizumab might be added to carboplatin–paclitaxel or carboplatin–pemetrexed if there are no contraindications (carboplatin–paclitaxel–bevacizumab: MCBS 2, non-predominantly-squamous histology).</td><td>I, B</td></tr>
+      <tr><td>Offer maintenance only to PS 0–1 after first line, weighing histology, response, residual toxicity, PS and preference.</td><td>IV, A</td></tr>
+      <tr><td>Non-squamous, PS 0–1: pemetrexed <b>switch</b> maintenance after disease control on four cycles of a non-pemetrexed platinum doublet.</td><td>I, B</td></tr>
+      <tr><td>Pemetrexed <b>continuation</b> maintenance after disease control on four cycles of cisplatin–pemetrexed.</td><td>I, A<br><small>MCBS 4</small></td></tr>
+      <tr><td>Gemcitabine continuation maintenance after four cycles of cisplatin–gemcitabine.</td><td>I, C</td></tr>
+      <tr><td>Individualise treatment duration, unless there is progression, by disease control and toxicity.</td><td>II, B</td></tr>
+    </tbody>
+  </table>
+</details>
+</section>
+
+<!-- PS2 ELDERLY -->
+<section id="ps2" style="--line:var(--l-ps2)">
+<details class="sec-d" open><summary><h2 class="sec">PS ≥2 and elderly patients</h2></summary>
+  <div class="crumb"><i></i>PS ≥2 · elderly line</div>
+  <p class="lede">Chemo–ICI has not been formally evaluated in PS 2 and can't be recommended. Choose between ICI monotherapy (PD-L1 ≥50%), atezolizumab for patients unfit for platinum, platinum doublets, or a single agent. PS 3–4 gets best supportive care.</p>
+  <table class="recs">
+    <thead><tr><th class="caps">Recommendation</th><th class="caps">LoE, GoR</th></tr></thead>
+    <tbody>
+      <tr><td><span class="new">2025</span>ICI monotherapy can be considered for PS 2 with PD-L1 ≥50%.</td><td>II, B</td></tr>
+      <tr><td><span class="new">2025</span>Atezolizumab monotherapy can be considered for patients unfit for platinum doublets because of PS ≥2, or age &gt;70 with comorbidities (the 2025 letter says ≥70), regardless of PD-L1. <span class="flag">EMA, not FDA</span></td><td>I, B<br><small>MCBS 4</small></td></tr>
+      <tr><td>Consider platinum doublets in eligible PS 2 patients: carboplatin preferred, or pemetrexed preferred, with pemetrexed maintenance if PS improves to 0–1 (non-squamous only).</td><td>I, A<br>II, A</td></tr>
+      <tr><td>Alternative: single-agent gemcitabine, vinorelbine, docetaxel, or pemetrexed (non-squamous only).</td><td>II, B · II, B<br>I, B · II, B</td></tr>
+      <tr><td>Chemo–ICI has not been formally evaluated in PS 2 and cannot be recommended.</td><td>—</td></tr>
+      <tr><td>PS 3–4: best supportive care, regardless of PD-L1.</td><td>III, A</td></tr>
+      <tr><td><b>Elderly</b> with good PS and organ function: treat as the general population, although the benefit of chemo–ICI is unclear at age ≥75.</td><td>III, A</td></tr>
+      <tr><td>Elderly: discuss platinum-doublet toxicity. Carboplatin is preferred when toxicity is tolerable.</td><td>I, A</td></tr>
+      <tr><td>Elderly, not eligible for a doublet: atezolizumab monotherapy, or single-agent chemotherapy as an alternative.</td><td>I, B</td></tr>
+    </tbody>
+  </table>
+  <p class="evidence"><b>Evidence named in the 2025 update:</b> PePS2 (single-arm phase II: durable benefit of ICI in PS 2 without safety issues); IPSOS (phase III: atezolizumab improved OS over single-agent chemotherapy, regardless of PD-L1, in patients unsuitable for PBC: PS 2–3, or age ≥70 with PS 0–1 and substantial comorbidities or contraindication to PBC).</p>
+</details>
+</section>
+
+<!-- SECOND LINE -->
+<section id="second" style="--line:var(--l-2l)">
+<details class="sec-d" open><summary><h2 class="sec">Second line and beyond</h2></summary>
+  <div class="crumb"><i></i>Second-line line · depends on what was given first</div>
+  <p class="lede">The second line depends on the first. After chemotherapy alone, a PD-(L)1 inhibitor is the treatment of choice, except in never smokers. After chemo–ICI, follow the ICI-contraindicated second-line options; an ICI re-challenge may be considered. TTFields can be added after platinum chemotherapy.</p>
+  <table class="recs">
+    <thead><tr><th class="caps">Recommendation</th><th class="caps">LoE, GoR</th></tr></thead>
+    <tbody>
+      <tr><td>Offer second line to PS 0–2 patients without major comorbidities. Its type depends heavily on first-line agents.</td><td>I, A</td></tr>
+      <tr><td>After substantial benefit from (chemo)–ICI that was stopped for reasons other than progression or severe toxicity, an anti-PD-(L)1 re-challenge might be considered.</td><td>III, B</td></tr>
+      <tr><td>After first-line ICI monotherapy, follow the first-line recommendations for ICI contraindication. After first-line chemo–ICI, follow the second-line recommendations for ICI contraindication.</td><td>—</td></tr>
+      <tr><td><b>ICI-naive, no contraindication:</b> PD-(L)1 inhibitors (nivolumab, pembrolizumab, atezolizumab) are the treatment of choice for most patients, except never smokers.</td><td>I, A</td></tr>
+      <tr><td>Nivolumab and atezolizumab regardless of PD-L1.</td><td>I, A<br><small>MCBS 5 · 5</small></td></tr>
+      <tr><td>Pembrolizumab with PD-L1 ≥1%.</td><td>I, A<br><small>MCBS 5</small></td></tr>
+      <tr><td><span class="new">2025</span>After progression on chemotherapy, consider adding TTFields (MCBS 4) to ICI monotherapy or to docetaxel.</td><td>II, B<br>II, C</td></tr>
+      <tr><td><b>ICI contraindicated:</b> offer second line to PS 0–2 patients progressing after first line, whether or not they had maintenance.</td><td>I, A</td></tr>
+      <tr><td>Pemetrexed (non-squamous, if not given first line) or docetaxel (all histologies) are comparable. Pemetrexed is better tolerated.</td><td>I, B</td></tr>
+      <tr><td>Treatment may be prolonged if disease is controlled and toxicity acceptable.</td><td>II, B</td></tr>
+      <tr><td>Nintedanib–docetaxel for adenocarcinoma progressing after chemotherapy.</td><td>II, B</td></tr>
+      <tr><td>Ramucirumab–docetaxel after first-line chemotherapy.</td><td>I, B<br><small>MCBS 1</small></td></tr>
+      <tr><td>Squamous, PS 0–2, unfit for chemotherapy: afatinib, with unknown EGFR status or EGFR wild-type.</td><td>I, C<br><small>MCBS 2</small></td></tr>
+      <tr><td><span class="new">2025</span>PS 0–2 after progression on platinum doublet: consider TTFields (MCBS 4) with docetaxel.</td><td>II, C</td></tr>
+    </tbody>
+  </table>
+  <p class="evidence"><b>Evidence named in the 2025 update:</b> LUNAR (phase III: thoracic TTFields with ICI or docetaxel after PBC improved OS).</p>
+</details>
+</section>
+
+<!-- LOCAL -->
+<section id="local" style="--line:var(--l-local)">
+<details class="sec-d" open><summary><h2 class="sec">Oligometastatic disease and local therapy</h2></summary>
+  <div class="crumb"><i></i>Local line · LRT, palliative RT, surgery, interventions</div>
+  <p class="lede">Oligometastatic disease gets LRT on top of systemic therapy. Palliative RT controls symptoms, and high-dose RT adds nothing for palliation.</p>
+  <table class="recs">
+    <thead><tr><th class="caps">Recommendation</th><th class="caps">LoE, GoR</th></tr></thead>
+    <tbody>
+      <tr><td><b>Oligometastatic</b> (synchronous, metachronous, oligoprogressive): stage with FDG–PET–CT and brain imaging.</td><td>IV, B</td></tr>
+      <tr><td>LRT in addition to systemic treatment is recommended: it may increase PFS and OS.</td><td>II, B</td></tr>
+      <tr><td>Choose LRT (radiotherapy or surgery) in the tumour board: both are safe and effective.</td><td>III, B</td></tr>
+      <tr><td>A solitary contralateral lung lesion is usually a synchronous second primary: treat with curative intent if possible.</td><td>IV, B</td></tr>
+      <tr><td><b>Palliative RT:</b> external beam RT (EBRT) for haemoptysis and symptomatic airway obstruction.</td><td>III, B</td></tr>
+      <tr><td>RT can control symptoms in many scenarios: haemoptysis, airway obstruction, painful chest wall or bone disease, SVC syndrome, soft-tissue or neural invasion.</td><td>II, B</td></tr>
+      <tr><td>High-dose RT does not palliate better and is not recommended for this purpose.</td><td>II, D</td></tr>
+      <tr><td>EBRT alone is more effective than endobronchial brachytherapy (EBB) alone and is preferred.</td><td>II, B</td></tr>
+      <tr><td>EBB may be considered in selected patients previously treated with EBRT with recurrent central obstruction.</td><td>III, C</td></tr>
+      <tr><td>Early RT is advised for spinal cord compression.</td><td>II, B</td></tr>
+      <tr><td><b>Surgery:</b> highly selected patients may have lung resection with therapeutic intent, or salvage surgery for specific complications.</td><td>IV, C</td></tr>
+      <tr><td>Invasive procedures may be needed for biopsies when PET suggests metastases. Give the pathologist adequate samples for IHC and molecular testing.</td><td>III, B</td></tr>
+      <tr><td>Recurrent pleural effusion: pleurodesis, preferably talc; thoracoscopic poudrage may beat talc slurry. Indwelling pleural catheters and talc poudrage are both options.</td><td>II, B<br>II, C</td></tr>
+      <tr><td>Trapped lung: indwelling pleural catheters or pleuroperitoneal shunts for symptom relief.</td><td>IV, B</td></tr>
+      <tr><td><b>Interventions:</b> endoscopic debulking (laser, cryotherapy) or stent for symptomatic major airway obstruction or post-obstructive infection.</td><td>III, C</td></tr>
+      <tr><td>Endoscopy (endobronchial or guiding endovascular embolisation) for diagnosing and treating haemoptysis.</td><td>III, C</td></tr>
+      <tr><td>Vascular stenting for NSCLC-related SVC compression.</td><td>III, B</td></tr>
+    </tbody>
+  </table>
+</details>
+</section>
+
+<!-- FOLLOW-UP -->
+<section id="followup">
+<details class="sec-d" open><summary><h2 class="sec">Follow-up and survivorship</h2></summary>
+  <div class="crumb"><i></i>Follow-up · long-term implications</div>
+  <table class="recs">
+    <thead><tr><th class="caps">Recommendation</th><th class="caps">LoE, GoR</th></tr></thead>
+    <tbody>
+      <tr><td>Follow up every 6–12 weeks if a next line of therapy is an option.</td><td>IV, B</td></tr>
+      <tr><td>After completing scheduled ICI without progression: CT every 3–4 months. The interval can lengthen for patients off therapy at 5 years.</td><td>IV, B</td></tr>
+      <tr><td>Offer psychosocial support if needed.</td><td>IV, A</td></tr>
+      <tr><td>Encourage smoking cessation.</td><td>II, A</td></tr>
+    </tbody>
+  </table>
+</details>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" style="--line:var(--l-quiz)">
+<details class="sec-d" open><summary><h2 class="sec">Self-quiz</h2></summary>
+  <div class="crumb"><i></i>Self-quiz · exam and clinic</div>
+  <p class="lede"><span class="screen-only">Answer first, then tap "Show answer". Each answer gives its grade and links back to its section.</span><span class="print-only">Write your answer on the lines. The answer key, with grades, is on the last pages.</span></p>
+  <ol class="quiz">
+    <li><div class="q">PS 0–1, PD-L1 70%. Which ICI monotherapies are standard first line, with their MCBS?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Pembrolizumab (MCBS 5/A), atezolizumab (MCBS 5; also if tumour-infiltrating ICs ≥10%) and cemiplimab (MCBS 4), all [I, A]. <cite><a href="#sq">Squamous route 2</a></cite></div></details></li>
+    <li><div class="q">Is ICI monotherapy an option for PD-L1 &lt;50%, or for a never smoker?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">No. It is not recommended for either. <cite>[I, D] · <a href="#sq">Squamous</a></cite></div></details></li>
+    <li><div class="q">A PS 2 patient has PD-L1 ≥50%. What does ESMO allow?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">ICI monotherapy can be considered (supported by PePS2). <cite>[II, B] · <a href="#ps2">PS ≥2</a></cite></div></details></li>
+    <li><div class="q">A 78-year-old with comorbidities is unfit for a platinum doublet. Which immunotherapy, and does PD-L1 matter?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Atezolizumab monotherapy, regardless of PD-L1 [I, B; MCBS 4; EMA approved, not FDA approved], supported by IPSOS. <cite><a href="#ps2">PS ≥2</a></cite></div></details></li>
+    <li><div class="q">Squamous, PS 0–1, any PD-L1: list the chemo–ICI options.</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">All [I, A]: pembrolizumab–carboplatin–(nab-)paclitaxel (4/A), cemiplimab–PBC (4), sugemalimab–PBC (4), tislelizumab–carboplatin–paclitaxel (4). Also, regardless of histology: nivolumab–ipilimumab plus two cycles of PBC (4) and durvalumab–tremelimumab–PBC (4). <cite><a href="#sq">Squamous route 3</a></cite></div></details></li>
+    <li><div class="q">Which two atezolizumab chemo–ICI regimens are options in non-squamous disease, and what MCBS do they carry?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Atezolizumab–bevacizumab–paclitaxel–carboplatin and atezolizumab–carboplatin–nab-paclitaxel, both [I, A; MCBS 3]. <cite><a href="#nsq">Non-squamous route 2</a></cite></div></details></li>
+    <li><div class="q">What is the EMA restriction on cemiplimab–PBC?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">FDA approved; EMA approved only for PD-L1 expression in ≥1% of tumour cells. <cite><a href="#sq">Squamous route 3</a></cite></div></details></li>
+    <li><div class="q">When is dual ICI alone (no chemotherapy) an option?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Nivolumab–ipilimumab for PD-L1 ≥1%, regardless of histology [I, A; MCBS 4; FDA approved, not EMA approved]. <cite><a href="#nsq">Non-squamous route 2</a></cite></div></details></li>
+    <li><div class="q">How long should nivolumab–ipilimumab maintenance continue?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Stop after 2 years, because of the risk of toxicity. <cite>[I, A] · <a href="#sq">Squamous route 3</a></cite></div></details></li>
+    <li><div class="q">Non-squamous, PS 0–1, PD-L1 ≥50%: which tislelizumab regimen is an alternative to ICI monotherapy?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Tislelizumab–pemetrexed–platinum, for non-squamous carcinoma only [IV, B; MCBS 4]. <cite><a href="#nsq">Non-squamous route 1</a></cite></div></details></li>
+    <li><div class="q">In which histology can pemetrexed be used, and in which lines?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Non-squamous carcinoma only, in any line. <cite>[I, A] · <a href="#general">General principles</a></cite></div></details></li>
+    <li><div class="q">Squamous, ICI contraindicated, PS 1: what first-line chemotherapy, and what maintenance option?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">A platinum doublet with a third-generation agent (gemcitabine, vinorelbine, taxanes) [I, A]. After 4 cycles of cisplatin–gemcitabine, gemcitabine continuation maintenance is an option [I, C]. <cite><a href="#noici">ICI contraindicated</a></cite></div></details></li>
+    <li><div class="q">How many cycles of platinum doublet, and what is the maximum?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Four cycles, then maintenance (or four cycles alone if maintenance isn't suitable) [I, A], up to a maximum of six [IV, B]. <cite><a href="#noici">Chemotherapy details</a></cite></div></details></li>
+    <li><div class="q">Switch versus continuation pemetrexed maintenance: when does each apply, and at what grade?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Switch: non-squamous, PS 0–1, disease control after four cycles of a non-pemetrexed doublet [I, B]. Continuation: after four cycles of cisplatin–pemetrexed [I, A; MCBS 4]. <cite><a href="#noici">Chemotherapy details</a></cite></div></details></li>
+    <li><div class="q">Non-squamous, progression after first-line chemo–ICI, PS 1. What are the options?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Pemetrexed (if not given first line) [I, B], docetaxel [I, B], nintedanib–docetaxel [II, B], ramucirumab–docetaxel [I, B; MCBS 1], or ICI re-challenge [III, B]. <cite><a href="#nsq">Non-squamous route 2</a></cite></div></details></li>
+    <li><div class="q">When might an anti-PD-(L)1 re-challenge be considered?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">After substantial benefit from (chemo)–ICI that was stopped for reasons other than progression or severe toxicity. <cite>[III, B] · <a href="#second">Second line</a></cite></div></details></li>
+    <li><div class="q">Tumour treating fields: in which settings, and with what grades?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">After progression on platinum chemotherapy, PS 0–2 (MCBS 4, LUNAR): with docetaxel [II, C], including when ICI is contraindicated; with ICI monotherapy in ICI-naive patients [II, B]. <cite><a href="#second">Second line</a></cite></div></details></li>
+    <li><div class="q">Who can receive afatinib, and at what grade?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">Advanced squamous carcinoma, PS 0–2, unfit for chemotherapy, with unknown EGFR status or EGFR wild-type [I, C; MCBS 2]. <cite><a href="#second">Second line</a></cite></div></details></li>
+    <li><div class="q">Oligometastatic NSCLC: what staging, and what treatment?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">FDG–PET–CT and brain imaging [IV, B; graded IV, A for suspected oligometastatic disease (≤5 metastases) in the staging table]. Local radical therapy in addition to systemic therapy [II, B], with LRT chosen in the tumour board [III, B]. <cite><a href="#local">Local therapy</a></cite></div></details></li>
+    <li><div class="q">Is high-dose RT better for palliation?</div><div class="lines"></div><details><summary>Show answer</summary><div class="a">No. It doesn't palliate better and is not recommended for this purpose. <cite>[II, D] · <a href="#local">Local therapy</a></cite></div></details></li>
+  </ol>
+
+  <div class="answer-key" aria-hidden="true">
+    <h3>Answer key</h3>
+    <ol></ol>
+  </div>
+</details>
+</section>
+
+<footer class="colophon">
+  <p><b>Sources.</b> ESMO Non-oncogene-addicted Metastatic NSCLC Living Guideline v1.2 (January 2025), slide set; Hendriks LEL, Cortiula F, Martins-Branco D, et al. Updated treatment recommendations for systemic treatment: from the ESMO non-oncogene-addicted metastatic NSCLC Living Guideline. <i>Ann Oncol</i> 2025;36(10):1223–1227; Hendriks LE et al. <i>Ann Oncol</i> 2023;34(4):358–376.</p>
+  <p>Study aid for personal use, not a clinical reference. The prescribing information approved by regulators is the authoritative source for indications. Check against the current guideline at esmo.org/guidelines.</p>
+</footer>
+
+</main>
+<aside class="margin" aria-hidden="true"></aside>
+</div>
+
+<script>
+// Open a collapsed section when navigating to it, and open everything before printing.
+(function(){
+  function openTo(id){var el=id&&document.getElementById(id);var d=el&&el.querySelector('details.sec-d');if(d)d.open=true;}
+  addEventListener('hashchange',function(){openTo(location.hash.slice(1));});
+  openTo(location.hash.slice(1));
+  addEventListener('beforeprint',function(){document.querySelectorAll('details.sec-d').forEach(function(d){d.open=true;});});
+})();
+// Print: copy each quiz answer into the answer key at the end.
+(function(){
+  var key=document.querySelector('.answer-key ol');
+  document.querySelectorAll('.quiz .a').forEach(function(a){
+    var li=document.createElement('li'); li.innerHTML=a.innerHTML; key.appendChild(li);
+  });
+})();
+</script>
+</body>
+</html>
